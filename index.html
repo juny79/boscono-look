@@ -3,15 +3,18 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>BOSCONO LOOK — ISSUE 00</title>
-<meta name="description" content="행거를 거절한다. 언발, 벌룬, 박시, 포켓, 스티치. 보스코노를 필름으로 다시 찍는다."/>
+<title>BOSCONO LOOK — RADICAL AVANT-GARDE ARCHIVE</title>
+<meta name="description" content="행거를 거절한다. 언발, 벌룬, 박시, 포켓, 스티치. 보스코노 아방가르드 스타일을 해부하고 @boscono_look 과 실시간 동기화되는 디지털 편집실."/>
+<meta property="og:title" content="BOSCONO LOOK — 행거를 거절한다"/>
+<meta property="og:description" content="대칭은 예의다. 언발은 태도다. 보스코노 아방가르드 패션 아카이브."/>
+<meta property="og:image" content="https://juny79.github.io/boscono-look/assets/02-air.jpg"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 <style>
 :root{
   --void:#050505;--paper:#e6d9c4;--ink:#e8ddd0;--mute:#8d867b;
-  --rule:rgba(230,217,196,.14);--red:#e12f20;--flash:#f3ece2;
+  --rule:rgba(230,217,196,.16);--red:#e12f20;--flash:#f3ece2;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -21,123 +24,198 @@ body{
   font-weight:400;letter-spacing:0;
   word-break:keep-all;overflow-wrap:break-word;
   line-height:1.55;overflow-x:hidden;cursor:none;
+  transition:filter .35s ease, background .35s ease;
 }
+/* 파격 X-RAY 네거티브 도면 투시 모드 */
+body.xray{
+  background:#f2eee7;color:#090909;
+}
+body.xray img{
+  filter:invert(1) contrast(1.45) grayscale(1) !important;
+}
+body.xray .sheet.paper{background:#0b0b0b;color:#e8ddd0}
+body.xray .chapter{border-bottom:1px solid rgba(0,0,0,.2)}
+
 a{color:inherit;text-decoration:none}
 img{display:block;width:100%;height:100%;object-fit:cover}
-button{font:inherit;background:none;border:0;color:inherit}
+button{font:inherit;background:none;border:0;color:inherit;cursor:pointer}
 .en{font-family:"Archivo Narrow",sans-serif;letter-spacing:.22em;text-transform:uppercase}
 
-.grain{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+.grain{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.08;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 .flash{position:fixed;inset:0;z-index:75;background:var(--flash);opacity:0;pointer-events:none}
-.flash.on{animation:blink .28s steps(2) 1}
-@keyframes blink{0%{opacity:.85}50%{opacity:0}70%{opacity:.35}100%{opacity:0}}
+.flash.on{animation:blink .26s steps(2) 1}
+@keyframes blink{0%{opacity:.88}50%{opacity:0}70%{opacity:.38}100%{opacity:0}}
 
-.cur{position:fixed;z-index:80;width:62px;height:62px;border:1px solid var(--paper);border-radius:50%;
+.cur{position:fixed;z-index:90;width:66px;height:66px;border:1px solid var(--paper);border-radius:50%;
   pointer-events:none;mix-blend-mode:difference;transform:translate(-50%,-50%);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .cur b{font-family:"Archivo Narrow",sans-serif;font-size:13px;letter-spacing:.12em;font-weight:700}
-.cur i{font-family:"Archivo Narrow",sans-serif;font-style:normal;font-size:8px;letter-spacing:.2em;opacity:.7}
+.cur i{font-family:"Archivo Narrow",sans-serif;font-style:normal;font-size:8px;letter-spacing:.2em;opacity:.75}
 
-.bar{position:fixed;inset:0 0 auto 0;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 24px;mix-blend-mode:difference}
+.bar{position:fixed;inset:0 0 auto 0;z-index:55;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 24px;mix-blend-mode:difference}
 .brand{font-family:"Archivo Narrow",sans-serif;font-weight:700;letter-spacing:.38em;font-size:12px}
-.brand small{display:block;letter-spacing:.28em;font-weight:500;font-size:9px;margin-top:4px;opacity:.65}
+.brand small{display:block;letter-spacing:.26em;font-weight:500;font-size:9px;margin-top:4px;opacity:.72}
+.clock-wrap{display:flex;align-items:center;gap:12px}
 .clock{font-family:"Archivo Narrow",sans-serif;letter-spacing:.26em;font-size:11px;color:#ff4a3a}
-.bar nav{display:flex;gap:18px;justify-content:flex-end;font-size:10px;letter-spacing:.26em;text-transform:uppercase;font-family:"Archivo Narrow",sans-serif}
-.pill{border:1px solid currentColor;padding:8px 13px;letter-spacing:.18em;font-size:10px;font-family:"Archivo Narrow",sans-serif;text-transform:uppercase;transition:background .2s,color .2s}
-.pill:hover{background:var(--paper);color:var(--void)}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#ff3322;box-shadow:0 0 10px #ff3322;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.bar nav{display:flex;gap:14px;align-items:center;justify-content:flex-end;font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-family:"Archivo Narrow",sans-serif}
+.pill{border:1px solid currentColor;padding:8px 13px;letter-spacing:.18em;font-size:10px;font-family:"Archivo Narrow",sans-serif;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s;display:inline-flex;align-items:center;gap:6px}
+.pill:hover,.pill.active{background:var(--red);border-color:var(--red);color:#fff}
 
-.cover{min-height:100svh;display:grid;grid-template-columns:1.18fr .82fr}
+.cover{min-height:100svh;display:grid;grid-template-columns:1.18fr .82fr;border-bottom:1px solid var(--rule)}
 .cover-still{position:relative;min-height:100svh;overflow:hidden;background:#000}
 .cover-still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  transform:scale(1.08);filter:contrast(1.1) saturate(.78);opacity:0;transition:opacity .45s ease}
+  transform:scale(1.08);filter:contrast(1.14) saturate(.74);opacity:0;transition:opacity .45s ease}
 .cover-still img.on{opacity:1}
-.rebate{position:absolute;left:0;top:0;bottom:0;width:16px;display:flex;flex-direction:column;justify-content:space-evenly;pointer-events:none;z-index:2}
-.rebate i{width:9px;height:6px;background:#111;margin-left:3px}
-.stamp{position:absolute;right:18px;bottom:18px;z-index:2;font-family:"Archivo Narrow",sans-serif;letter-spacing:.22em;font-size:10px}
-.scan{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.08) 48%,transparent 52%);
-  animation:scan 4.8s linear infinite;opacity:.55}
+.rebate{position:absolute;left:0;top:0;bottom:0;width:18px;display:flex;flex-direction:column;justify-content:space-evenly;pointer-events:none;z-index:2;background:rgba(0,0,0,.55)}
+.rebate i{width:9px;height:6px;background:rgba(230,217,196,.45);margin-left:4px}
+.stamp{position:absolute;right:18px;bottom:18px;z-index:2;font-family:"Archivo Narrow",sans-serif;letter-spacing:.24em;font-size:11px;background:rgba(5,5,5,.72);padding:6px 10px;border:1px solid var(--rule)}
+.crosshair{position:absolute;inset:24px;border:1px dashed rgba(225,47,32,.32);pointer-events:none;z-index:2}
+.scan{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 0%,rgba(225,47,32,.10) 49%,transparent 52%);
+  animation:scan 4.4s linear infinite;opacity:.65}
 @keyframes scan{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
-.cover-copy{padding:16vh 5vw 8vh 4vw;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+
+.cover-copy{padding:15vh 5vw 8vh 4vw;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
 .k{font-family:"Archivo Narrow",sans-serif;letter-spacing:.36em;font-size:11px;color:var(--red);margin-bottom:18px;text-transform:uppercase}
 h1,h2{font-family:"IBM Plex Sans KR",sans-serif;font-weight:500;letter-spacing:-.01em;line-height:1.05;word-break:keep-all}
-h1{font-size:clamp(40px,6.6vw,92px)}
+h1{font-size:clamp(42px,6.8vw,94px)}
 h1 .line{display:block;overflow:hidden}
 h1 .line span{display:block;transform:translateY(110%);animation:rise .7s cubic-bezier(.16,1,.3,1) forwards}
 h1 .line:nth-child(2) span{animation-delay:.08s}
-h1 .line:nth-child(3) span{animation-delay:.16s}
+h1 .line:nth-child(3) span{animation-delay:.16s;color:var(--red)}
 @keyframes rise{to{transform:none}}
-h1 em{display:block;margin-top:18px;font-style:normal;font-weight:400;font-size:.36em;letter-spacing:0;color:#c9bdae}
-.lede{margin-top:24px;max-width:28ch;font-size:16px;line-height:1.75;font-weight:300;color:#cfc3b3}
-.meta{margin-top:28px;display:flex;gap:20px;font-size:11px;color:var(--mute);font-family:"Archivo Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.lede{margin-top:24px;max-width:30ch;font-size:16px;line-height:1.75;font-weight:300;color:#cfc3b3}
+.hero-actions{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+.meta{margin-top:28px;display:flex;flex-wrap:wrap;gap:18px;font-size:11px;color:var(--mute);font-family:"Archivo Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase}
 .progress{position:absolute;left:4vw;top:18vh;width:2px;height:28vh;background:rgba(228,216,196,.12)}
-.progress b{display:block;width:100%;height:0;background:var(--red);transition:height .6s}
+.progress b{display:block;width:100%;height:0;background:var(--red);transition:height .25s}
 
-.tape{overflow:hidden;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:13px 0;white-space:nowrap}
-.tape b{display:inline-block;animation:run 26s linear infinite;font-family:"Archivo Narrow",sans-serif;letter-spacing:.32em;font-size:13px;font-weight:700}
+.tape{overflow:hidden;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:13px 0;white-space:nowrap;background:#0a0908}
+.tape b{display:inline-block;animation:run 24s linear infinite;font-family:"Archivo Narrow",sans-serif;letter-spacing:.32em;font-size:13px;font-weight:700;color:var(--paper)}
+.tape b em{color:var(--red);font-style:normal}
 @keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* 아방가르드 스타일 컨트롤 바 (필터 & 뷰 모드) */
+.control-deck{
+  position:sticky;top:58px;z-index:45;
+  background:rgba(5,5,5,.9);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--rule);
+  padding:14px 5vw;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between
+}
+.filter-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{
+  font-family:"Archivo Narrow",sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  padding:7px 12px;border:1px solid var(--rule);color:var(--mute);transition:all .2s
+}
+.chip:hover,.chip.on{border-color:var(--red);color:#fff;background:rgba(225,47,32,.22)}
+.count-badge{font-family:"Archivo Narrow",sans-serif;font-size:11px;letter-spacing:.2em;color:var(--mute)}
 
 .sheet{padding:88px 5vw}
 .sheet.paper{background:var(--paper);color:#161310}
 .sheet.paper .k{color:var(--red)}
 .sheet.paper .sub,.sheet.paper .why{color:#5a534b}
 h2{font-size:clamp(30px,4.8vw,64px)}
-.sub{margin-top:16px;max-width:36ch;line-height:1.75;font-weight:300;color:var(--mute)}
+.sub{margin-top:16px;max-width:38ch;line-height:1.75;font-weight:300;color:var(--mute)}
 
+/* 아방가르드 브루탈리스트 갤러리 월 (지속 확장형 그리드) */
+.wall-grid{
+  margin-top:42px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px
+}
+.wall-card{
+  position:relative;border:1px solid var(--rule);background:#0b0a09;overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .28s ease,border-color .28s ease
+}
+.wall-card:hover{transform:translateY(-4px);border-color:var(--red)}
+.wall-card .frame{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000}
+.wall-card .frame img{transition:transform .55s cubic-bezier(.16,1,.3,1),filter .35s;filter:contrast(1.1) saturate(.78)}
+.wall-card:hover .frame img{transform:scale(1.07);filter:contrast(1.22) saturate(.92)}
+.wall-card .cut-tag{
+  position:absolute;left:12px;top:12px;background:rgba(5,5,5,.82);border:1px solid var(--rule);
+  padding:4px 9px;font-family:"Archivo Narrow",sans-serif;font-size:10px;letter-spacing:.22em;color:var(--red)
+}
+.wall-card .ig-badge{
+  position:absolute;right:12px;top:12px;background:rgba(5,5,5,.82);border:1px solid rgba(230,217,196,.25);
+  padding:4px 8px;font-family:"Archivo Narrow",sans-serif;font-size:9px;letter-spacing:.18em;color:var(--paper)
+}
+.wall-card .meta-box{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.wall-card h3{font-size:21px;font-weight:500;line-height:1.22;white-space:pre-line}
+.wall-card .thesis{font-size:13px;color:#b8ad9e;line-height:1.6;font-weight:300;flex:1}
+.wall-card .card-foot{
+  margin-top:10px;padding-top:12px;border-top:1px solid var(--rule);
+  display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--mute)
+}
+
+/* 인덱스 리스트 */
 .index{margin-top:44px;border-top:1px solid rgba(22,19,16,.14)}
-.row{display:grid;grid-template-columns:64px 1fr 1.15fr 72px;gap:16px;align-items:center;padding:17px 0;border-bottom:1px solid rgba(22,19,16,.12);position:relative}
-.row .thumb{position:absolute;right:10%;top:50%;width:78px;height:104px;opacity:0;transform:translate(16px,-50%) rotate(6deg);transition:opacity .22s,transform .22s;pointer-events:none;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.row{display:grid;grid-template-columns:64px 1fr 1.3fr 90px;gap:16px;align-items:center;padding:17px 0;border-bottom:1px solid rgba(22,19,16,.12);position:relative}
+.row .thumb{position:absolute;right:11%;top:50%;width:82px;height:108px;opacity:0;transform:translate(16px,-50%) rotate(6deg);transition:opacity .22s,transform .22s;pointer-events:none;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.32)}
 .row:hover .thumb{opacity:1;transform:translate(0,-50%) rotate(-4deg)}
 .row:hover .nm{color:var(--red)}
 .no{font-family:"Archivo Narrow",sans-serif;letter-spacing:.16em;color:var(--red);font-size:13px}
-.nm{font-size:26px;font-weight:500;letter-spacing:-.01em}
+.nm{font-size:25px;font-weight:500;letter-spacing:-.01em}
 .why{font-size:14px;line-height:1.5;font-weight:300}
 .go{font-size:10px;letter-spacing:.2em;text-align:right;text-transform:uppercase;font-family:"Archivo Narrow",sans-serif}
 
-.chapter{display:grid;grid-template-columns:1.16fr .84fr;min-height:100svh}
+/* 풀스크린 에디토리얼 챕터 */
+.chapter{display:grid;grid-template-columns:1.16fr .84fr;min-height:100svh;border-bottom:1px solid var(--rule)}
 .chapter.reverse{grid-template-columns:.84fr 1.16fr}
-.chapter .still{min-height:100svh;overflow:hidden;position:relative;background:#000}
-.chapter .still img{animation:drift 22s ease-in-out infinite alternate;filter:contrast(1.08) saturate(.8)}
+.chapter .still{min-height:100svh;overflow:hidden;position:relative;background:#000;cursor:zoom-in}
+.chapter .still img{animation:drift 22s ease-in-out infinite alternate;filter:contrast(1.1) saturate(.78)}
 @keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.12) translate3d(-2%,1.2%,0)}}
-.chapter .text{padding:12vh 6vw 9vh;display:flex;flex-direction:column;justify-content:flex-end}
+.chapter .text{padding:11vh 6vw 9vh;display:flex;flex-direction:column;justify-content:flex-end}
 .num{font-family:"Archivo Narrow",sans-serif;letter-spacing:.28em;font-size:11px;color:var(--red);margin-bottom:14px}
-.note{margin-top:16px;max-width:28ch;line-height:1.75;font-weight:300;color:#c4b9aa;font-size:15px}
-.sku{margin-top:12px;font-size:12px;color:var(--mute);font-weight:300}
-.cta{margin-top:24px;align-self:flex-start}
+.thesis-quote{
+  margin-top:18px;padding-left:14px;border-left:2px solid var(--red);
+  font-size:15px;line-height:1.7;color:var(--paper);font-weight:400;max-width:30ch
+}
+.note{margin-top:14px;max-width:30ch;line-height:1.75;font-weight:300;color:#b9aea0;font-size:14px}
+.spec-box{
+  margin-top:16px;padding:10px 12px;border:1px solid var(--rule);background:rgba(255,255,255,.02);
+  font-size:12px;color:#cfc3b3;max-width:32ch;line-height:1.6
+}
+.sku{margin-top:10px;font-size:12px;color:var(--mute);font-weight:300}
+.cta-row{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 
-.vocab{font-size:clamp(26px,4.2vw,48px);line-height:1.28;max-width:14ch;font-weight:500}
+.slash{position:relative;display:inline-block}
+.slash:after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:2px;background:var(--red);transform:rotate(-7deg);opacity:.9;pointer-events:none}
+
+/* LEXICON 사전 */
+.vocab{font-size:clamp(26px,4.2vw,48px);line-height:1.28;max-width:15ch;font-weight:500}
 .vocab i{font-style:normal;color:var(--red)}
-.defs{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
-.defs dt{font-family:"Archivo Narrow",sans-serif;letter-spacing:.24em;font-size:11px;color:var(--red);margin-top:24px}
-.defs dd{margin-top:7px;color:#c4b9aa;line-height:1.7;font-size:15px;font-weight:300;max-width:28ch}
+.defs{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px 36px}
+.defs div{border-top:1px solid var(--rule);padding-top:16px}
+.defs dt{font-family:"Archivo Narrow",sans-serif;letter-spacing:.24em;font-size:12px;color:var(--red)}
+.defs dd{margin-top:8px;color:#c4b9aa;line-height:1.7;font-size:14px;font-weight:300}
 
-.score{display:grid;grid-template-columns:.7fr 1.3fr;gap:36px;align-items:end}
-.score ol{list-style:none}
-.score li{display:grid;grid-template-columns:40px 1fr;gap:14px;padding:18px 0;border-top:1px solid var(--rule)}
-.score li span{font-family:"Archivo Narrow",sans-serif;color:var(--red);letter-spacing:.16em}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:68vh}
-.pair img{min-height:68vh;filter:contrast(1.06) saturate(.82)}
+/* 아방가르드 해부 라이트박스 모달 */
+.modal{
+  position:fixed;inset:0;z-index:100;background:rgba(4,4,4,.95);backdrop-filter:blur(12px);
+  display:none;grid-template-columns:1.2fr .8fr;align-items:center;padding:5vh 5vw;gap:36px
+}
+.modal.open{display:grid}
+.modal-img-wrap{height:86vh;position:relative;border:1px solid var(--rule);overflow:hidden;background:#000}
+.modal-close{position:absolute;top:24px;right:28px;font-family:"Archivo Narrow",sans-serif;letter-spacing:.24em;font-size:12px;padding:8px 14px;border:1px solid var(--paper)}
 
-.slash{position:relative}
-.slash:after{content:"";position:absolute;left:-6%;right:-6%;top:52%;height:2px;background:var(--red);transform:rotate(-8deg);opacity:.85;pointer-events:none}
-
-footer{padding:48px 5vw 36px;border-top:1px solid var(--rule);display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:24px;color:var(--mute);font-size:13px;line-height:1.8;font-weight:300}
+footer{padding:54px 5vw 42px;border-top:1px solid var(--rule);display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:24px;color:var(--mute);font-size:13px;line-height:1.85;font-weight:300}
 footer strong{display:block;font-family:"Archivo Narrow",sans-serif;color:var(--paper);letter-spacing:.26em;font-weight:700;margin-bottom:8px}
 
-.in{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.in{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
 .in.show{opacity:1;transform:none}
 
 @media(max-width:900px){
   body{cursor:auto}
   .cur,.grain,.progress{display:none}
-  .bar nav{display:none}
-  .cover,.chapter,.chapter.reverse,.score,.pair,footer,.row{grid-template-columns:1fr}
-  .cover-still,.chapter .still{min-height:62vh}
+  .bar nav a:not(.pill){display:none}
+  .cover,.chapter,.chapter.reverse,.modal,footer,.row{grid-template-columns:1fr}
+  .cover-still,.chapter .still{min-height:60vh}
   .cover-copy{padding:7vh 6vw}
+  .defs{grid-template-columns:1fr}
   .go{text-align:left}
   .row .thumb{display:none}
-  .defs{grid-template-columns:1fr}
+  .modal-img-wrap{height:48vh}
 }
 </style>
 </head>
@@ -147,12 +225,17 @@ footer strong{display:block;font-family:"Archivo Narrow",sans-serif;color:var(--
 <div class="cur" id="cur"><b>00</b><i>CUT</i></div>
 
 <header class="bar">
-  <a class="brand" href="#top">BOSCONO<small>LOOK / CUT</small></a>
-  <div class="clock" id="clock">00:00:00</div>
+  <a class="brand" href="#top">BOSCONO<small>AVANT-GARDE LOOK ARCHIVE</small></a>
+  <div class="clock-wrap">
+    <span class="live-dot" title="@boscono_look Auto-Sync Active"></span>
+    <div class="clock" id="clock">00:00:00</div>
+  </div>
   <nav>
-    <a href="#index">Index</a>
-    <a href="#looks">Looks</a>
+    <a href="#wall">Archive Wall</a>
+    <a href="#looks">Chapters</a>
     <a href="#words">Lexicon</a>
+    <button class="pill" id="xrayBtn" type="button" title="패턴·실루엣 투시 반전 모드">X-RAY</button>
+    <a class="pill" href="https://www.instagram.com/boscono_look/" target="_blank" rel="noopener">@boscono_look</a>
     <a class="pill" href="https://boscono.co.kr/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=masthead" target="_blank" rel="noopener">Shop</a>
   </nav>
 </header>
@@ -160,6 +243,7 @@ footer strong{display:block;font-family:"Archivo Narrow",sans-serif;color:var(--
 <section class="cover" id="top">
   <div class="cover-still" id="heroStill">
     <div class="rebate" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="crosshair" aria-hidden="true"></div>
     <div class="scan" aria-hidden="true"></div>
     <img class="on" src="assets/01-column.jpg" alt="기둥으로 다시 찍은 아방포켓롱조끼"/>
     <img src="assets/02-air.jpg" alt="지연되는 메리언발롱자켓"/>
@@ -169,224 +253,102 @@ footer strong{display:block;font-family:"Archivo Narrow",sans-serif;color:var(--
   </div>
   <div class="cover-copy">
     <div class="progress" aria-hidden="true"><b id="barFill"></b></div>
-    <p class="k">NOT FOR THE RACK</p>
+    <p class="k">NOT FOR THE RACK · @BOSCONO_LOOK LIVE ARCHIVE</p>
     <h1>
       <span class="line"><span>행거를</span></span>
       <span class="line"><span>거절한다.</span></span>
       <span class="line"><span>검정은 절단.</span></span>
     </h1>
-    <p class="lede">대칭은 예의다. 언발은 태도다. 부피는 과장이 아니라 공기이고, 박시는 몸을 다시 그리는 사각형이다.</p>
-    <div class="meta"><span>Seoul 2026</span><span id="frameMeta">Cut 01 / 08</span><span>Re-shot</span></div>
+    <p class="lede">대칭은 예의다. 언발은 태도다. 부피는 과장이 아니라 공기이고, 박시는 몸을 다시 그리는 사각형이다. 이 페이지에 기록되는 모든 아방가르드 컷은 <strong>@boscono_look</strong> 인스타그램과 동기화된다.</p>
+    <div class="hero-actions">
+      <a class="pill" href="#wall">Explore Style Cuts</a>
+      <a class="pill" href="https://youtu.be/moQSjBJlMjs" target="_blank" rel="noopener">Watch Look Film ↗</a>
+      <a class="pill" href="https://www.instagram.com/boscono_look/" target="_blank" rel="noopener">Follow @boscono_look ↗</a>
+    </div>
+    <div class="meta"><span>Seoul Avant-Garde</span><span id="frameMeta">Cut 01 / 08</span><span>IG Auto-Sync Ready</span></div>
   </div>
 </section>
 
-<div class="tape" aria-hidden="true"><b>UNEVEN — BALLOON — BOXY — POCKET — STITCH — NOIR — CUT — UNEVEN — BALLOON — BOXY — POCKET — STITCH — NOIR — CUT — </b></div>
+<div class="tape" aria-hidden="true">
+  <b>UNEVEN <em>/</em> BALLOON <em>/</em> BOXY <em>/</em> POCKET <em>/</em> STITCH <em>/</em> NOIR <em>/</em> DECONSTRUCTION <em>/</em> @BOSCONO_LOOK <em>/</em> UNEVEN <em>/</em> BALLOON <em>/</em> BOXY <em>/</em> POCKET <em>/</em> STITCH <em>/</em> NOIR <em>/</em> DECONSTRUCTION <em>/</em> @BOSCONO_LOOK <em>/</em> </b>
+</div>
 
+<!-- 지속 업데이트형 아방가르드 스타일 컨트롤 덱 -->
+<div class="control-deck" id="wall">
+  <div class="filter-group" id="filterBar">
+    <button class="chip on" data-filter="ALL">ALL CUTS</button>
+    <button class="chip" data-filter="COLUMN">COLUMN · 기둥</button>
+    <button class="chip" data-filter="DELAY">DELAY · 지연</button>
+    <button class="chip" data-filter="DROP">DROP · 낙하</button>
+    <button class="chip" data-filter="AFTERIMAGE">AFTERIMAGE · 잔향</button>
+    <button class="chip" data-filter="CROP">CROP · 절단</button>
+    <button class="chip" data-filter="ALLEY">ALLEY · 골목</button>
+    <button class="chip" data-filter="NOIR">NOIR · 종결</button>
+    <button class="chip" data-filter="DRAWING">DRAWING · 도면</button>
+  </div>
+  <span class="count-badge" id="lookCountLabel">ARCHIVE LOADING...</span>
+</div>
+
+<!-- 1. 아방가르드 파격 스타일 월 (새 이미지 업로드 시 자동 확장) -->
+<section class="sheet">
+  <p class="k">AVANT-GARDE STYLE WALL · CONTINUOUS FEED</p>
+  <h2 class="in">기성복의 비례를 해체한다.<br>입는 건축으로서의 검정.</h2>
+  <p class="sub in">data/looks.json 과 assets/ 에 업로드된 새로운 아방가르드 룩은 즉시 이 아카이브 월에 게시되며 @boscono_look 인스타그램 피드로 자동 송출된다.</p>
+  <div class="wall-grid" id="wallGrid"></div>
+</section>
+
+<!-- 2. 에디토리얼 컷 인덱스 -->
 <section class="sheet paper" id="index">
   <p class="k">LOOK INDEX</p>
   <h2 class="in">옷을 진열하지 않는다.<br>형태를 절개한다.</h2>
   <p class="sub in">상품명이 이미 지시문이다. 언발, 벌룬, 박시. 주인공은 얼굴이 아니라 기장과 무게다.</p>
-  <div class="index">
-    <a class="row" href="#l01" data-n="01"><span class="no">01</span><span class="nm">기둥</span><span class="why">아방포켓롱조끼 — 몸보다 먼저 선다</span><span class="go">Cut</span><span class="thumb"><img src="assets/01-column.jpg" alt=""/></span></a>
-    <a class="row" href="#l02" data-n="02"><span class="no">02</span><span class="nm">지연</span><span class="why">메리언발롱자켓 — 앞이 오고 뒤가 거부한다</span><span class="go">Cut</span><span class="thumb"><img src="assets/02-air.jpg" alt=""/></span></a>
-    <a class="row" href="#l03" data-n="03"><span class="no">03</span><span class="nm">낙하</span><span class="why">포켓 — 손이 들어가면 중심이 배신한다</span><span class="go">Cut</span><span class="thumb"><img src="assets/03-pocket.jpg" alt=""/></span></a>
-    <a class="row" href="#l04" data-n="04"><span class="no">04</span><span class="nm">잔향</span><span class="why">벌룬아방롱스커트 — 돌고 난 자리만 남는다</span><span class="go">Cut</span><span class="thumb"><img src="assets/04-volume.jpg" alt=""/></span></a>
-    <a class="row" href="#l05" data-n="05"><span class="no">05</span><span class="nm">절단</span><span class="why">크롭 — 길이를 버리면 사각형이 커진다</span><span class="go">Cut</span><span class="thumb"><img src="assets/05-crop.jpg" alt=""/></span></a>
-    <a class="row" href="#l06" data-n="06"><span class="no">06</span><span class="nm">골목</span><span class="why">박시 레이어 — 스튜디오가 죽으면 걸음이 산다</span><span class="go">Cut</span><span class="thumb"><img src="assets/06-street.jpg" alt=""/></span></a>
-    <a class="row" href="#l07" data-n="07"><span class="no">07</span><span class="nm">종결</span><span class="why">누아르원피스 — 한 장이면 코디는 끝이다</span><span class="go">Cut</span><span class="thumb"><img src="assets/07-noir.jpg" alt=""/></span></a>
-    <a class="row" href="#l08" data-n="08"><span class="no">08</span><span class="nm">도면</span><span class="why">라인스티치 — 실밥이 설명서다</span><span class="go">Cut</span><span class="thumb"><img src="assets/08-stitch.jpg" alt=""/></span></a>
-  </div>
+  <div class="index" id="indexList"></div>
 </section>
 
-<div id="looks">
-<section class="chapter" id="l01" data-n="01">
-  <div class="still"><img src="assets/01-column.jpg" alt="검은 기둥"/></div>
-  <div class="text">
-    <p class="num">LOOK 01 / COLUMN</p>
-    <h2 class="in">기둥이<br>몸을 기다린다.</h2>
-    <p class="note">아방포켓롱조끼는 재입고 문구가 아니다. 두 포켓이 슬래브가 되고, 한쪽 밑단이 먼저 땅을 본다.</p>
-    <p class="sku">아방포켓롱조끼 · 6452</p>
-    <a class="pill cta" href="https://boscono.co.kr/product/%EC%95%84%EB%B0%A9%ED%8F%AC%EC%BC%93%EB%A1%B1%EC%A1%B0%EB%81%BC/6452/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=l01-column" target="_blank" rel="noopener">Column</a>
-  </div>
-</section>
+<!-- 3. 풀스크린 아방가르드 챕터 스트림 (동적 렌더링) -->
+<div id="looks"></div>
 
-<section class="chapter reverse" id="l02" data-n="02">
-  <div class="text">
-    <p class="num">LOOK 02 / DELAY</p>
-    <h2 class="in">뒤가<br>한 박자 거절한다.</h2>
-    <p class="note">정면 컷은 벌룬을 ‘풍성한 자켓’으로 죽인다. 등을 찍어야 지연이 산다. 앞은 도착하고, 뒤는 남아 있다.</p>
-    <p class="sku">메리언발롱자켓 · 7657</p>
-    <a class="pill cta" href="https://boscono.co.kr/product/%EB%A9%94%EB%A6%AC%EC%96%B8%EB%B0%9C%EB%A1%B1%EC%9E%90%EC%BC%93/7657/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=l02-delay" target="_blank" rel="noopener">Delay</a>
-  </div>
-  <div class="still"><img src="assets/02-air.jpg" alt="지연되는 밑단"/></div>
-</section>
-
-<section class="chapter" id="l03" data-n="03">
-  <div class="still"><img src="assets/03-pocket.jpg" alt="포켓의 무게"/></div>
-  <div class="text">
-    <p class="num">LOOK 03 / DROP</p>
-    <h2 class="in">손이 들어가면<br>세계가 내려앉는다.</h2>
-    <p class="note">포켓은 수납이 아니다. 무게를 아래로 보내는 장치다. 넣은 손은 이미 태도를 바꾼다.</p>
-    <p class="sku">아방포켓롱조끼 / 아방빅포켓팬츠</p>
-    <a class="pill cta" href="https://boscono.co.kr/product/%EC%95%84%EB%B0%A9%ED%8F%AC%EC%BC%93%EB%A1%B1%EC%A1%B0%EB%81%BC/6452/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=l03-drop" target="_blank" rel="noopener">Drop</a>
-  </div>
-</section>
-
-<section class="chapter reverse" id="l04" data-n="04">
-  <div class="text">
-    <p class="num">LOOK 04 / AFTERIMAGE</p>
-    <h2 class="in">스커트가<br>원을 유기한다.</h2>
-    <p class="note">정지컷에서 벌룬은 오해받는다. 회전이 끝난 1초, 천이 원으로 남는 그 프레임이 설계다.</p>
-    <p class="sku">벌룬아방롱스커트 · 7174</p>
-    <a class="pill cta" href="https://boscono.co.kr/product/%EB%B2%8C%EB%A3%AC%EC%95%84%EB%B0%A9%EB%A1%B1%EC%8A%A4%EC%BB%A4%ED%8A%B8bcsk1043/7174/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=l04-afterimage" target="_blank" rel="noopener">Air</a>
-  </div>
-  <div class="still"><img src="assets/04-volume.jpg" alt="벌룬 스커트의 원"/></div>
-</section>
-
-<section class="chapter" id="l05" data-n="05">
-  <div class="still"><img src="assets/05-crop.jpg" alt="크롭 재킷"/></div>
-  <div class="text">
-    <p class="num">LOOK 05 / CROP</p>
-    <h2 class="in slash">기장을 버리면<br>태도가 커진다.</h2>
-    <p class="note">크롭은 배를 보여주려는 옷이 아니다. 길이를 자르면 사각형이 더 크게 읽힌다.</p>
-    <p class="sku">[B] 포키탑자켓 · 7630</p>
-    <a class="pill cta" href="https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%ED%8F%AC%ED%82%A4%ED%83%91%EC%9E%90%EC%BC%93/7630/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=l05-crop" target="_blank" rel="noopener">Crop</a>
-  </div>
-</section>
-
-<section class="chapter reverse" id="l06" data-n="06">
-  <div class="text">
-    <p class="num">LOOK 06 / ALLEY</p>
-    <h2 class="in">골목이<br>런웨이를 삼킨다.</h2>
-    <p class="note">흰 배경을 버리면 박시 셔츠는 보폭이 된다. 아방가르드는 포즈가 아니라 걸음이다.</p>
-    <p class="sku">박시아방셔츠 · 7626</p>
-    <a class="pill cta" href="https://boscono.co.kr/product/%EB%B0%95%EC%8B%9C%EC%95%84%EB%B0%A9%EC%85%94%EC%B8%A0/7626/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=l06-alley" target="_blank" rel="noopener">Alley</a>
-  </div>
-  <div class="still"><img src="assets/06-street.jpg" alt="골목의 블랙 레이어"/></div>
-</section>
-
-<section class="chapter" id="l07" data-n="07">
-  <div class="still"><img src="assets/07-noir.jpg" alt="누아르 원피스"/></div>
-  <div class="text">
-    <p class="num">LOOK 07 / NOIR</p>
-    <h2 class="in">한 장의 검정.<br>코디 종료.</h2>
-    <p class="note">장식을 더하지 않는다. 세로 한 줄이면 저녁은 끝난다. 색을 덜면 형태만 남는다.</p>
-    <p class="sku">누아르원피스 · 7287</p>
-    <a class="pill cta" href="https://boscono.co.kr/product/%EB%88%84%EC%95%84%EB%A5%B4%EC%9B%90%ED%94%BC%EC%8A%A4/7287/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=l07-noir" target="_blank" rel="noopener">Noir</a>
-  </div>
-</section>
-</div>
-
+<!-- 4. 조형 사전 LEXICON -->
 <section class="sheet" id="words">
-  <p class="k">LEXICON</p>
+  <p class="k">AVANT-GARDE LEXICON</p>
   <p class="vocab in">이름 안에 이미 <i>칼</i>이 들어 있다.</p>
   <dl class="defs">
-    <dt>UNEVEN</dt><dd>한쪽 밑단이 늦게 온다. 대칭을 포기한 자리에서 하루가 시작된다.</dd>
-    <dt>BALLOON</dt><dd>멈출 때 옷 안에 공기가 남는다. 부피는 과장이 아니라 구조다.</dd>
-    <dt>BOXY</dt><dd>어깨가 몸보다 넓다. 사각형이 인체를 다시 그린다.</dd>
-    <dt>POCKET</dt><dd>수납이 아니라 건축. 무게가 이동하면 태도가 바뀐다.</dd>
-    <dt>STITCH</dt><dd>봉제선은 장식이 아니다. 선이 옷을 설명한다.</dd>
-    <dt>NOIR</dt><dd>색을 덜면 형태만 남는다. 한 장이면 충분하다.</dd>
+    <div><dt>01 · UNEVEN (비대칭과 지연)</dt><dd>한쪽 밑단이 늦게 도착한다. 정면의 대칭을 포기한 자리에서 걷는 사람의 입체적 서사가 시작된다.</dd></div>
+    <div><dt>02 · BALLOON (공기의 구조화)</dt><dd>회전이 멈출 때 옷 안에 공기가 남는다. 보스코노의 볼륨은 장식적 과장이 아니라 천이 세운 건축이다.</dd></div>
+    <div><dt>03 · BOXY (인체 재정의)</dt><dd>어깨선이 몸의 한계를 넘어 확장된다. 인체 곡선에 순응하는 대신 사각형 면적으로 공간을 점유한다.</dd></div>
+    <div><dt>04 · POCKET (중력의 이동)</dt><dd>포켓은 수납을 위한 주머니가 아니다. 손과 무게가 들어가는 순간 옷의 중심축을 무너뜨리는 장치다.</dd></div>
+    <div><dt>05 · STITCH (노출된 도면)</dt><dd>봉제선과 절개선은 숨기지 않는다. 실밥의 궤적이 곧 이 옷이 어떻게 해체되었는지 보여주는 설계도다.</dd></div>
+    <div><dt>06 · NOIR (침묵과 종결)</dt><dd>색채의 소음을 제거하면 오직 날카로운 외곽선만 남는다. 단 한 벌의 검정으로 모든 레이어링을 끝낸다.</dd></div>
   </dl>
 </section>
 
-<section class="sheet" id="l08" data-n="08">
-  <p class="k">LOOK 08 / DRAWING</p>
-  <h2 class="in" style="margin-bottom:28px">이 선은<br>장식이 아니다.</h2>
-  <div class="score">
-    <ol>
-      <li><span>I</span><div><strong>어긋남의 삼중주</strong><p class="note" style="margin-top:8px">언발 조끼 아래 언발 티. 그 아래 벌룬 팬츠. 세 번 어긋나면 균형이 된다.</p></div></li>
-      <li><span>II</span><div><strong>기둥과 잔향</strong><p class="note" style="margin-top:8px">롱조끼가 수직을 세우고, 스커트가 원을 유기한다.</p></div></li>
-      <li><span>III</span><div><strong>골목이 삼킨다</strong><p class="note" style="margin-top:8px">어깨가 일상의 폭으로 내려올 때, 아방가르드는 걸음이 된다.</p></div></li>
-    </ol>
-    <div class="pair">
-      <img src="assets/08-stitch.jpg" alt="스티치 도면"/>
-      <img src="assets/03-pocket.jpg" alt="포켓 무게"/>
-    </div>
-  </div>
-</section>
-
-<section class="sheet paper">
-  <p class="k">RETURNED</p>
-  <h2 class="in">유행이 아니라<br>아직 이 어긋남이<br>필요해서.</h2>
-  <p class="sub">언발헤레조끼 6차. 재입고는 할인이 아니라 형태의 귀환이다.</p>
-  <p style="margin-top:28px"><a class="pill" href="https://boscono.co.kr/product/%EC%96%B8%EB%B0%9C%ED%97%A4%EB%A0%88%EC%A1%B0%EB%81%BC-6%EC%B0%A8-%EC%B6%94%EA%B0%80%EC%A0%9C%EC%9E%91/7223/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=returned-7223" target="_blank" rel="noopener" style="color:#161310;border-color:#161310">Return</a></p>
-</section>
+<!-- 풀스크린 도면 해부 모달 -->
+<div class="modal" id="lookModal" aria-hidden="true">
+  <button class="modal-close" id="modalClose" type="button">CLOSE [ESC]</button>
+  <div class="modal-img-wrap"><img id="modalImg" src="" alt=""/></div>
+  <div id="modalBody"></div>
+</div>
 
 <footer>
-  <div><strong>BOSCONO LOOK</strong>공식몰 썸네일의 복제가 아니다. 형태를 다시 찍은 편집실.</div>
-  <div><p><a href="https://boscono.co.kr/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=footer" target="_blank" rel="noopener">boscono.co.kr</a></p><p><a href="https://www.instagram.com/black_boscono/" target="_blank" rel="noopener">@black_boscono</a></p></div>
-  <div><p>CS 02-536-4145</p><p>ISSUE 00 / 2026</p></div>
+  <div>
+    <strong>BOSCONO LOOK — EDITORIAL LAB</strong>
+    공식몰 썸네일의 복제가 아니다. 보스코노의 아방가르드 의류를 조형·필름·선언문으로 재해석하는 디지털 편집실.<br/>
+    본 사이트에 게시되는 아카이브 이미지는 공식 에디토리얼 인스타그램 <b>@boscono_look</b> 과 자동 연동됩니다.
+  </div>
+  <div>
+    <strong>CHANNELS</strong>
+    <p><a href="https://www.instagram.com/boscono_look/" target="_blank" rel="noopener">Instagram · @boscono_look (Editorial)</a></p>
+    <p><a href="https://youtu.be/moQSjBJlMjs" target="_blank" rel="noopener">YouTube · BOSCONO LOOK Film</a></p>
+    <p><a href="https://boscono.co.kr/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=footer" target="_blank" rel="noopener">Official Mall · boscono.co.kr</a></p>
+  </div>
+  <div>
+    <strong>ARCHIVE &amp; SYNC</strong>
+    <p>Source · <code>data/looks.json</code></p>
+    <p>Auto-Sync · GitHub Actions → Meta Graph API</p>
+    <p>CS 02-536-4145 · SEOUL</p>
+  </div>
 </footer>
 
-<script>
-(function(){
-  const cur=document.getElementById('cur');
-  const clock=document.getElementById('clock');
-  const flash=document.getElementById('flash');
-  const stamp=document.getElementById('heroStamp');
-  const frameMeta=document.getElementById('frameMeta');
-  const fill=document.getElementById('barFill');
-  const heroImgs=[...document.querySelectorAll('#heroStill img')];
-  const labels=['LOOK 01 — COLUMN','LOOK 02 — DELAY','LOOK 04 — AIR','LOOK 07 — NOIR'];
-  const codes=['01','02','04','07'];
-  let hi=0, n='00';
-
-  function cutFlash(){
-    flash.classList.remove('on');
-    void flash.offsetWidth;
-    flash.classList.add('on');
-  }
-  function setHero(i){
-    heroImgs.forEach((img,k)=>img.classList.toggle('on',k===i));
-    stamp.textContent=labels[i];
-    frameMeta.textContent='Cut '+codes[i]+' / 08';
-    cur.querySelector('b').textContent=codes[i];
-    cutFlash();
-  }
-  setInterval(()=>{hi=(hi+1)%heroImgs.length;setHero(hi);},4200);
-
-  document.querySelectorAll('.row,.chapter,#l08').forEach(el=>{
-    el.addEventListener('mouseenter',()=>{
-      n=el.dataset.n||'00';
-      cur.querySelector('b').textContent=n;
-    });
-  });
-
-  window.addEventListener('mousemove',e=>{
-    cur.style.left=e.clientX+'px';
-    cur.style.top=e.clientY+'px';
-    const on=document.querySelector('#heroStill img.on');
-    if(on){
-      const x=(e.clientX/innerWidth-0.5)*14;
-      const y=(e.clientY/innerHeight-0.5)*9;
-      on.style.transform='scale(1.12) translate('+x+'px,'+y+'px)';
-    }
-  });
-
-  const io=new IntersectionObserver(es=>{
-    es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show');});
-  },{threshold:.18});
-  document.querySelectorAll('.in').forEach(el=>io.observe(el));
-
-  const spy=new IntersectionObserver(es=>{
-    es.forEach(e=>{
-      if(!e.isIntersecting)return;
-      const id=e.target.dataset.n;
-      if(id){cur.querySelector('b').textContent=id;n=id;}
-    });
-  },{threshold:.45});
-  document.querySelectorAll('[data-n]').forEach(el=>spy.observe(el));
-
-  function tick(){
-    const d=new Date();
-    const p=v=>String(v).padStart(2,'0');
-    clock.textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
-    const max=document.documentElement.scrollHeight-innerHeight;
-    fill.style.height=(max>0?(scrollY/max)*100:0)+'%';
-  }
-  tick();setInterval(tick,250);
-})();
-</script>
+<script src="app.js"></script>
 </body>
 </html>

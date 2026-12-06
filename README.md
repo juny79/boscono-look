@@ -1,13 +1,36 @@
-# BOSCONO LOOK — ISSUE 00
+# BOSCONO LOOK — RADICAL AVANT-GARDE ARCHIVE & `@boscono_look` AUTO-SYNC
 
-쇼핑몰 GIF를 옮기지 않는 에디토리얼 필름 사이트.
+공식몰 썸네일의 복제가 아니라, 보스코노([boscono.co.kr](https://boscono.co.kr/))의 아방가르드 의류를 **비대칭·부피·사각형·중력·봉제선**의 조형 언어로 파격 재해석하는 디지털 편집실입니다.  
+이 사이트에 새로운 이미지와 룩 데이터를 업로드하면 **GitHub Pages 배포와 동시에 공식 에디토리얼 인스타그램 [`@boscono_look`](https://www.instagram.com/boscono_look/)으로 자동 게시**됩니다.
 
-구매는 [boscono.co.kr](https://boscono.co.kr/). 여기는 형태·공기·무게를 다시 찍는 편집실.
+- **Live Website:** https://juny79.github.io/boscono-look/
+- **Instagram:** [@boscono_look](https://www.instagram.com/boscono_look/)
+- **Official Mall:** https://boscono.co.kr/
 
-## Live
-https://juny79.github.io/boscono-look/
+---
 
-## 필수: assets 폴더
+## 1. 파격 아방가르드 페이지 주요 기능
+- **`data/looks.json` 동적 아카이브 엔진:** HTML을 직접 수정하지 않아도 `assets/`에 이미지를 넣고 `data/looks.json`에 항목만 추가하면 **Archive Wall 카드 그리드 + Look Index + 풀스크린 챕터**가 자동 생성됩니다.
+- **X-RAY 투시 반전 모드:** 상단 `X-RAY` 버튼 클릭 시 전체 화면과 의류 스틸이 고대비 네거티브 패턴 도면처럼 반전되어 실루엣과 봉제 구조를 극적으로 노출합니다.
+- **8대 조형 문법 필터:** `COLUMN(기둥)`, `DELAY(지연)`, `DROP(낙하)`, `AFTERIMAGE(잔향)`, `CROP(절단)`, `ALLEY(골목)`, `NOIR(종결)`, `DRAWING(도면)` 실시간 필터링 및 풀스크린 도면 해부 모달 지원.
+- **인스타그램 경유 매출 추적 브릿지:** `@boscono_look`에서 유입된 고객이 사이트 내 쇼핑몰 링크를 클릭하면 `utm_source=ig_boscono_look&utm_medium=look_web_bridge` 파라미터가 자동 보존됩니다.
 
-`assets/01-column.jpg` ~ `08-stitch.jpg` 를 리포지 루트에 올려야 이미지가 보인다.
-패키지: artifacts/boscono-look-v3.zip
+---
+
+## 2. 웹사이트 이미지 업로드 → `@boscono_look` 인스타 자동 업로드 세팅 (1회 설정)
+
+GitHub 리포지토리(`juny79/boscono-look`)의 **Settings → Secrets and variables → Actions → New repository secret**에 아래 2개의 시크릿만 등록하면 완전 자동화가 활성화됩니다:
+
+| Secret 이름 | 설명 |
+|-------------|------|
+| `INSTAGRAM_ACCOUNT_ID` | `@boscono_look` 비즈니스/크리에이터 계정의 Instagram Graph User ID (숫자, 예: `178414...`) |
+| `META_ACCESS_TOKEN` | `instagram_basic`, `instagram_content_publish` 권한이 포함된 Meta 장기(Long-Lived) 액세스 토큰 |
+
+### 지속 업데이트 방법 (2가지)
+1. **에이전트 CLI 원클릭 추가 (`boscono_agent` 사용 시):**
+   ```bash
+   python main.py --add-look "새이미지경로.jpg" 7657 DELAY --push
+   ```
+2. **GitHub 웹 또는 Git 직접 업로드:**
+   - `assets/` 폴더에 새 이미지 업로드 → `data/looks.json`의 `"looks"` 배열 끝에 새 항목 추가(`"synced": false`) → `main` 브랜치 커밋/푸시.
+   - `.github/workflows/pages.yml`이 자동으로 ① GitHub Pages 배포 → ② `scripts/sync_to_instagram.py` 실행하여 `@boscono_look` 피드 업로드 → ③ 중복 방지를 위해 `"synced": true` 자동 기록.

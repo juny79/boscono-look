@@ -1,17 +1,30 @@
-name: Deploy GitHub Pages
+name: Deploy BOSCONO LOOK & Auto-Sync @boscono_look Instagram
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      look_id:
+        description: "특정 룩 ID만 즉시 인스타 발행 (비워두면 신규 미발행 1건 자동 발행)"
+        required: false
+        default: ""
+      max_posts:
+        description: "최대 동시 발행 건수"
+        required: false
+        default: "1"
+
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
+
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: pages-and-ig-sync
+  cancel-in-progress: false
+
 jobs:
-  deploy:
+  deploy_pages:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -24,3 +37,40 @@ jobs:
           path: .
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  sync_instagram:
+    needs: deploy_pages
+    if: "!contains(github.event.head_commit.message, '[skip-ig]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Auto-Publish New Look Images to @boscono_look
+        env:
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          BOSCONO_LOOK_BASE_URL: "https://juny79.github.io/boscono-look"
+        run: |
+          LOOK_ARG=""
+          if [ -n "${{ github.event.inputs.look_id }}" ]; then
+            LOOK_ARG="--look-id ${{ github.event.inputs.look_id }}"
+          fi
+          MAX_ARG="${{ github.event.inputs.max_posts || '1' }}"
+          python scripts/sync_to_instagram.py --max-posts "$MAX_ARG" $LOOK_ARG
+
+      - name: Commit Synced State back to data/looks.json
+        run: |
+          if ! git diff --quiet data/looks.json; then
+            git config user.name "boscono-look-bot"
+            git config user.email "actions@github.com"
+            git add data/looks.json
+            git commit -m "chore(ig-sync): mark published look synced on @boscono_look [skip-ig]"
+            git push origin main
+          fi

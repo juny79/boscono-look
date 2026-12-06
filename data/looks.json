@@ -1,0 +1,251 @@
+{
+  "site_meta": {
+    "title": "BOSCONO LOOK — RADICAL AVANT-GARDE ARCHIVE",
+    "instagram_handle": "@boscono_look",
+    "instagram_url": "https://www.instagram.com/boscono_look/",
+    "mall_url": "https://boscono.co.kr/",
+    "film_url": "https://youtu.be/moQSjBJlMjs",
+    "active_issue": "ISSUE 00"
+  },
+  "issues": [
+    {
+      "id": "ISSUE 00",
+      "kicker": "NOT FOR THE RACK",
+      "headline_lines": [
+        "행거를",
+        "거절한다.",
+        "검정은 절단."
+      ],
+      "manifesto": "대칭은 예의다. 언발은 태도다. 부피는 과장이 아니라 공기이고, 박시는 몸을 다시 그리는 사각형이다."
+    },
+    {
+      "id": "FEED / LIVE",
+      "kicker": "CONTINUOUS CUTS",
+      "headline_lines": [
+        "버려진 기장이",
+        "거리의 건축이",
+        "된다."
+      ],
+      "manifesto": "새로 찍힌 아방가르드 실험 컷들이 실시간으로 적재되며 @boscono_look 인스타그램 그리드와 자동 동기화된다."
+    }
+  ],
+  "looks": [
+    {
+      "id": "l01",
+      "cut_no": "01",
+      "issue": "ISSUE 00",
+      "cut_label": "COLUMN",
+      "ko_label": "기둥",
+      "headline": "기둥이\n몸을 기다린다.",
+      "avantgarde_thesis": "몸에 옷을 맞추지 않는다. 수직으로 서 있는 검은 기둥 안에 몸이 들어갈 뿐이다.",
+      "note": "아방포켓롱조끼는 재입고 문구가 아니다. 두 포켓이 슬래브가 되고, 한쪽 밑단이 먼저 땅을 본다.",
+      "product_no": 6452,
+      "product_name": "아방포켓롱조끼",
+      "spec": "좌측 총장 108cm / 우측 언발 119cm / 빅포켓 폭 32cm",
+      "image": "assets/01-column.jpg",
+      "carousel_images": [
+        "assets/01-column.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/%EC%95%84%EB%B0%A9%ED%8F%AC%EC%BC%93%EB%A1%B1%EC%A1%B0%EB%81%BC/6452/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=l01-column",
+      "cta_word": "Column",
+      "slash_accent": false,
+      "reverse_layout": false,
+      "ig_sync": {
+        "auto_post": false,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      }
+    },
+    {
+      "id": "l02",
+      "cut_no": "02",
+      "issue": "ISSUE 00",
+      "cut_label": "DELAY",
+      "ko_label": "지연",
+      "headline": "뒤가\n한 박자 거절한다.",
+      "avantgarde_thesis": "대칭은 기성복의 예의다. 앞이 도착한 뒤에도 뒤가 한 박자 늦게 남는 시간차가 보스코노의 실루엣이다.",
+      "note": "정면 컷은 벌룬을 '풍성한 자켓'으로 죽인다. 등을 찍어야 지연이 산다. 앞은 도착하고, 뒤는 남아 있다.",
+      "product_no": 7657,
+      "product_name": "메리언발롱자켓",
+      "spec": "앞기장 78cm / 뒷기장 104cm (앞뒤 편차 26cm)",
+      "image": "assets/02-air.jpg",
+      "carousel_images": [
+        "assets/02-air.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/%EB%A9%94%EB%A6%AC%EC%96%B8%EB%B0%9C%EB%A1%B1%EC%9E%90%EC%BC%93/7657/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=l02-delay",
+      "cta_word": "Delay",
+      "slash_accent": false,
+      "reverse_layout": true,
+      "ig_sync": {
+        "auto_post": false,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      }
+    },
+    {
+      "id": "l03",
+      "cut_no": "03",
+      "issue": "ISSUE 00",
+      "cut_label": "DROP",
+      "ko_label": "낙하",
+      "headline": "손이 들어가면\n세계가 내려앉는다.",
+      "avantgarde_thesis": "포켓은 수납이 아니라 중력 장치다. 손이 들어가는 순간 옷의 중심축이 무너지며 태도가 바뀐다.",
+      "note": "포켓은 수납이 아니다. 무게를 아래로 보내는 장치다. 넣은 손은 이미 태도를 바꾼다.",
+      "product_no": 6452,
+      "product_name": "아방포켓롱조끼 / 아방빅포켓팬츠",
+      "spec": "언발 총장 119cm / 구조적 드롭 포켓 아키텍처",
+      "image": "assets/03-pocket.jpg",
+      "carousel_images": [
+        "assets/03-pocket.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/%EC%95%84%EB%B0%A9%ED%8F%AC%EC%BC%93%EB%A1%B1%EC%A1%B0%EB%81%BC/6452/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=l03-drop",
+      "cta_word": "Drop",
+      "slash_accent": false,
+      "reverse_layout": false,
+      "ig_sync": {
+        "auto_post": false,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      }
+    },
+    {
+      "id": "l04",
+      "cut_no": "04",
+      "issue": "ISSUE 00",
+      "cut_label": "AFTERIMAGE",
+      "ko_label": "잔향",
+      "headline": "스커트가\n원을 유기한다.",
+      "avantgarde_thesis": "부피는 과장이 아니라 옷 안에 가둔 공기다. 회전이 멈춘 뒤 1초 동안 남는 원형이 바로 설계다.",
+      "note": "정지컷에서 벌룬은 오해받는다. 회전이 끝난 1초, 천이 원으로 남는 그 프레임이 설계다.",
+      "product_no": 7174,
+      "product_name": "벌룬아방롱스커트",
+      "spec": "총장 91cm / 입체 벌룬 밑단 둘레 210cm",
+      "image": "assets/04-volume.jpg",
+      "carousel_images": [
+        "assets/04-volume.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/%EB%B2%8C%EB%A3%AC%EC%95%84%EB%B0%A9%EB%A1%B1%EC%8A%A4%EC%BB%A4%ED%8A%B8bcsk1043/7174/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=l04-afterimage",
+      "cta_word": "Air",
+      "slash_accent": false,
+      "reverse_layout": true,
+      "ig_sync": {
+        "auto_post": false,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      }
+    },
+    {
+      "id": "l05",
+      "cut_no": "05",
+      "issue": "ISSUE 00",
+      "cut_label": "CROP",
+      "ko_label": "절단",
+      "headline": "기장을 버리면\n태도가 커진다.",
+      "avantgarde_thesis": "허리를 드러내려는 크롭이 아니다. 길이를 과감히 베어낼 때 어깨의 사각형 건축이 비로소 거대해진다.",
+      "note": "크롭은 배를 보여주려는 옷이 아니다. 길이를 자르면 사각형이 더 크게 읽힌다.",
+      "product_no": 7630,
+      "product_name": "[B] 포키탑자켓",
+      "spec": "절단 크롭 총장 46cm / 구조적 어깨단면 52cm",
+      "image": "assets/05-crop.jpg",
+      "carousel_images": [
+        "assets/05-crop.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%ED%8F%AC%ED%82%A4%ED%83%91%EC%9E%90%EC%BC%93/7630/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=l05-crop",
+      "cta_word": "Crop",
+      "slash_accent": true,
+      "reverse_layout": false,
+      "ig_sync": {
+        "auto_post": false,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      }
+    },
+    {
+      "id": "l06",
+      "cut_no": "06",
+      "issue": "ISSUE 00",
+      "cut_label": "ALLEY",
+      "ko_label": "골목",
+      "headline": "골목이\n런웨이를 삼킨다.",
+      "avantgarde_thesis": "하얀 스튜디오 배경이 죽어야 비로소 걸음이 산다. 아방가르드는 포즈가 아니라 골목의 보폭이다.",
+      "note": "흰 배경을 버리면 박시 셔츠는 보폭이 된다. 아방가르드는 포즈가 아니라 걸음이다.",
+      "product_no": 7626,
+      "product_name": "박시아방셔츠",
+      "spec": "총장 84cm / 광폭 가슴단면 68cm / 드롭숄더 62cm",
+      "image": "assets/06-street.jpg",
+      "carousel_images": [
+        "assets/06-street.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/%EB%B0%95%EC%8B%9C%EC%95%84%EB%B0%A9%EC%85%94%EC%B8%A0/7626/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=l06-alley",
+      "cta_word": "Alley",
+      "slash_accent": false,
+      "reverse_layout": true,
+      "ig_sync": {
+        "auto_post": false,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      }
+    },
+    {
+      "id": "l07",
+      "cut_no": "07",
+      "issue": "ISSUE 00",
+      "cut_label": "NOIR",
+      "ko_label": "종결",
+      "headline": "한 장의 검정.\n코디 종료.",
+      "avantgarde_thesis": "색과 장식을 모두 덜어내면 오직 날 선 형태만 남는다. 세로 수직선 한 장으로 착장을 종결한다.",
+      "note": "장식을 더하지 않는다. 세로 한 줄이면 저녁은 끝난다. 색을 덜면 형태만 남는다.",
+      "product_no": 7287,
+      "product_name": "누아르원피스",
+      "spec": "수직 총장 124cm / 가슴단면 59cm (단독 완결 피스)",
+      "image": "assets/07-noir.jpg",
+      "carousel_images": [
+        "assets/07-noir.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/%EB%88%84%EC%95%84%EB%A5%B4%EC%9B%90%ED%94%BC%EC%8A%A4/7287/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=l07-noir",
+      "cta_word": "Noir",
+      "slash_accent": false,
+      "reverse_layout": false,
+      "ig_sync": {
+        "auto_post": false,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      }
+    },
+    {
+      "id": "l08",
+      "cut_no": "08",
+      "issue": "ISSUE 00",
+      "cut_label": "DRAWING",
+      "ko_label": "도면",
+      "headline": "이 선은\n장식이 아니다.",
+      "avantgarde_thesis": "드러난 봉제선은 장식이 아니다. 옷이 어떻게 해체되고 결합되었는지 증언하는 건축 도면이다.",
+      "note": "언발 조끼 아래 언발 티, 그 아래 벌룬 팬츠. 세 번 어긋나면 비로소 파격적인 균형이 완성된다.",
+      "product_no": 7223,
+      "product_name": "언발헤레조끼 6차 아카이브",
+      "spec": "최단 기장 69cm / 최장 비대칭 기장 96cm",
+      "image": "assets/08-stitch.jpg",
+      "carousel_images": [
+        "assets/08-stitch.jpg",
+        "assets/03-pocket.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/%EC%96%B8%EB%B0%9C%ED%97%A4%EB%A0%88%EC%A1%B0%EB%81%BC-6%EC%B0%A8-%EC%B6%94%EA%B0%80%EC%A0%9C%EC%9E%91/7223/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=returned-7223",
+      "cta_word": "Drawing",
+      "slash_accent": true,
+      "reverse_layout": true,
+      "ig_sync": {
+        "auto_post": false,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      }
+    }
+  ]
+}
