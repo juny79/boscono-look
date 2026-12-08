@@ -246,6 +246,34 @@
         "ig_media_id": null,
         "synced_at": null
       }
+    },
+    {
+      "id": "l09",
+      "cut_no": "09",
+      "issue": "FEED / LIVE",
+      "cut_label": "DRAWING",
+      "ko_label": "도면",
+      "headline": "사선이 몸을\n다시 재단한다.",
+      "avantgarde_thesis": "정중앙의 수직 단추선을 거부한다. 하이넥 칼라에서 밑단까지 휘어져 내려가는 파이핑 한 줄이 코트를 입는 건축 도면으로 바꾼다.",
+      "note": "울 93% 고밀도 부클 텍스처 위로 비대칭 S커브 여밈과 빅버튼이 중력의 궤적을 그린다. 카라를 세우면 단절이 되고, 펼치면 비대칭 라펠이 된다.",
+      "product_no": 7724,
+      "product_name": "[B라벨] 스타일코트",
+      "spec": "울 93% 국내제작 · 총장 109cm / 가슴단면 61cm / 어깨 43cm / 암홀 30cm (블랙·브라운)",
+      "image": "assets/09-style-coat.jpg",
+      "carousel_images": [
+        "assets/09-style-coat.jpg",
+        "assets/09-style-coat-detail.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%EC%8A%A4%ED%83%80%EC%9D%BC%EC%BD%94%ED%8A%B8/7724/?utm_source=look&utm_medium=editorial&utm_campaign=b_label_live&utm_content=l09-drawing-7724",
+      "cta_word": "B-Label",
+      "slash_accent": true,
+      "reverse_layout": false,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      }
     }
   ]
 }

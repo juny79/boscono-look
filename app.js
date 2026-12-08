@@ -80,23 +80,37 @@
     setHero(hi);
   }, 4200);
 
-  // 모달 열기/닫기
+  // 모달 열기/닫기 (다중 캐러셀 슬라이드 지원)
   function openModal(item) {
     if (!modal) return;
-    modalImg.src = item.image;
+    const slides = (item.carousel_images && item.carousel_images.length) ? item.carousel_images : [item.image];
+    modalImg.src = slides[0];
     modalImg.alt = item.product_name;
     const trackedMallUrl = decorateMallUrl(item.mall_url);
+    const slideBtns = slides.length > 1
+      ? `<div class="cta-row" style="margin-top:14px">${slides.map((s, idx) => `<button class="pill${idx === 0 ? ' active' : ''}" type="button" data-slide-src="${s}">FRAME 0${idx + 1}</button>`).join('')}</div>`
+      : '';
+
     modalBody.innerHTML = `
       <p class="k">${item.issue} · CUT ${item.cut_no} / ${item.cut_label}</p>
       <h2 style="white-space:pre-line">${item.headline}</h2>
       <p class="thesis-quote">${item.avantgarde_thesis}</p>
       <p class="note">${item.note}</p>
       <div class="spec-box"><strong>ARCHIVE SPEC · #${item.product_no}</strong><br/>${item.product_name}<br/>${item.spec}</div>
+      ${slideBtns}
       <div class="cta-row">
         <a class="pill" href="${trackedMallUrl}" target="_blank" rel="noopener">${item.cta_word} · 공식몰 피스 보기 ↗</a>
         <a class="pill" href="https://www.instagram.com/boscono_look/" target="_blank" rel="noopener">@boscono_look ↗</a>
       </div>
     `;
+    modalBody.querySelectorAll('[data-slide-src]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        modalImg.src = btn.dataset.slideSrc;
+        modalBody.querySelectorAll('[data-slide-src]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        cutFlash();
+      });
+    });
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     cutFlash();
@@ -143,9 +157,10 @@
       lookCountLabel.textContent = `${filtered.length} AVANT-GARDE CUTS · @BOSCONO_LOOK SYNC`;
     }
 
-    // 1. Archive Wall 카드 렌더링 (최신 추가된 컷이 먼저 보이도록 역순 정렬 옵션 대신 정순+신규 강조)
+    // 1. Archive Wall 카드 렌더링 (최신 업로드 컷이 인스타그램 피드처럼 최상단 좌측에 먼저 노출)
     if (wallGrid) {
-      wallGrid.innerHTML = filtered
+      const wallItems = [...filtered].sort((a, b) => Number(b.cut_no) - Number(a.cut_no));
+      wallGrid.innerHTML = wallItems
         .map((item) => {
           const syncLabel = item.ig_sync && item.ig_sync.synced ? 'IG SYNCED ✓' : '@boscono_look READY';
           return `
