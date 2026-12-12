@@ -389,6 +389,12 @@
         "synced": true,
         "ig_media_id": "18474818572190242",
         "synced_at": "2026-12-10T22:06:57.742613+00:00"
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false,
+        "fb_post_id": null,
+        "synced_at": null
       }
     }
   ]
