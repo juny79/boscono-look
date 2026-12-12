@@ -473,17 +473,80 @@
       if (lookCountLabel) lookCountLabel.textContent = 'ARCHIVE OFFLINE';
     });
 
-  window.addEventListener('mousemove', (e) => {
-    if (cur) {
-      cur.style.left = e.clientX + 'px';
-      cur.style.top = e.clientY + 'px';
+  // ── BOSCONO AVANT-GARDE CURSOR ENGINE (0ms Pinpoint + DELAY Blade + Slash Click) ──
+  const curCore = document.getElementById('curCore');
+  const curLabel = cur ? cur.querySelector('i') : null;
+  let mx = -100, my = -100, bx = -100, by = -100;
+  let cursorReady = false;
+
+  function animateBlade() {
+    if (cur && cursorReady) {
+      bx += (mx - bx) * 0.22;
+      by += (my - by) * 0.22;
+      cur.style.left = bx + 'px';
+      cur.style.top = by + 'px';
     }
+    requestAnimationFrame(animateBlade);
+  }
+  requestAnimationFrame(animateBlade);
+
+  window.addEventListener('mousemove', (e) => {
+    mx = e.clientX;
+    my = e.clientY;
+    if (!cursorReady) {
+      bx = mx;
+      by = my;
+      cursorReady = true;
+    }
+    if (curCore) {
+      curCore.style.left = mx + 'px';
+      curCore.style.top = my + 'px';
+      curCore.classList.add('visible');
+    }
+    if (cur) cur.classList.add('visible');
+
+    // 호버 요소별 아방가르드 상태 전환
+    const target = e.target;
+    const isAction = !!(target && target.closest && target.closest('a, button, .pill, .chip, .room-tile, .rs-item, .modal-close'));
+    const isInspect = !isAction && !!(target && target.closest && target.closest('.frame, .still, .sp-img'));
+
+    if (curCore) curCore.classList.toggle('is-action', isAction);
+    if (cur) {
+      cur.classList.toggle('is-action', isAction);
+      cur.classList.toggle('is-inspect', isInspect);
+    }
+    if (curLabel) {
+      curLabel.textContent = isAction ? 'CUT ↗' : isInspect ? 'INSPECT +' : 'ROOM';
+    }
+
     const on = document.querySelector('#heroStill img.on');
     if (on) {
-      const x = (e.clientX / innerWidth - 0.5) * 14;
-      const y = (e.clientY / innerHeight - 0.5) * 9;
+      const x = (mx / innerWidth - 0.5) * 14;
+      const y = (my / innerHeight - 0.5) * 9;
       on.style.transform = 'scale(1.12) translate(' + x + 'px,' + y + 'px)';
     }
+  });
+
+  window.addEventListener('mousedown', (e) => {
+    if (curCore) curCore.classList.add('is-down');
+    if (cur) cur.classList.add('is-down');
+    // 클릭 순간 크림슨 칼날 절개 슬래시 이펙트
+    const fx = document.createElement('span');
+    fx.className = 'cut-slash-fx';
+    fx.style.left = e.clientX + 'px';
+    fx.style.top = e.clientY + 'px';
+    document.body.appendChild(fx);
+    setTimeout(() => fx.remove(), 360);
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (curCore) curCore.classList.remove('is-down');
+    if (cur) cur.classList.remove('is-down');
+  });
+
+  document.addEventListener('mouseleave', () => {
+    if (curCore) curCore.classList.remove('visible');
+    if (cur) cur.classList.remove('visible');
   });
 
   function tick() {
