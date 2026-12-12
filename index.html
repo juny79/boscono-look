@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>BOSCONO LOOK — RADICAL AVANT-GARDE ARCHIVE</title>
-<meta name="description" content="행거를 거절한다. 언발, 벌룬, 박시, 포켓, 스티치. 보스코노 아방가르드 스타일을 해부하고 @boscono_look 과 실시간 동기화되는 디지털 편집실."/>
-<meta property="og:title" content="BOSCONO LOOK — 행거를 거절한다"/>
-<meta property="og:description" content="대칭은 예의다. 언발은 태도다. 보스코노 아방가르드 패션 아카이브."/>
-<meta property="og:image" content="https://juny79.github.io/boscono-look/assets/02-air.jpg"/>
+<title>BOSCONO LOOK — 8 ARCHITECTURAL GRAMMARS ARCHIVE</title>
+<meta name="description" content="행거를 거절한다. 보스코노 쇼핑몰의 아방가르드 의류를 8대 조형 문법(G01 기둥 ~ G08 도면) 전시실로 해부하고 @boscono_look 과 동기화되는 디지털 편집실."/>
+<meta property="og:title" content="BOSCONO LOOK — 8대 조형 문법 아카이브"/>
+<meta property="og:description" content="무작위 진열을 거부한다. G01 기둥부터 G08 도면까지, 보스코노 아방가르드 패션의 8개 전시실."/>
+<meta property="og:image" content="https://juny79.github.io/boscono-look/assets/g08-7724-b-style-coat-01.jpg"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 <style>
 :root{
-  --void:#050505;--paper:#e6d9c4;--ink:#e8ddd0;--mute:#8d867b;
+  --void:#050505;--surface:#0c0b0a;--paper:#e6d9c4;--ink:#e8ddd0;--mute:#8d867b;
   --rule:rgba(230,217,196,.16);--red:#e12f20;--flash:#f3ece2;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -26,22 +26,17 @@ body{
   line-height:1.55;overflow-x:hidden;cursor:none;
   transition:filter .35s ease, background .35s ease;
 }
-/* 파격 X-RAY 네거티브 도면 투시 모드 */
-body.xray{
-  background:#f2eee7;color:#090909;
-}
-body.xray img{
-  filter:invert(1) contrast(1.45) grayscale(1) !important;
-}
+body.xray{background:#f2eee7;color:#090909}
+body.xray img{filter:invert(1) contrast(1.45) grayscale(1) !important}
 body.xray .sheet.paper{background:#0b0b0b;color:#e8ddd0}
-body.xray .chapter{border-bottom:1px solid rgba(0,0,0,.2)}
+body.xray .room-tile,body.xray .wall-card,body.xray .spotlight-box{background:#e8e2d8;color:#090909;border-color:rgba(0,0,0,.22)}
 
 a{color:inherit;text-decoration:none}
 img{display:block;width:100%;height:100%;object-fit:cover}
 button{font:inherit;background:none;border:0;color:inherit;cursor:pointer}
 .en{font-family:"Archivo Narrow",sans-serif;letter-spacing:.22em;text-transform:uppercase}
 
-.grain{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.08;mix-blend-mode:overlay;
+.grain{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 .flash{position:fixed;inset:0;z-index:75;background:var(--flash);opacity:0;pointer-events:none}
@@ -55,185 +50,266 @@ button{font:inherit;background:none;border:0;color:inherit;cursor:pointer}
 .cur i{font-family:"Archivo Narrow",sans-serif;font-style:normal;font-size:8px;letter-spacing:.2em;opacity:.75}
 
 .bar{position:fixed;inset:0 0 auto 0;z-index:55;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 24px;mix-blend-mode:difference}
-.brand{font-family:"Archivo Narrow",sans-serif;font-weight:700;letter-spacing:.38em;font-size:12px}
-.brand small{display:block;letter-spacing:.26em;font-weight:500;font-size:9px;margin-top:4px;opacity:.72}
+.brand{font-family:"Archivo Narrow",sans-serif;font-weight:700;letter-spacing:.36em;font-size:12px}
+.brand small{display:block;letter-spacing:.24em;font-weight:500;font-size:9px;margin-top:4px;opacity:.72}
 .clock-wrap{display:flex;align-items:center;gap:12px}
 .clock{font-family:"Archivo Narrow",sans-serif;letter-spacing:.26em;font-size:11px;color:#ff4a3a}
 .live-dot{width:7px;height:7px;border-radius:50%;background:#ff3322;box-shadow:0 0 10px #ff3322;animation:pulse 1.6s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
-.bar nav{display:flex;gap:14px;align-items:center;justify-content:flex-end;font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-family:"Archivo Narrow",sans-serif}
+.bar nav{display:flex;gap:12px;align-items:center;justify-content:flex-end;font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-family:"Archivo Narrow",sans-serif}
 .pill{border:1px solid currentColor;padding:8px 13px;letter-spacing:.18em;font-size:10px;font-family:"Archivo Narrow",sans-serif;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s;display:inline-flex;align-items:center;gap:6px}
 .pill:hover,.pill.active{background:var(--red);border-color:var(--red);color:#fff}
 
-.cover{min-height:100svh;display:grid;grid-template-columns:1.18fr .82fr;border-bottom:1px solid var(--rule)}
-.cover-still{position:relative;min-height:100svh;overflow:hidden;background:#000}
+/* HERO */
+.cover{min-height:96svh;display:grid;grid-template-columns:1.16fr .84fr;border-bottom:1px solid var(--rule)}
+.cover-still{position:relative;min-height:96svh;overflow:hidden;background:#000}
 .cover-still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   transform:scale(1.08);filter:contrast(1.14) saturate(.74);opacity:0;transition:opacity .45s ease}
 .cover-still img.on{opacity:1}
 .rebate{position:absolute;left:0;top:0;bottom:0;width:18px;display:flex;flex-direction:column;justify-content:space-evenly;pointer-events:none;z-index:2;background:rgba(0,0,0,.55)}
 .rebate i{width:9px;height:6px;background:rgba(230,217,196,.45);margin-left:4px}
-.stamp{position:absolute;right:18px;bottom:18px;z-index:2;font-family:"Archivo Narrow",sans-serif;letter-spacing:.24em;font-size:11px;background:rgba(5,5,5,.72);padding:6px 10px;border:1px solid var(--rule)}
+.stamp{position:absolute;right:18px;bottom:18px;z-index:2;font-family:"Archivo Narrow",sans-serif;letter-spacing:.24em;font-size:11px;background:rgba(5,5,5,.76);padding:6px 10px;border:1px solid var(--rule)}
 .crosshair{position:absolute;inset:24px;border:1px dashed rgba(225,47,32,.32);pointer-events:none;z-index:2}
 .scan{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 0%,rgba(225,47,32,.10) 49%,transparent 52%);
   animation:scan 4.4s linear infinite;opacity:.65}
 @keyframes scan{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
 
-.cover-copy{padding:15vh 5vw 8vh 4vw;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
-.k{font-family:"Archivo Narrow",sans-serif;letter-spacing:.36em;font-size:11px;color:var(--red);margin-bottom:18px;text-transform:uppercase}
-h1,h2{font-family:"IBM Plex Sans KR",sans-serif;font-weight:500;letter-spacing:-.01em;line-height:1.05;word-break:keep-all}
-h1{font-size:clamp(42px,6.8vw,94px)}
+.cover-copy{padding:14vh 5vw 8vh 4vw;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.k{font-family:"Archivo Narrow",sans-serif;letter-spacing:.34em;font-size:11px;color:var(--red);margin-bottom:16px;text-transform:uppercase}
+h1,h2{font-family:"IBM Plex Sans KR",sans-serif;font-weight:500;letter-spacing:-.01em;line-height:1.06;word-break:keep-all}
+h1{font-size:clamp(40px,6.5vw,90px)}
 h1 .line{display:block;overflow:hidden}
 h1 .line span{display:block;transform:translateY(110%);animation:rise .7s cubic-bezier(.16,1,.3,1) forwards}
 h1 .line:nth-child(2) span{animation-delay:.08s}
 h1 .line:nth-child(3) span{animation-delay:.16s;color:var(--red)}
 @keyframes rise{to{transform:none}}
-.lede{margin-top:24px;max-width:30ch;font-size:16px;line-height:1.75;font-weight:300;color:#cfc3b3}
-.hero-actions{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
-.meta{margin-top:28px;display:flex;flex-wrap:wrap;gap:18px;font-size:11px;color:var(--mute);font-family:"Archivo Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase}
-.progress{position:absolute;left:4vw;top:18vh;width:2px;height:28vh;background:rgba(228,216,196,.12)}
+.lede{margin-top:22px;max-width:32ch;font-size:15.5px;line-height:1.75;font-weight:300;color:#cfc3b3}
+.hero-actions{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+.meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:18px;font-size:11px;color:var(--mute);font-family:"Archivo Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.progress{position:absolute;left:4vw;top:18vh;width:2px;height:26vh;background:rgba(228,216,196,.12)}
 .progress b{display:block;width:100%;height:0;background:var(--red);transition:height .25s}
 
-.tape{overflow:hidden;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:13px 0;white-space:nowrap;background:#0a0908}
-.tape b{display:inline-block;animation:run 24s linear infinite;font-family:"Archivo Narrow",sans-serif;letter-spacing:.32em;font-size:13px;font-weight:700;color:var(--paper)}
+.tape{overflow:hidden;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0;white-space:nowrap;background:#0a0908}
+.tape b{display:inline-block;animation:run 26s linear infinite;font-family:"Archivo Narrow",sans-serif;letter-spacing:.3em;font-size:12px;font-weight:700;color:var(--paper)}
 .tape b em{color:var(--red);font-style:normal}
 @keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-/* 아방가르드 스타일 컨트롤 바 (필터 & 뷰 모드) */
-.control-deck{
-  position:sticky;top:58px;z-index:45;
-  background:rgba(5,5,5,.9);backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--rule);
-  padding:14px 5vw;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between
-}
-.filter-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chip{
-  font-family:"Archivo Narrow",sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
-  padding:7px 12px;border:1px solid var(--rule);color:var(--mute);transition:all .2s
-}
-.chip:hover,.chip.on{border-color:var(--red);color:#fff;background:rgba(225,47,32,.22)}
-.count-badge{font-family:"Archivo Narrow",sans-serif;font-size:11px;letter-spacing:.2em;color:var(--mute)}
-
-.sheet{padding:88px 5vw}
+.sheet{padding:80px 5vw;border-bottom:1px solid var(--rule)}
 .sheet.paper{background:var(--paper);color:#161310}
 .sheet.paper .k{color:var(--red)}
-.sheet.paper .sub,.sheet.paper .why{color:#5a534b}
-h2{font-size:clamp(30px,4.8vw,64px)}
-.sub{margin-top:16px;max-width:38ch;line-height:1.75;font-weight:300;color:var(--mute)}
+.sheet.paper .sub{color:#5a534b}
+h2{font-size:clamp(28px,4.4vw,58px)}
+.sub{margin-top:14px;max-width:44ch;line-height:1.75;font-weight:300;color:var(--mute);font-size:15px}
 
-/* 아방가르드 브루탈리스트 갤러리 월 (지속 확장형 그리드) */
-.wall-grid{
-  margin-top:42px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px
+/* [LAYER 1] LATEST DROP SPOTLIGHT (최신 재해석 피스 전용 쇼케이스) */
+.spotlight-wrap{margin-top:34px;display:grid;gap:24px}
+.spotlight-box{
+  border:1px solid rgba(225,47,32,.45);background:linear-gradient(135deg,#0d0b0a 0%,#070707 100%);
+  display:grid;grid-template-columns:1.05fr .95fr;gap:0;overflow:hidden
 }
+.spotlight-frames{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#1a1715}
+.spotlight-frames.single{grid-template-columns:1fr}
+.spotlight-frames .sp-img{aspect-ratio:4/5;overflow:hidden;position:relative;cursor:zoom-in;background:#000}
+.spotlight-frames .sp-img img{transition:transform .5s ease}
+.spotlight-frames .sp-img:hover img{transform:scale(1.05)}
+.spotlight-frames .sp-label{
+  position:absolute;left:10px;bottom:10px;background:rgba(5,5,5,.82);border:1px solid var(--rule);
+  padding:3px 8px;font-family:"Archivo Narrow",sans-serif;font-size:9px;letter-spacing:.2em;color:var(--paper)
+}
+.spotlight-info{padding:36px 38px;display:flex;flex-direction:column;justify-content:center}
+.room-assign-pill{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:8px;
+  background:rgba(225,47,32,.16);border:1px solid var(--red);color:#fff;
+  padding:5px 11px;font-family:"Archivo Narrow",sans-serif;font-size:11px;letter-spacing:.2em;margin-bottom:18px
+}
+.spotlight-info h3{font-size:clamp(26px,3.2vw,42px);font-weight:500;line-height:1.12;white-space:pre-line}
+
+/* [LAYER 2] 8 GRAMMAR ROOMS 2x4 MATRIX (고정 8개 조형 전시실 보드) */
+.rooms-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.rooms-matrix{
+  margin-top:34px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px
+}
+.room-tile{
+  position:relative;border:1px solid var(--rule);background:var(--surface);
+  overflow:hidden;text-align:left;display:flex;flex-direction:column;
+  transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease
+}
+.room-tile:hover{border-color:rgba(230,217,196,.55);transform:translateY(-3px)}
+.room-tile.active{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.room-tile .rt-visual{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}
+.room-tile .rt-visual img{filter:contrast(1.12) saturate(.7) brightness(.82);transition:transform .45s ease,filter .3s}
+.room-tile:hover .rt-visual img,.room-tile.active .rt-visual img{transform:scale(1.06);filter:contrast(1.15) saturate(.88) brightness(.95)}
+.room-tile .rt-code{
+  position:absolute;left:10px;top:10px;background:rgba(5,5,5,.86);border:1px solid var(--rule);
+  padding:3px 8px;font-family:"Archivo Narrow",sans-serif;font-size:11px;letter-spacing:.2em;color:var(--red);font-weight:700
+}
+.room-tile .rt-count{
+  position:absolute;right:10px;top:10px;background:rgba(5,5,5,.86);border:1px solid var(--rule);
+  padding:3px 8px;font-family:"Archivo Narrow",sans-serif;font-size:10px;letter-spacing:.18em;color:var(--paper)
+}
+.room-tile .rt-count.multi{background:var(--red);border-color:var(--red);color:#fff}
+.room-tile .rt-body{padding:14px 15px;display:flex;flex-direction:column;gap:6px;flex:1}
+.room-tile .rt-title{display:flex;align-items:baseline;gap:8px;font-size:18px;font-weight:500}
+.room-tile .rt-title span.en{font-size:13px;color:var(--mute);letter-spacing:.18em}
+.room-tile .rt-desc{font-size:12.5px;color:#b5aa9b;line-height:1.5;font-weight:300}
+.room-tile .rt-targets{margin-top:auto;padding-top:8px;border-top:1px dashed rgba(230,217,196,.1);font-size:11px;color:var(--mute)}
+
+/* [LAYER 3] CURATED ROOM GALLERY (문법 클러스터별 정돈 갤러리) */
+.gallery-toolbar{
+  position:sticky;top:56px;z-index:45;
+  background:rgba(5,5,5,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--rule);
+  padding:12px 5vw;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between
+}
+.chip-bar{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  font-family:"Archivo Narrow",sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  padding:6px 11px;border:1px solid var(--rule);color:var(--mute);transition:all .2s
+}
+.chip:hover,.chip.on{border-color:var(--red);color:#fff;background:rgba(225,47,32,.24)}
+.count-badge{font-family:"Archivo Narrow",sans-serif;font-size:11px;letter-spacing:.2em;color:var(--paper)}
+
+.grammar-cluster{padding:46px 0;border-bottom:1px solid var(--rule)}
+.grammar-cluster:last-child{border-bottom:0;padding-bottom:0}
+.cluster-head{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;
+  padding-bottom:18px;margin-bottom:26px;border-bottom:1px solid rgba(230,217,196,.22)
+}
+.cluster-head .ch-left{display:flex;flex-direction:column;gap:6px}
+.cluster-head .ch-kicker{font-family:"Archivo Narrow",sans-serif;font-size:12px;letter-spacing:.28em;color:var(--red);font-weight:700}
+.cluster-head h3{font-size:clamp(22px,2.6vw,32px);font-weight:500}
+.cluster-head .ch-def{font-size:13.5px;color:#bfb4a5;font-weight:300;max-width:58ch}
+.cluster-head .ch-meta{font-family:"Archivo Narrow",sans-serif;font-size:11px;letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
+
+.wall-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .wall-card{
   position:relative;border:1px solid var(--rule);background:#0b0a09;overflow:hidden;
   display:flex;flex-direction:column;transition:transform .28s ease,border-color .28s ease
 }
 .wall-card:hover{transform:translateY(-4px);border-color:var(--red)}
-.wall-card .frame{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000}
+.wall-card .frame{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000;cursor:zoom-in}
 .wall-card .frame img{transition:transform .55s cubic-bezier(.16,1,.3,1),filter .35s;filter:contrast(1.1) saturate(.78)}
-.wall-card:hover .frame img{transform:scale(1.07);filter:contrast(1.22) saturate(.92)}
+.wall-card:hover .frame img{transform:scale(1.06);filter:contrast(1.2) saturate(.92)}
 .wall-card .cut-tag{
-  position:absolute;left:12px;top:12px;background:rgba(5,5,5,.82);border:1px solid var(--rule);
-  padding:4px 9px;font-family:"Archivo Narrow",sans-serif;font-size:10px;letter-spacing:.22em;color:var(--red)
+  position:absolute;left:12px;top:12px;background:rgba(5,5,5,.86);border:1px solid var(--rule);
+  padding:4px 9px;font-family:"Archivo Narrow",sans-serif;font-size:10px;letter-spacing:.2em;color:var(--paper);font-weight:700
 }
-.wall-card .ig-badge{
-  position:absolute;right:12px;top:12px;background:rgba(5,5,5,.82);border:1px solid rgba(230,217,196,.25);
+.wall-card .cut-tag em{color:var(--red);font-style:normal}
+.wall-card .status-tag{
+  position:absolute;right:12px;top:12px;background:rgba(5,5,5,.86);border:1px solid rgba(230,217,196,.25);
   padding:4px 8px;font-family:"Archivo Narrow",sans-serif;font-size:9px;letter-spacing:.18em;color:var(--paper)
 }
-.wall-card .meta-box{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.wall-card h3{font-size:21px;font-weight:500;line-height:1.22;white-space:pre-line}
-.wall-card .thesis{font-size:13px;color:#b8ad9e;line-height:1.6;font-weight:300;flex:1}
+.wall-card .status-tag.new{background:var(--red);border-color:var(--red);color:#fff}
+.wall-card .frames-pill{
+  position:absolute;right:12px;bottom:12px;background:rgba(5,5,5,.8);border:1px solid var(--rule);
+  padding:3px 7px;font-family:"Archivo Narrow",sans-serif;font-size:9px;letter-spacing:.16em;color:var(--paper)
+}
+.wall-card .meta-box{padding:18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.wall-card h4{font-size:21px;font-weight:500;line-height:1.22;white-space:pre-line}
+.wall-card .thesis{font-size:13px;color:#b8ad9e;line-height:1.62;font-weight:300;flex:1}
+.wall-card .spec-mini{font-size:11.5px;color:#8e8579;padding-top:6px}
 .wall-card .card-foot{
-  margin-top:10px;padding-top:12px;border-top:1px solid var(--rule);
-  display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--mute)
+  margin-top:8px;padding-top:12px;border-top:1px solid var(--rule);
+  display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;color:var(--paper)
 }
 
-/* 인덱스 리스트 */
-.index{margin-top:44px;border-top:1px solid rgba(22,19,16,.14)}
-.row{display:grid;grid-template-columns:64px 1fr 1.3fr 90px;gap:16px;align-items:center;padding:17px 0;border-bottom:1px solid rgba(22,19,16,.12);position:relative}
-.row .thumb{position:absolute;right:11%;top:50%;width:82px;height:108px;opacity:0;transform:translate(16px,-50%) rotate(6deg);transition:opacity .22s,transform .22s;pointer-events:none;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.32)}
-.row:hover .thumb{opacity:1;transform:translate(0,-50%) rotate(-4deg)}
-.row:hover .nm{color:var(--red)}
-.no{font-family:"Archivo Narrow",sans-serif;letter-spacing:.16em;color:var(--red);font-size:13px}
-.nm{font-size:25px;font-weight:500;letter-spacing:-.01em}
-.why{font-size:14px;line-height:1.5;font-weight:300}
-.go{font-size:10px;letter-spacing:.2em;text-align:right;text-transform:uppercase;font-family:"Archivo Narrow",sans-serif}
-
-/* 풀스크린 에디토리얼 챕터 */
-.chapter{display:grid;grid-template-columns:1.16fr .84fr;min-height:100svh;border-bottom:1px solid var(--rule)}
-.chapter.reverse{grid-template-columns:.84fr 1.16fr}
+/* [LAYER 4] FLAGSHIP 8 CHAPTERS & ROOM SUB-PIECES STRIP */
+.chapter{display:grid;grid-template-columns:1.15fr .85fr;min-height:100svh;border-bottom:1px solid var(--rule)}
+.chapter.reverse{grid-template-columns:.85fr 1.15fr}
 .chapter .still{min-height:100svh;overflow:hidden;position:relative;background:#000;cursor:zoom-in}
 .chapter .still img{animation:drift 22s ease-in-out infinite alternate;filter:contrast(1.1) saturate(.78)}
-@keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.12) translate3d(-2%,1.2%,0)}}
-.chapter .text{padding:11vh 6vw 9vh;display:flex;flex-direction:column;justify-content:flex-end}
+@keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.11) translate3d(-1.8%,1%,0)}}
+.chapter .text{padding:10vh 5.5vw 8vh;display:flex;flex-direction:column;justify-content:flex-end}
 .num{font-family:"Archivo Narrow",sans-serif;letter-spacing:.28em;font-size:11px;color:var(--red);margin-bottom:14px}
 .thesis-quote{
-  margin-top:18px;padding-left:14px;border-left:2px solid var(--red);
-  font-size:15px;line-height:1.7;color:var(--paper);font-weight:400;max-width:30ch
+  margin-top:16px;padding-left:14px;border-left:2px solid var(--red);
+  font-size:15px;line-height:1.7;color:var(--paper);font-weight:400;max-width:32ch
 }
-.note{margin-top:14px;max-width:30ch;line-height:1.75;font-weight:300;color:#b9aea0;font-size:14px}
+.note{margin-top:12px;max-width:32ch;line-height:1.72;font-weight:300;color:#b9aea0;font-size:14px}
 .spec-box{
-  margin-top:16px;padding:10px 12px;border:1px solid var(--rule);background:rgba(255,255,255,.02);
-  font-size:12px;color:#cfc3b3;max-width:32ch;line-height:1.6
+  margin-top:14px;padding:10px 12px;border:1px solid var(--rule);background:rgba(255,255,255,.02);
+  font-size:12px;color:#cfc3b3;max-width:34ch;line-height:1.6
 }
 .sku{margin-top:10px;font-size:12px;color:var(--mute);font-weight:300}
-.cta-row{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cta-row{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* 챕터 내부: 동일 조형 방에 수납된 다른 피스 미니 스트립 */
+.room-siblings{
+  margin-top:26px;padding-top:16px;border-top:1px solid var(--rule);max-width:38ch
+}
+.room-siblings .rs-label{
+  font-family:"Archivo Narrow",sans-serif;font-size:10px;letter-spacing:.22em;color:var(--mute);text-transform:uppercase;margin-bottom:10px
+}
+.rs-list{display:flex;flex-wrap:wrap;gap:10px}
+.rs-item{
+  display:flex;align-items:center;gap:10px;padding:6px 10px 6px 6px;
+  border:1px solid var(--rule);background:#0c0b0a;transition:border-color .2s;text-align:left
+}
+.rs-item:hover{border-color:var(--red)}
+.rs-item img{width:38px;height:48px;object-fit:cover;flex-shrink:0}
+.rs-item div{font-size:11.5px;line-height:1.35}
+.rs-item small{display:block;font-family:"Archivo Narrow",sans-serif;font-size:9.5px;letter-spacing:.16em;color:var(--red)}
 
 .slash{position:relative;display:inline-block}
 .slash:after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:2px;background:var(--red);transform:rotate(-7deg);opacity:.9;pointer-events:none}
 
 /* LEXICON 사전 */
-.vocab{font-size:clamp(26px,4.2vw,48px);line-height:1.28;max-width:15ch;font-weight:500}
+.vocab{font-size:clamp(26px,4.2vw,48px);line-height:1.28;max-width:16ch;font-weight:500}
 .vocab i{font-style:normal;color:var(--red)}
 .defs{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px 36px}
 .defs div{border-top:1px solid var(--rule);padding-top:16px}
 .defs dt{font-family:"Archivo Narrow",sans-serif;letter-spacing:.24em;font-size:12px;color:var(--red)}
 .defs dd{margin-top:8px;color:#c4b9aa;line-height:1.7;font-size:14px;font-weight:300}
 
-/* 아방가르드 해부 라이트박스 모달 */
+/* 도면 해부 라이트박스 모달 */
 .modal{
   position:fixed;inset:0;z-index:100;background:rgba(4,4,4,.95);backdrop-filter:blur(12px);
-  display:none;grid-template-columns:1.2fr .8fr;align-items:center;padding:5vh 5vw;gap:36px
+  display:none;grid-template-columns:1.15fr .85fr;align-items:center;padding:5vh 5vw;gap:36px
 }
 .modal.open{display:grid}
 .modal-img-wrap{height:86vh;position:relative;border:1px solid var(--rule);overflow:hidden;background:#000}
-.modal-close{position:absolute;top:24px;right:28px;font-family:"Archivo Narrow",sans-serif;letter-spacing:.24em;font-size:12px;padding:8px 14px;border:1px solid var(--paper)}
+.modal-close{position:absolute;top:22px;right:26px;font-family:"Archivo Narrow",sans-serif;letter-spacing:.24em;font-size:12px;padding:8px 14px;border:1px solid var(--paper)}
 
-footer{padding:54px 5vw 42px;border-top:1px solid var(--rule);display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:24px;color:var(--mute);font-size:13px;line-height:1.85;font-weight:300}
+footer{padding:54px 5vw 42px;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:24px;color:var(--mute);font-size:13px;line-height:1.85;font-weight:300}
 footer strong{display:block;font-family:"Archivo Narrow",sans-serif;color:var(--paper);letter-spacing:.26em;font-weight:700;margin-bottom:8px}
 
-.in{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+.in{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .in.show{opacity:1;transform:none}
 
-@media(max-width:900px){
+@media(max-width:1050px){
+  .rooms-matrix{grid-template-columns:repeat(2,1fr)}
+  .wall-grid{grid-template-columns:repeat(2,1fr)}
+  .spotlight-box{grid-template-columns:1fr}
+}
+@media(max-width:760px){
   body{cursor:auto}
   .cur,.grain,.progress{display:none}
   .bar nav a:not(.pill){display:none}
-  .cover,.chapter,.chapter.reverse,.modal,footer,.row{grid-template-columns:1fr}
-  .cover-still,.chapter .still{min-height:60vh}
+  .cover,.chapter,.chapter.reverse,.modal,footer,.rooms-matrix,.wall-grid{grid-template-columns:1fr}
+  .cover-still,.chapter .still{min-height:58vh}
   .cover-copy{padding:7vh 6vw}
+  .spotlight-info{padding:24px 20px}
   .defs{grid-template-columns:1fr}
-  .go{text-align:left}
-  .row .thumb{display:none}
-  .modal-img-wrap{height:48vh}
+  .modal-img-wrap{height:46vh}
 }
 </style>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
 <div class="flash" id="flash" aria-hidden="true"></div>
-<div class="cur" id="cur"><b>00</b><i>CUT</i></div>
+<div class="cur" id="cur"><b>G00</b><i>ROOM</i></div>
 
 <header class="bar">
-  <a class="brand" href="#top">BOSCONO<small>AVANT-GARDE LOOK ARCHIVE</small></a>
+  <a class="brand" href="#top">BOSCONO<small>8 ARCHITECTURAL GRAMMARS</small></a>
   <div class="clock-wrap">
     <span class="live-dot" title="@boscono_look Auto-Sync Active"></span>
     <div class="clock" id="clock">00:00:00</div>
   </div>
   <nav>
-    <a href="#wall">Archive Wall</a>
-    <a href="#looks">Chapters</a>
-    <a href="#words">Lexicon</a>
+    <a href="#spotlight">New Drop</a>
+    <a href="#rooms">8 Rooms</a>
+    <a href="#gallery">Archive</a>
+    <a href="#looks">Flagships</a>
     <button class="pill" id="xrayBtn" type="button" title="패턴·실루엣 투시 반전 모드">X-RAY</button>
     <a class="pill" href="https://www.instagram.com/boscono_look/" target="_blank" rel="noopener">@boscono_look</a>
     <a class="pill" href="https://boscono.co.kr/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=masthead" target="_blank" rel="noopener">Shop</a>
@@ -245,70 +321,74 @@ footer strong{display:block;font-family:"Archivo Narrow",sans-serif;color:var(--
     <div class="rebate" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="crosshair" aria-hidden="true"></div>
     <div class="scan" aria-hidden="true"></div>
-    <img class="on" src="assets/01-column.jpg" alt="기둥으로 다시 찍은 아방포켓롱조끼"/>
-    <img src="assets/02-air.jpg" alt="지연되는 메리언발롱자켓"/>
-    <img src="assets/04-volume.jpg" alt="원을 남기는 벌룬 스커트"/>
-    <img src="assets/07-noir.jpg" alt="한 장의 누아르"/>
-    <p class="stamp" id="heroStamp">LOOK 01 — COLUMN</p>
+    <img class="on" src="assets/g08-7724-b-style-coat-01.jpg" alt="G08 도면 — [B라벨] 스타일코트"/>
+    <img src="assets/01-column.jpg" alt="G01 기둥 — 아방포켓롱조끼"/>
+    <img src="assets/02-air.jpg" alt="G02 지연 — 메리언발롱자켓"/>
+    <img src="assets/04-volume.jpg" alt="G04 잔향 — 벌룬 스커트"/>
+    <p class="stamp" id="heroStamp">G08 · DRAWING — B-LABEL</p>
   </div>
   <div class="cover-copy">
     <div class="progress" aria-hidden="true"><b id="barFill"></b></div>
-    <p class="k">NOT FOR THE RACK · @BOSCONO_LOOK LIVE ARCHIVE</p>
+    <p class="k">NOT FOR THE RACK · 8 GRAMMAR ROOMS</p>
     <h1>
       <span class="line"><span>행거를</span></span>
       <span class="line"><span>거절한다.</span></span>
       <span class="line"><span>검정은 절단.</span></span>
     </h1>
-    <p class="lede">대칭은 예의다. 언발은 태도다. 부피는 과장이 아니라 공기이고, 박시는 몸을 다시 그리는 사각형이다. 이 페이지에 기록되는 모든 아방가르드 컷은 <strong>@boscono_look</strong> 인스타그램과 동기화된다.</p>
+    <p class="lede">옷을 무작위로 나열하지 않는다. 보스코노의 모든 의류는 <strong>G01 기둥</strong>부터 <strong>G08 도면</strong>까지 여덟 개의 불변하는 조형 전시실(Grammar Room) 안으로 해부·배치되며 <strong>@boscono_look</strong>과 실시간 동기화된다.</p>
     <div class="hero-actions">
-      <a class="pill" href="#wall">Explore Style Cuts</a>
-      <a class="pill" href="https://youtu.be/moQSjBJlMjs" target="_blank" rel="noopener">Watch Look Film ↗</a>
-      <a class="pill" href="https://www.instagram.com/boscono_look/" target="_blank" rel="noopener">Follow @boscono_look ↗</a>
+      <a class="pill" href="#rooms">8대 조형 전시실 입장 ↓</a>
+      <a class="pill" href="#spotlight">Latest Reinterpretation</a>
+      <a class="pill" href="https://youtu.be/moQSjBJlMjs" target="_blank" rel="noopener">Look Film ↗</a>
     </div>
-    <div class="meta"><span>Seoul Avant-Garde</span><span id="frameMeta">Cut 01 / 08</span><span>IG Auto-Sync Ready</span></div>
+    <div class="meta"><span>8 Fixed Grammars</span><span id="frameMeta">G01 — G08</span><span>@boscono_look Sync</span></div>
   </div>
 </section>
 
 <div class="tape" aria-hidden="true">
-  <b>UNEVEN <em>/</em> BALLOON <em>/</em> BOXY <em>/</em> POCKET <em>/</em> STITCH <em>/</em> NOIR <em>/</em> DECONSTRUCTION <em>/</em> @BOSCONO_LOOK <em>/</em> UNEVEN <em>/</em> BALLOON <em>/</em> BOXY <em>/</em> POCKET <em>/</em> STITCH <em>/</em> NOIR <em>/</em> DECONSTRUCTION <em>/</em> @BOSCONO_LOOK <em>/</em> </b>
+  <b>G01 COLUMN <em>/</em> G02 DELAY <em>/</em> G03 DROP <em>/</em> G04 AFTERIMAGE <em>/</em> G05 CROP <em>/</em> G06 ALLEY <em>/</em> G07 NOIR <em>/</em> G08 DRAWING <em>/</em> G01 COLUMN <em>/</em> G02 DELAY <em>/</em> G03 DROP <em>/</em> G04 AFTERIMAGE <em>/</em> G05 CROP <em>/</em> G06 ALLEY <em>/</em> G07 NOIR <em>/</em> G08 DRAWING <em>/</em> </b>
 </div>
 
-<!-- 지속 업데이트형 아방가르드 스타일 컨트롤 덱 -->
-<div class="control-deck" id="wall">
-  <div class="filter-group" id="filterBar">
-    <button class="chip on" data-filter="ALL">ALL CUTS</button>
-    <button class="chip" data-filter="COLUMN">COLUMN · 기둥</button>
-    <button class="chip" data-filter="DELAY">DELAY · 지연</button>
-    <button class="chip" data-filter="DROP">DROP · 낙하</button>
-    <button class="chip" data-filter="AFTERIMAGE">AFTERIMAGE · 잔향</button>
-    <button class="chip" data-filter="CROP">CROP · 절단</button>
-    <button class="chip" data-filter="ALLEY">ALLEY · 골목</button>
-    <button class="chip" data-filter="NOIR">NOIR · 종결</button>
-    <button class="chip" data-filter="DRAWING">DRAWING · 도면</button>
+<!-- [LAYER 1] LATEST DROP SPOTLIGHT (최신 재해석 피스 딱 1~3개 집중 조명) -->
+<section class="sheet" id="spotlight">
+  <p class="k">LAYER 01 · LATEST REINTERPRETATION SPOTLIGHT</p>
+  <h2 class="in">새로 절개된 실루엣.</h2>
+  <p class="sub in">최근 보스코노 쇼핑몰에서 추출되어 아방가르드 문법으로 재해석된 신작 피스. 무작위 번호가 아닌 고유 조형 전시실(G01~G08) 슬롯으로 즉시 귀속된다.</p>
+  <div class="spotlight-wrap" id="spotlightContainer"></div>
+</section>
+
+<!-- [LAYER 2] 8 ARCHITECTURAL GRAMMAR ROOMS (2x4 고정 전시실 보드) -->
+<section class="sheet" id="rooms">
+  <div class="rooms-header">
+    <div>
+      <p class="k">LAYER 02 · 8 ARCHITECTURAL GRAMMAR ROOMS</p>
+      <h2 class="in">여덟 개의 조형 전시실.</h2>
+      <p class="sub in">의류가 수백 벌로 늘어나도 보스코노 룩의 방은 여덟 개뿐이다. 원하는 조형 문법 전시실을 선택하면 해당 컨셉의 아카이브만 즉시 전개된다.</p>
+    </div>
+    <button class="pill active" id="resetRoomsBtn" type="button">ALL 8 ROOMS (GROUPED)</button>
   </div>
-  <span class="count-badge" id="lookCountLabel">ARCHIVE LOADING...</span>
+  <div class="rooms-matrix" id="roomsMatrix"></div>
+</section>
+
+<!-- [LAYER 3] STICKY FILTER & GROUPED ROOM GALLERY -->
+<div class="gallery-toolbar" id="gallery">
+  <div class="chip-bar" id="chipBar"></div>
+  <span class="count-badge" id="lookCountLabel">LOADING ROOMS...</span>
 </div>
 
-<!-- 1. 아방가르드 파격 스타일 월 (새 이미지 업로드 시 자동 확장) -->
 <section class="sheet">
-  <p class="k">AVANT-GARDE STYLE WALL · CONTINUOUS FEED</p>
-  <h2 class="in">기성복의 비례를 해체한다.<br>입는 건축으로서의 검정.</h2>
-  <p class="sub in">data/looks.json 과 assets/ 에 업로드된 새로운 아방가르드 룩은 즉시 이 아카이브 월에 게시되며 @boscono_look 인스타그램 피드로 자동 송출된다.</p>
-  <div class="wall-grid" id="wallGrid"></div>
+  <div id="clusteredGallery"></div>
 </section>
 
-<!-- 2. 에디토리얼 컷 인덱스 -->
-<section class="sheet paper" id="index">
-  <p class="k">LOOK INDEX</p>
-  <h2 class="in">옷을 진열하지 않는다.<br>형태를 절개한다.</h2>
-  <p class="sub in">상품명이 이미 지시문이다. 언발, 벌룬, 박시. 주인공은 얼굴이 아니라 기장과 무게다.</p>
-  <div class="index" id="indexList"></div>
+<!-- [LAYER 4] CURATED 8 FLAGSHIP CHAPTERS (무한 스크롤 방지: 문법별 대표 8챕터 고정) -->
+<section class="sheet paper" style="padding-bottom:44px">
+  <p class="k">LAYER 04 · THE 8 FLAGSHIP CHAPTERS</p>
+  <h2 class="in">여덟 문법의 원형(Archetype).</h2>
+  <p class="sub in">풀스크린 에디토리얼 챕터는 스크롤 피로를 막기 위해 언제나 8대 조형 문법의 대표 마스터피스 8편만 엄선해 고정 전시한다. 각 전시실에 추가된 신규 의류는 챕터 하단 아카이브 스트립에서 즉시 열람할 수 있다.</p>
 </section>
-
-<!-- 3. 풀스크린 아방가르드 챕터 스트림 (동적 렌더링) -->
 <div id="looks"></div>
 
-<!-- 4. 조형 사전 LEXICON -->
+<!-- LEXICON 사전 -->
 <section class="sheet" id="words">
   <p class="k">AVANT-GARDE LEXICON</p>
   <p class="vocab in">이름 안에 이미 <i>칼</i>이 들어 있다.</p>
@@ -317,12 +397,12 @@ footer strong{display:block;font-family:"Archivo Narrow",sans-serif;color:var(--
     <div><dt>02 · BALLOON (공기의 구조화)</dt><dd>회전이 멈출 때 옷 안에 공기가 남는다. 보스코노의 볼륨은 장식적 과장이 아니라 천이 세운 건축이다.</dd></div>
     <div><dt>03 · BOXY (인체 재정의)</dt><dd>어깨선이 몸의 한계를 넘어 확장된다. 인체 곡선에 순응하는 대신 사각형 면적으로 공간을 점유한다.</dd></div>
     <div><dt>04 · POCKET (중력의 이동)</dt><dd>포켓은 수납을 위한 주머니가 아니다. 손과 무게가 들어가는 순간 옷의 중심축을 무너뜨리는 장치다.</dd></div>
-    <div><dt>05 · STITCH (노출된 도면)</dt><dd>봉제선과 절개선은 숨기지 않는다. 실밥의 궤적이 곧 이 옷이 어떻게 해체되었는지 보여주는 설계도다.</dd></div>
+    <div><dt>05 · STITCH (노출된 도면)</dt><dd>봉제선과 절개선은 숨기지 않는다. 실밥과 파이핑의 궤적이 곧 이 옷이 어떻게 해체되었는지 보여주는 설계도다.</dd></div>
     <div><dt>06 · NOIR (침묵과 종결)</dt><dd>색채의 소음을 제거하면 오직 날카로운 외곽선만 남는다. 단 한 벌의 검정으로 모든 레이어링을 끝낸다.</dd></div>
   </dl>
 </section>
 
-<!-- 풀스크린 도면 해부 모달 -->
+<!-- 풀스크린 도면 해부 라이트박스 모달 -->
 <div class="modal" id="lookModal" aria-hidden="true">
   <button class="modal-close" id="modalClose" type="button">CLOSE [ESC]</button>
   <div class="modal-img-wrap"><img id="modalImg" src="" alt=""/></div>
@@ -331,9 +411,9 @@ footer strong{display:block;font-family:"Archivo Narrow",sans-serif;color:var(--
 
 <footer>
   <div>
-    <strong>BOSCONO LOOK — EDITORIAL LAB</strong>
-    공식몰 썸네일의 복제가 아니다. 보스코노의 아방가르드 의류를 조형·필름·선언문으로 재해석하는 디지털 편집실.<br/>
-    본 사이트에 게시되는 아카이브 이미지는 공식 에디토리얼 인스타그램 <b>@boscono_look</b> 과 자동 연동됩니다.
+    <strong>BOSCONO LOOK — 8 GRAMMAR ROOMS</strong>
+    공식몰 썸네일의 복제가 아니다. 보스코노의 아방가르드 의류를 8대 조형 문법(G01~G08) 전시실로 체계화한 디지털 편집실.<br/>
+    본 아카이브에 수납되는 모든 재해석 피스는 공식 에디토리얼 인스타그램 <b>@boscono_look</b> 과 자동 연동됩니다.
   </div>
   <div>
     <strong>CHANNELS</strong>
@@ -342,8 +422,8 @@ footer strong{display:block;font-family:"Archivo Narrow",sans-serif;color:var(--
     <p><a href="https://boscono.co.kr/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=footer" target="_blank" rel="noopener">Official Mall · boscono.co.kr</a></p>
   </div>
   <div>
-    <strong>ARCHIVE &amp; SYNC</strong>
-    <p>Source · <code>data/looks.json</code></p>
+    <strong>CURATION ARCHITECTURE</strong>
+    <p>Taxonomy · <code>G01 COLUMN — G08 DRAWING</code></p>
     <p>Auto-Sync · GitHub Actions → Meta Graph API</p>
     <p>CS 02-536-4145 · SEOUL</p>
   </div>

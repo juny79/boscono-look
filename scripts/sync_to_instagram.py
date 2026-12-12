@@ -35,8 +35,10 @@ def build_avantgarde_caption(item: dict) -> str:
     headline = item.get("headline", "").strip()
     thesis = item.get("avantgarde_thesis", "").strip()
     note = item.get("note", "").strip()
-    cut_no = item.get("cut_no", "00")
+    grammar_code = item.get("grammar_code") or f"G{item.get('cut_no', '01')}"
+    room_piece_no = int(item.get("room_piece_no") or 1)
     cut_label = item.get("cut_label", "CUT")
+    ko_label = item.get("ko_label", "")
     product_name = item.get("product_name", "BOSCONO ARCHIVE")
     product_no = item.get("product_no", "")
     spec = item.get("spec", "")
@@ -48,13 +50,18 @@ def build_avantgarde_caption(item: dict) -> str:
         "#해체주의패션 #독립디자이너 #다크미니멀 #여성의류"
     )
 
+    room_header = f"BOSCONO LOOK — ROOM {grammar_code} / {cut_label}"
+    if ko_label:
+        room_header += f" ({ko_label})"
+    room_header += f" · NO.{room_piece_no:02d}"
+
     lines = [
         headline,
         "",
         thesis,
         note,
         "",
-        f"BOSCONO LOOK — CUT {cut_no} / {cut_label}",
+        room_header,
         f"▪ Piece: {product_name}" + (f" (#{product_no})" if product_no else ""),
     ]
     if spec:

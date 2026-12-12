@@ -1,38 +1,97 @@
 {
   "site_meta": {
-    "title": "BOSCONO LOOK — RADICAL AVANT-GARDE ARCHIVE",
+    "title": "BOSCONO LOOK — 8 ARCHITECTURAL GRAMMARS ARCHIVE",
     "instagram_handle": "@boscono_look",
     "instagram_url": "https://www.instagram.com/boscono_look/",
     "mall_url": "https://boscono.co.kr/",
     "film_url": "https://youtu.be/moQSjBJlMjs",
-    "active_issue": "ISSUE 00"
+    "active_issue": "ISSUE 01 · B-LABEL & ARCHIVE"
   },
-  "issues": [
+  "grammars": [
     {
-      "id": "ISSUE 00",
-      "kicker": "NOT FOR THE RACK",
-      "headline_lines": [
-        "행거를",
-        "거절한다.",
-        "검정은 절단."
-      ],
-      "manifesto": "대칭은 예의다. 언발은 태도다. 부피는 과장이 아니라 공기이고, 박시는 몸을 다시 그리는 사각형이다."
+      "code": "G01",
+      "cut_label": "COLUMN",
+      "ko_label": "기둥",
+      "definition": "수직성 지배 — 몸의 굴곡을 지우고 땅까지 수직 기둥처럼 서는 구조",
+      "target_garments": "맥시 롱코트 · H라인/코쿤 롱조끼 · 발목 슬릿 아우터",
+      "cover_image": "assets/01-column.jpg",
+      "chapter_anchor": "l01"
     },
     {
-      "id": "FEED / LIVE",
-      "kicker": "CONTINUOUS CUTS",
-      "headline_lines": [
-        "버려진 기장이",
-        "거리의 건축이",
-        "된다."
-      ],
-      "manifesto": "새로 찍힌 아방가르드 실험 컷들이 실시간으로 적재되며 @boscono_look 인스타그램 그리드와 자동 동기화된다."
+      "code": "G02",
+      "cut_label": "DELAY",
+      "ko_label": "지연",
+      "definition": "시간차 비대칭 지배 — 앞이 도착한 뒤에도 뒷자락이 한 박자 늦게 남는 기장 편차",
+      "target_garments": "앞뒤 편차 언발란스 자켓 · 사선 헴라인 탑/니트/베스트",
+      "cover_image": "assets/02-air.jpg",
+      "chapter_anchor": "l02"
+    },
+    {
+      "code": "G03",
+      "cut_label": "DROP",
+      "ko_label": "낙하",
+      "definition": "중력·하중 지배 — 입체 빅포켓과 드레이프가 무게중심을 아래로 끌어내리는 장치",
+      "target_garments": "빅포켓 배기팬츠 · 입체 카고 스커트 · 드롭 포켓 베스트",
+      "cover_image": "assets/03-pocket.jpg",
+      "chapter_anchor": "l03"
+    },
+    {
+      "code": "G04",
+      "cut_label": "AFTERIMAGE",
+      "ko_label": "잔향",
+      "definition": "원형 공기 부피 지배 — 회전이 멈춘 직후에도 옷 안에 둥근 공기 구(Sphere)가 남는 설계",
+      "target_garments": "벌룬 롱스커트 · 아방 통큰 배기팬츠 · 입체 다트 하의",
+      "cover_image": "assets/04-volume.jpg",
+      "chapter_anchor": "l04"
+    },
+    {
+      "code": "G05",
+      "cut_label": "CROP",
+      "ko_label": "절단",
+      "definition": "수평 절단·비례 역전 지배 — 허리선을 과감히 잘라내어 어깨 사각 프레임을 확장하는 비례",
+      "target_garments": "크롭 자켓 · 숏 점퍼/블루종 · 미니 후드 베스트",
+      "cover_image": "assets/05-crop.jpg",
+      "chapter_anchor": "l05"
+    },
+    {
+      "code": "G06",
+      "cut_label": "ALLEY",
+      "ko_label": "골목",
+      "definition": "광폭 사각 어깨·보폭 지배 — 화이트 스튜디오 밖 거리의 바람과 부딪히는 박시 레이어링",
+      "target_garments": "오버사이즈 박시 셔츠 · 드롭숄더 루즈핏 탑 · 터틀넥",
+      "cover_image": "assets/06-street.jpg",
+      "chapter_anchor": "l06"
+    },
+    {
+      "code": "G07",
+      "cut_label": "NOIR",
+      "ko_label": "종결",
+      "definition": "단독 완결성 지배 — 추가 레이어링 없이 단 한 장의 칠흑 수직선으로 코디를 끝내는 옷",
+      "target_garments": "블랙 맥시 원피스 · 올인원 점프수트 · 자켓형 원피스",
+      "cover_image": "assets/07-noir.jpg",
+      "chapter_anchor": "l07"
+    },
+    {
+      "code": "G08",
+      "cut_label": "DRAWING",
+      "ko_label": "도면",
+      "definition": "선·봉제·해체 구조 지배 — 파이핑, 노출 스티치, 절개선이 곧 건축 설계도가 되는 옷",
+      "target_garments": "가죽 파이핑 코트 · 노출 스티치 자켓 · 절개 셋업",
+      "cover_image": "assets/g08-7724-b-style-coat-01.jpg",
+      "chapter_anchor": "l08"
     }
   ],
   "looks": [
     {
       "id": "l01",
+      "grammar_code": "G01",
+      "room_piece_no": 1,
       "cut_no": "01",
+      "display_badge": "G01 · COLUMN #01",
+      "is_flagship": true,
+      "is_latest_drop": false,
+      "label_line": "SIGNATURE",
+      "status_badge": "FLAGSHIP",
       "issue": "ISSUE 00",
       "cut_label": "COLUMN",
       "ko_label": "기둥",
@@ -46,7 +105,7 @@
       "carousel_images": [
         "assets/01-column.jpg"
       ],
-      "mall_url": "https://boscono.co.kr/product/%EC%95%84%EB%B0%A9%ED%8F%AC%EC%BC%93%EB%A1%B1%EC%A1%B0%EB%81%BC/6452/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=l01-column",
+      "mall_url": "https://boscono.co.kr/product/%EC%95%84%EB%B0%A9%ED%8F%AC%EC%BC%93%EB%A1%B1%EC%A1%B0%EB%81%BC/6452/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=g01-column-01",
       "cta_word": "Column",
       "slash_accent": false,
       "reverse_layout": false,
@@ -59,7 +118,14 @@
     },
     {
       "id": "l02",
+      "grammar_code": "G02",
+      "room_piece_no": 1,
       "cut_no": "02",
+      "display_badge": "G02 · DELAY #01",
+      "is_flagship": true,
+      "is_latest_drop": false,
+      "label_line": "SIGNATURE",
+      "status_badge": "FLAGSHIP",
       "issue": "ISSUE 00",
       "cut_label": "DELAY",
       "ko_label": "지연",
@@ -73,7 +139,7 @@
       "carousel_images": [
         "assets/02-air.jpg"
       ],
-      "mall_url": "https://boscono.co.kr/product/%EB%A9%94%EB%A6%AC%EC%96%B8%EB%B0%9C%EB%A1%B1%EC%9E%90%EC%BC%93/7657/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=l02-delay",
+      "mall_url": "https://boscono.co.kr/product/%EB%A9%94%EB%A6%AC%EC%96%B8%EB%B0%9C%EB%A1%B1%EC%9E%90%EC%BC%93/7657/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=g02-delay-01",
       "cta_word": "Delay",
       "slash_accent": false,
       "reverse_layout": true,
@@ -86,7 +152,14 @@
     },
     {
       "id": "l03",
+      "grammar_code": "G03",
+      "room_piece_no": 1,
       "cut_no": "03",
+      "display_badge": "G03 · DROP #01",
+      "is_flagship": true,
+      "is_latest_drop": false,
+      "label_line": "SIGNATURE",
+      "status_badge": "FLAGSHIP",
       "issue": "ISSUE 00",
       "cut_label": "DROP",
       "ko_label": "낙하",
@@ -100,7 +173,7 @@
       "carousel_images": [
         "assets/03-pocket.jpg"
       ],
-      "mall_url": "https://boscono.co.kr/product/%EC%95%84%EB%B0%A9%ED%8F%AC%EC%BC%93%EB%A1%B1%EC%A1%B0%EB%81%BC/6452/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=l03-drop",
+      "mall_url": "https://boscono.co.kr/product/%EC%95%84%EB%B0%A9%ED%8F%AC%EC%BC%93%EB%A1%B1%EC%A1%B0%EB%81%BC/6452/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=g03-drop-01",
       "cta_word": "Drop",
       "slash_accent": false,
       "reverse_layout": false,
@@ -113,7 +186,14 @@
     },
     {
       "id": "l04",
+      "grammar_code": "G04",
+      "room_piece_no": 1,
       "cut_no": "04",
+      "display_badge": "G04 · AFTERIMAGE #01",
+      "is_flagship": true,
+      "is_latest_drop": false,
+      "label_line": "SIGNATURE",
+      "status_badge": "FLAGSHIP",
       "issue": "ISSUE 00",
       "cut_label": "AFTERIMAGE",
       "ko_label": "잔향",
@@ -127,7 +207,7 @@
       "carousel_images": [
         "assets/04-volume.jpg"
       ],
-      "mall_url": "https://boscono.co.kr/product/%EB%B2%8C%EB%A3%AC%EC%95%84%EB%B0%A9%EB%A1%B1%EC%8A%A4%EC%BB%A4%ED%8A%B8bcsk1043/7174/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=l04-afterimage",
+      "mall_url": "https://boscono.co.kr/product/%EB%B2%8C%EB%A3%AC%EC%95%84%EB%B0%A9%EB%A1%B1%EC%8A%A4%EC%BB%A4%ED%8A%B8bcsk1043/7174/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=g04-afterimage-01",
       "cta_word": "Air",
       "slash_accent": false,
       "reverse_layout": true,
@@ -140,7 +220,14 @@
     },
     {
       "id": "l05",
+      "grammar_code": "G05",
+      "room_piece_no": 1,
       "cut_no": "05",
+      "display_badge": "G05 · CROP #01",
+      "is_flagship": true,
+      "is_latest_drop": false,
+      "label_line": "B-LABEL",
+      "status_badge": "B-LABEL · FLAGSHIP",
       "issue": "ISSUE 00",
       "cut_label": "CROP",
       "ko_label": "절단",
@@ -154,7 +241,7 @@
       "carousel_images": [
         "assets/05-crop.jpg"
       ],
-      "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%ED%8F%AC%ED%82%A4%ED%83%91%EC%9E%90%EC%BC%93/7630/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=l05-crop",
+      "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%ED%8F%AC%ED%82%A4%ED%83%91%EC%9E%90%EC%BC%93/7630/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=g05-crop-01",
       "cta_word": "Crop",
       "slash_accent": true,
       "reverse_layout": false,
@@ -167,7 +254,14 @@
     },
     {
       "id": "l06",
+      "grammar_code": "G06",
+      "room_piece_no": 1,
       "cut_no": "06",
+      "display_badge": "G06 · ALLEY #01",
+      "is_flagship": true,
+      "is_latest_drop": false,
+      "label_line": "SIGNATURE",
+      "status_badge": "FLAGSHIP",
       "issue": "ISSUE 00",
       "cut_label": "ALLEY",
       "ko_label": "골목",
@@ -181,7 +275,7 @@
       "carousel_images": [
         "assets/06-street.jpg"
       ],
-      "mall_url": "https://boscono.co.kr/product/%EB%B0%95%EC%8B%9C%EC%95%84%EB%B0%A9%EC%85%94%EC%B8%A0/7626/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=l06-alley",
+      "mall_url": "https://boscono.co.kr/product/%EB%B0%95%EC%8B%9C%EC%95%84%EB%B0%A9%EC%85%94%EC%B8%A0/7626/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=g06-alley-01",
       "cta_word": "Alley",
       "slash_accent": false,
       "reverse_layout": true,
@@ -194,7 +288,14 @@
     },
     {
       "id": "l07",
+      "grammar_code": "G07",
+      "room_piece_no": 1,
       "cut_no": "07",
+      "display_badge": "G07 · NOIR #01",
+      "is_flagship": true,
+      "is_latest_drop": false,
+      "label_line": "SIGNATURE",
+      "status_badge": "FLAGSHIP",
       "issue": "ISSUE 00",
       "cut_label": "NOIR",
       "ko_label": "종결",
@@ -208,7 +309,7 @@
       "carousel_images": [
         "assets/07-noir.jpg"
       ],
-      "mall_url": "https://boscono.co.kr/product/%EB%88%84%EC%95%84%EB%A5%B4%EC%9B%90%ED%94%BC%EC%8A%A4/7287/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=l07-noir",
+      "mall_url": "https://boscono.co.kr/product/%EB%88%84%EC%95%84%EB%A5%B4%EC%9B%90%ED%94%BC%EC%8A%A4/7287/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=g07-noir-01",
       "cta_word": "Noir",
       "slash_accent": false,
       "reverse_layout": false,
@@ -221,7 +322,14 @@
     },
     {
       "id": "l08",
+      "grammar_code": "G08",
+      "room_piece_no": 1,
       "cut_no": "08",
+      "display_badge": "G08 · DRAWING #01",
+      "is_flagship": true,
+      "is_latest_drop": false,
+      "label_line": "SIGNATURE",
+      "status_badge": "RETURNED · 6TH",
       "issue": "ISSUE 00",
       "cut_label": "DRAWING",
       "ko_label": "도면",
@@ -236,7 +344,7 @@
         "assets/08-stitch.jpg",
         "assets/03-pocket.jpg"
       ],
-      "mall_url": "https://boscono.co.kr/product/%EC%96%B8%EB%B0%9C%ED%97%A4%EB%A0%88%EC%A1%B0%EB%81%BC-6%EC%B0%A8-%EC%B6%94%EA%B0%80%EC%A0%9C%EC%9E%91/7223/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=returned-7223",
+      "mall_url": "https://boscono.co.kr/product/%EC%96%B8%EB%B0%9C%ED%97%A4%EB%A0%88%EC%A1%B0%EB%81%BC-6%EC%B0%A8-%EC%B6%94%EA%B0%80%EC%A0%9C%EC%9E%91/7223/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=g08-drawing-01",
       "cta_word": "Drawing",
       "slash_accent": true,
       "reverse_layout": true,
@@ -248,9 +356,17 @@
       }
     },
     {
-      "id": "l09",
-      "cut_no": "09",
-      "issue": "FEED / LIVE",
+      "id": "g08-7724",
+      "legacy_anchor": "l09",
+      "grammar_code": "G08",
+      "room_piece_no": 2,
+      "cut_no": "08",
+      "display_badge": "G08 · DRAWING #02",
+      "is_flagship": false,
+      "is_latest_drop": true,
+      "label_line": "B-LABEL",
+      "status_badge": "B-LABEL · IG LIVE ✓",
+      "issue": "ISSUE 01",
       "cut_label": "DRAWING",
       "ko_label": "도면",
       "headline": "사선이 몸을\n다시 재단한다.",
@@ -259,12 +375,12 @@
       "product_no": 7724,
       "product_name": "[B라벨] 스타일코트",
       "spec": "울 93% 국내제작 · 총장 109cm / 가슴단면 61cm / 어깨 43cm / 암홀 30cm (블랙·브라운)",
-      "image": "assets/09-style-coat.jpg",
+      "image": "assets/g08-7724-b-style-coat-01.jpg",
       "carousel_images": [
-        "assets/09-style-coat.jpg",
-        "assets/09-style-coat-detail.jpg"
+        "assets/g08-7724-b-style-coat-01.jpg",
+        "assets/g08-7724-b-style-coat-02.jpg"
       ],
-      "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%EC%8A%A4%ED%83%80%EC%9D%BC%EC%BD%94%ED%8A%B8/7724/?utm_source=look&utm_medium=editorial&utm_campaign=b_label_live&utm_content=l09-drawing-7724",
+      "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%EC%8A%A4%ED%83%80%EC%9D%BC%EC%BD%94%ED%8A%B8/7724/?utm_source=look&utm_medium=editorial&utm_campaign=b_label_live&utm_content=g08-drawing-02-7724",
       "cta_word": "B-Label",
       "slash_accent": true,
       "reverse_layout": false,
