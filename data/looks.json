@@ -32,7 +32,7 @@
       "ko_label": "낙하",
       "definition": "중력·하중 지배 — 입체 빅포켓과 드레이프가 무게중심을 아래로 끌어내리는 장치",
       "target_garments": "빅포켓 배기팬츠 · 입체 카고 스커트 · 드롭 포켓 베스트",
-      "cover_image": "assets/03-pocket.jpg",
+      "cover_image": "assets/g03-7672-c-cargo-balloon-01.jpg",
       "chapter_anchor": "l03"
     },
     {
@@ -447,7 +447,7 @@
       "cut_no": "05",
       "display_badge": "G05 · CROP #02",
       "is_flagship": false,
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "B-LABEL",
       "status_badge": "B-LABEL · NEW DROP",
       "issue": "ISSUE 01",
@@ -521,6 +521,49 @@
         "synced": true,
         "fb_post_id": "1479344941931811_122106136683573874",
         "synced_at": "2026-12-13T05:53:46.584140+00:00"
+      }
+    },
+    {
+      "id": "g03-7672",
+      "grammar_code": "G03",
+      "room_piece_no": 2,
+      "cut_no": "03",
+      "display_badge": "G03 · DROP #02",
+      "is_flagship": false,
+      "is_latest_drop": true,
+      "label_line": "C-LABEL",
+      "status_badge": "C-LABEL · NEW DROP",
+      "issue": "ISSUE 01",
+      "cut_label": "DROP",
+      "ko_label": "낙하",
+      "headline": "두 개의 포켓이\n중력의 방향을 바꾼다.",
+      "avantgarde_thesis": "주머니는 수납을 위해 달지 않는다. 허벅지 외곽에 매달린 두 개의 입체 빅포켓이 손과 공기의 무게를 받아 바지 전체의 중심축을 아래로 끌어내린다.",
+      "note": "크링클 매트 블랙 나일론의 벌룬 볼륨과 발목 와이드 커프스 테이퍼링이 결합된 C라벨 카고 피스. 손을 포켓에 넣는 순간 실루엣의 중력이 완성된다.",
+      "product_no": 7672,
+      "product_name": "[C라벨] 빅포켓벌룬카고팬츠",
+      "spec": "C라벨 · 허벅지 외곽 입체 셔링 빅포켓 · 발목 와이드 커프스 벌룬 카고 (₩95,400)",
+      "image": "assets/g03-7672-c-cargo-balloon-01.jpg",
+      "carousel_images": [
+        "assets/g03-7672-c-cargo-balloon-01.jpg",
+        "assets/g03-7672-c-cargo-balloon-02.jpg",
+        "assets/g03-7672-c-cargo-balloon-03.jpg",
+        "assets/g03-7672-c-cargo-balloon-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/c%EB%9D%BC%EB%B2%A8-%EB%B9%85%ED%8F%AC%EC%BC%93%EB%B2%8C%EB%A3%AC%EC%B9%B4%EA%B3%A0%ED%8C%AC%EC%B8%A0/7672/?utm_source=look&utm_medium=editorial&utm_campaign=c_label_live&utm_content=g03-drop-02-7672",
+      "cta_word": "C-Label",
+      "slash_accent": false,
+      "reverse_layout": false,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false,
+        "fb_post_id": null,
+        "synced_at": null
       }
     }
   ]
