@@ -114,6 +114,12 @@
         "synced": false,
         "ig_media_id": null,
         "synced_at": null
+      },
+      "threads_sync": {
+        "auto_post": false,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
       }
     },
     {
@@ -147,6 +153,12 @@
         "auto_post": false,
         "synced": false,
         "ig_media_id": null,
+        "synced_at": null
+      },
+      "threads_sync": {
+        "auto_post": false,
+        "synced": false,
+        "threads_media_id": null,
         "synced_at": null
       }
     },
@@ -182,6 +194,12 @@
         "synced": false,
         "ig_media_id": null,
         "synced_at": null
+      },
+      "threads_sync": {
+        "auto_post": false,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
       }
     },
     {
@@ -215,6 +233,12 @@
         "auto_post": false,
         "synced": false,
         "ig_media_id": null,
+        "synced_at": null
+      },
+      "threads_sync": {
+        "auto_post": false,
+        "synced": false,
+        "threads_media_id": null,
         "synced_at": null
       }
     },
@@ -250,6 +274,12 @@
         "synced": false,
         "ig_media_id": null,
         "synced_at": null
+      },
+      "threads_sync": {
+        "auto_post": false,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
       }
     },
     {
@@ -283,6 +313,12 @@
         "auto_post": false,
         "synced": false,
         "ig_media_id": null,
+        "synced_at": null
+      },
+      "threads_sync": {
+        "auto_post": false,
+        "synced": false,
+        "threads_media_id": null,
         "synced_at": null
       }
     },
@@ -318,6 +354,12 @@
         "synced": false,
         "ig_media_id": null,
         "synced_at": null
+      },
+      "threads_sync": {
+        "auto_post": false,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
       }
     },
     {
@@ -352,6 +394,12 @@
         "auto_post": false,
         "synced": false,
         "ig_media_id": null,
+        "synced_at": null
+      },
+      "threads_sync": {
+        "auto_post": false,
+        "synced": false,
+        "threads_media_id": null,
         "synced_at": null
       }
     },
@@ -395,6 +443,12 @@
         "synced": true,
         "fb_post_id": "1479344941931811_122105985687573874",
         "synced_at": "2026-12-13T01:45:37.297357+00:00"
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
       }
     },
     {
@@ -438,6 +492,12 @@
         "synced": true,
         "fb_post_id": "1479344941931811_122106033075573874",
         "synced_at": "2026-12-13T03:16:22.990422+00:00"
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
       }
     },
     {
@@ -478,6 +538,12 @@
         "synced": true,
         "fb_post_id": "1479344941931811_122106014283573874",
         "synced_at": "2026-12-13T02:40:01.711978+00:00"
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
       }
     },
     {
@@ -521,6 +587,12 @@
         "synced": true,
         "fb_post_id": "1479344941931811_122106136683573874",
         "synced_at": "2026-12-13T05:53:46.584140+00:00"
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
       }
     },
     {
@@ -564,6 +636,12 @@
         "synced": true,
         "fb_post_id": "1479344941931811_122106212379573874",
         "synced_at": "2026-12-13T07:52:37.517089+00:00"
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
       }
     },
     {
@@ -607,6 +685,12 @@
         "synced": true,
         "fb_post_id": "1479344941931811_122106223023573874",
         "synced_at": "2026-12-13T08:08:51.086171+00:00"
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
       }
     },
     {
@@ -650,6 +734,12 @@
         "synced": true,
         "fb_post_id": "1479344941931811_122106345783573874",
         "synced_at": "2026-12-13T10:36:35.924235+00:00"
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
       }
     },
     {
@@ -693,6 +783,12 @@
         "synced": true,
         "fb_post_id": "1479344941931811_122106454659573874",
         "synced_at": "2026-12-13T12:54:35.766498+00:00"
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
       }
     },
     {
@@ -736,6 +832,12 @@
         "synced": true,
         "fb_post_id": "1479344941931811_122106556737573874",
         "synced_at": "2026-12-13T14:54:45.135723+00:00"
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
       }
     }
   ]

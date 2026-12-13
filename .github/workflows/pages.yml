@@ -1,4 +1,4 @@
-name: Deploy BOSCONO LOOK & Auto-Sync Meta (Instagram + Facebook)
+name: Deploy BOSCONO LOOK & Auto-Sync Meta (Instagram + Facebook + Threads)
 
 on:
   push:
@@ -6,15 +6,15 @@ on:
   workflow_dispatch:
     inputs:
       look_id:
-        description: "특정 룩 ID만 지정 발행 (비워두면 미동기화 최신 1건 자동 발행)"
+        description: "특정 룩 ID만 지정 발행 (비워두면 미동기화 최신 건 자동 발행)"
         required: false
         default: ""
       platform:
-        description: "발행 채널 (both / instagram / facebook)"
+        description: "발행 채널 (all / instagram / facebook / threads / both)"
         required: false
-        default: "both"
+        default: "all"
       max_posts:
-        description: "채널별 최대 동시 발행 건수"
+        description: "채널별 최대 동시 발행 건수 (스레드 소급 일괄 발행 시 9 입력 가능)"
         required: false
         default: "1"
 
@@ -56,18 +56,20 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Auto-Publish New Look Images to Instagram & Facebook Page
+      - name: Auto-Publish New Look Images to Instagram, Facebook Page & Threads
         env:
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
           BOSCONO_LOOK_BASE_URL: "https://juny79.github.io/boscono-look"
         run: |
           LOOK_ARG=""
           if [ -n "${{ github.event.inputs.look_id }}" ]; then
             LOOK_ARG="--look-id ${{ github.event.inputs.look_id }}"
           fi
-          PLATFORM_ARG="${{ github.event.inputs.platform || 'both' }}"
+          PLATFORM_ARG="${{ github.event.inputs.platform || 'all' }}"
           MAX_ARG="${{ github.event.inputs.max_posts || '1' }}"
           python scripts/sync_to_instagram.py --platform "$PLATFORM_ARG" --max-posts "$MAX_ARG" $LOOK_ARG
 
@@ -77,6 +79,6 @@ jobs:
             git config user.name "boscono-look-bot"
             git config user.email "actions@github.com"
             git add data/looks.json
-            git commit -m "chore(meta-sync): mark published look synced on IG/FB [skip-ig]"
+            git commit -m "chore(meta-sync): mark published look synced on IG/FB/Threads [skip-ig]"
             git push origin main
           fi
