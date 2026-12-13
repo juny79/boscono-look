@@ -392,9 +392,9 @@
       },
       "fb_sync": {
         "auto_post": true,
-        "synced": false,
-        "fb_post_id": null,
-        "synced_at": null
+        "synced": true,
+        "fb_post_id": "1479344941931811_122105985687573874",
+        "synced_at": "2026-12-13T01:45:37.297357+00:00"
       }
     }
   ]
