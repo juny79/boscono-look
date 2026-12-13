@@ -15,6 +15,7 @@ BOSCONO LOOK Website → Meta Dual Auto-Publisher (@boscono_look Instagram + BOS
 import argparse
 import json
 import os
+import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -47,7 +48,7 @@ def build_avantgarde_caption(item: dict, platform: str = "instagram") -> str:
     cut_label = item.get("cut_label", "CUT")
     ko_label = item.get("ko_label", "")
     product_name = item.get("product_name", "BOSCONO ARCHIVE")
-    product_no = item.get("product_no", "")
+    search_keyword = re.sub(r"^\s*\[[^\]]+\]\s*", "", product_name).strip() or product_name
     spec = item.get("spec", "")
     item_id = item.get("id", "top")
 
@@ -69,7 +70,8 @@ def build_avantgarde_caption(item: dict, platform: str = "instagram") -> str:
         note,
         "",
         room_header,
-        f"▪ Piece: {product_name}" + (f" (#{product_no})" if product_no else ""),
+        f"▪ Piece: {product_name}",
+        f'▪ 보스코노 몰(boscono.co.kr) 검색: "{search_keyword}"',
     ]
     if spec:
         lines.append(f"▪ Spec: {spec}")
