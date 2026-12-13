@@ -641,15 +641,15 @@
       "reverse_layout": false,
       "ig_sync": {
         "auto_post": true,
-        "synced": false,
-        "ig_media_id": null,
-        "synced_at": null
+        "synced": true,
+        "ig_media_id": "18040924574887294",
+        "synced_at": "2026-12-13T10:36:24.109367+00:00"
       },
       "fb_sync": {
         "auto_post": true,
-        "synced": false,
-        "fb_post_id": null,
-        "synced_at": null
+        "synced": true,
+        "fb_post_id": "1479344941931811_122106345783573874",
+        "synced_at": "2026-12-13T10:36:35.924235+00:00"
       }
     }
   ]
