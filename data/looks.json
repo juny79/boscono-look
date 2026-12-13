@@ -68,7 +68,7 @@
       "ko_label": "종결",
       "definition": "단독 완결성 지배 — 추가 레이어링 없이 단 한 장의 칠흑 수직선으로 코디를 끝내는 옷",
       "target_garments": "블랙 맥시 원피스 · 올인원 점프수트 · 자켓형 원피스",
-      "cover_image": "assets/07-noir.jpg",
+      "cover_image": "assets/g07-7546-noir-graphic-dress-01.jpg",
       "chapter_anchor": "l07"
     },
     {
@@ -530,7 +530,7 @@
       "cut_no": "03",
       "display_badge": "G03 · DROP #02",
       "is_flagship": false,
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "C-LABEL",
       "status_badge": "C-LABEL · NEW DROP",
       "issue": "ISSUE 01",
@@ -650,6 +650,49 @@
         "synced": true,
         "fb_post_id": "1479344941931811_122106345783573874",
         "synced_at": "2026-12-13T10:36:35.924235+00:00"
+      }
+    },
+    {
+      "id": "g07-7546",
+      "grammar_code": "G07",
+      "room_piece_no": 2,
+      "cut_no": "16",
+      "display_badge": "G07 · NOIR #02",
+      "is_flagship": false,
+      "is_latest_drop": true,
+      "label_line": "SIGNATURE",
+      "status_badge": "NEW DROP",
+      "issue": "ISSUE 01",
+      "cut_label": "NOIR",
+      "ko_label": "종결",
+      "headline": "단 한 장으로\n모든 레이어를 끝낸다.",
+      "avantgarde_thesis": "덧입는 것은 망설임이다. 칠흑의 수직 원피스 한 벌과 가슴 위 거친 붓질만으로 실루엣은 완결된다.",
+      "note": "그래픽롱원피스는 추가 레이어링을 거부하는 단독 종결 구조다. 입체 카울 후드 넥과 곡선 힙 포켓, 걸을 때마다 열리는 하단 곡선 슬릿이 어둠 속에서 단호한 수직선을 완성한다.",
+      "product_no": 7546,
+      "product_name": "그래픽롱원피스",
+      "spec": "입체 카울 후드 넥 · 모노크롬 브러시 그래픽 · 곡선 힙 포켓 · 하단 사이드 곡선 슬릿",
+      "image": "assets/g07-7546-noir-graphic-dress-01.jpg",
+      "carousel_images": [
+        "assets/g07-7546-noir-graphic-dress-01.jpg",
+        "assets/g07-7546-noir-graphic-dress-02.jpg",
+        "assets/g07-7546-noir-graphic-dress-03.jpg",
+        "assets/g07-7546-noir-graphic-dress-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/%EA%B7%B8%EB%9E%98%ED%94%BD%EB%A1%B1%EC%9B%90%ED%94%BC%EC%8A%A4/7546/?utm_source=look&utm_medium=editorial&utm_campaign=issue01&utm_content=g07-noir-02",
+      "cta_word": "Noir",
+      "slash_accent": false,
+      "reverse_layout": true,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false,
+        "fb_post_id": null,
+        "synced_at": null
       }
     }
   ]
