@@ -23,7 +23,7 @@
       "ko_label": "지연",
       "definition": "시간차 비대칭 지배 — 앞이 도착한 뒤에도 뒷자락이 한 박자 늦게 남는 기장 편차",
       "target_garments": "앞뒤 편차 언발란스 자켓 · 사선 헴라인 탑/니트/베스트",
-      "cover_image": "assets/02-air.jpg",
+      "cover_image": "assets/g02-7673-c-diagonal-skirt-01.jpg",
       "chapter_anchor": "l02"
     },
     {
@@ -363,7 +363,7 @@
       "cut_no": "08",
       "display_badge": "G08 · DRAWING #02",
       "is_flagship": false,
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "B-LABEL",
       "status_badge": "B-LABEL · IG LIVE ✓",
       "issue": "ISSUE 01",
@@ -478,6 +478,49 @@
         "synced": true,
         "fb_post_id": "1479344941931811_122106014283573874",
         "synced_at": "2026-12-13T02:40:01.711978+00:00"
+      }
+    },
+    {
+      "id": "g02-7673",
+      "grammar_code": "G02",
+      "room_piece_no": 2,
+      "cut_no": "02",
+      "display_badge": "G02 · DELAY #02",
+      "is_flagship": false,
+      "is_latest_drop": true,
+      "label_line": "C-LABEL",
+      "status_badge": "C-LABEL · NEW DROP",
+      "issue": "ISSUE 01",
+      "cut_label": "DELAY",
+      "ko_label": "지연",
+      "headline": "두 줄의 사선이\n치마의 시간을 비튼다.",
+      "avantgarde_thesis": "수평으로 순응하는 롱스커트는 없다. 몸판을 역방향으로 가로지르는 두 줄의 사선 스트링이 원단을 당겨 비대칭의 굴곡과 보행의 시간차를 조각한다.",
+      "note": "매트한 광택의 크링클 나일론 위로 지그재그 사선 셔링 터널이 입체 볼륨을 형성한다. 스트링 장력에 따라 매 걸음 다른 실루엣으로 변주되는 C라벨 아방가르드 피스.",
+      "product_no": 7673,
+      "product_name": "[C라벨] 사선스트링롱스커트",
+      "spec": "C라벨 · 사선 이중 드로스트링 셔링 조절 · 크링클 매트 블랙 롱스커트 (₩76,000)",
+      "image": "assets/g02-7673-c-diagonal-skirt-01.jpg",
+      "carousel_images": [
+        "assets/g02-7673-c-diagonal-skirt-01.jpg",
+        "assets/g02-7673-c-diagonal-skirt-02.jpg",
+        "assets/g02-7673-c-diagonal-skirt-03.jpg",
+        "assets/g02-7673-c-diagonal-skirt-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/c%EB%9D%BC%EB%B2%A8-%EC%82%AC%EC%84%A0%EC%8A%A4%ED%8A%B8%EB%A7%81%EB%A1%B1%EC%8A%A4%EC%BB%A4%ED%8A%B8/7673/?utm_source=look&utm_medium=editorial&utm_campaign=c_label_live&utm_content=g02-delay-02-7673",
+      "cta_word": "C-Label",
+      "slash_accent": true,
+      "reverse_layout": true,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false,
+        "fb_post_id": null,
+        "synced_at": null
       }
     }
   ]
