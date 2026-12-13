@@ -14,7 +14,7 @@
       "ko_label": "기둥",
       "definition": "수직성 지배 — 몸의 굴곡을 지우고 땅까지 수직 기둥처럼 서는 구조",
       "target_garments": "맥시 롱코트 · H라인/코쿤 롱조끼 · 발목 슬릿 아우터",
-      "cover_image": "assets/01-column.jpg",
+      "cover_image": "assets/g01-7706-yohji-unbal-longcoat-01.jpg",
       "chapter_anchor": "l01"
     },
     {
@@ -487,7 +487,7 @@
       "cut_no": "02",
       "display_badge": "G02 · DELAY #02",
       "is_flagship": false,
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "C-LABEL",
       "status_badge": "C-LABEL · NEW DROP",
       "issue": "ISSUE 01",
@@ -607,6 +607,49 @@
         "synced": true,
         "fb_post_id": "1479344941931811_122106223023573874",
         "synced_at": "2026-12-13T08:08:51.086171+00:00"
+      }
+    },
+    {
+      "id": "g01-7706",
+      "grammar_code": "G01",
+      "room_piece_no": 2,
+      "cut_no": "15",
+      "display_badge": "G01 · COLUMN #02",
+      "is_flagship": false,
+      "is_latest_drop": true,
+      "label_line": "SIGNATURE",
+      "status_badge": "NEW DROP",
+      "issue": "ISSUE 01",
+      "cut_label": "COLUMN",
+      "ko_label": "기둥",
+      "headline": "중심선을 거부한\n칠흑의 사선 기둥.",
+      "avantgarde_thesis": "대칭은 복종이고, 사선은 저항이다. 몸의 중심축을 비틀어 내려가는 다섯 개의 단추가 검은 기둥에 균열을 새긴다.",
+      "note": "오버핏언발롱코트를 요지 야마모토식 해체주의 블랙으로 재해석했다. 래글런 코쿤 볼륨과 사선 오프센터 여밈, 비스듬히 기울어진 대형 패치 포켓이 콘크리트 공간 속에서 하나의 건축 조각처럼 서 있다.",
+      "product_no": 7706,
+      "product_name": "오버핏언발롱코트",
+      "spec": "사선 오프센터 5버튼 여밈 · 래글런 코쿤 실루엣 · 크링클 패딩 롱코트 · 대형 사선 패치 포켓",
+      "image": "assets/g01-7706-yohji-unbal-longcoat-01.jpg",
+      "carousel_images": [
+        "assets/g01-7706-yohji-unbal-longcoat-01.jpg",
+        "assets/g01-7706-yohji-unbal-longcoat-02.jpg",
+        "assets/g01-7706-yohji-unbal-longcoat-03.jpg",
+        "assets/g01-7706-yohji-unbal-longcoat-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/%EC%98%A4%EB%B2%84%ED%95%8F%EC%96%B8%EB%B0%9C%EB%A1%B1%EC%BD%94%ED%8A%B8/7706/?utm_source=look&utm_medium=editorial&utm_campaign=issue01&utm_content=g01-column-02",
+      "cta_word": "Column",
+      "slash_accent": true,
+      "reverse_layout": false,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false,
+        "fb_post_id": null,
+        "synced_at": null
       }
     }
   ]
