@@ -59,7 +59,7 @@
       "ko_label": "골목",
       "definition": "광폭 사각 어깨·보폭 지배 — 화이트 스튜디오 밖 거리의 바람과 부딪히는 박시 레이어링",
       "target_garments": "오버사이즈 박시 셔츠 · 드롭숄더 루즈핏 탑 · 터틀넥",
-      "cover_image": "assets/06-street.jpg",
+      "cover_image": "assets/g06-7712-b-marble-jacket-01.jpg",
       "chapter_anchor": "l06"
     },
     {
@@ -404,7 +404,7 @@
       "cut_no": "04",
       "display_badge": "G04 · AFTERIMAGE #02",
       "is_flagship": false,
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "B-LABEL",
       "status_badge": "B-LABEL · 2ND RETURNED",
       "issue": "ISSUE 01",
@@ -564,6 +564,49 @@
         "synced": true,
         "fb_post_id": "1479344941931811_122106212379573874",
         "synced_at": "2026-12-13T07:52:37.517089+00:00"
+      }
+    },
+    {
+      "id": "g06-7712",
+      "grammar_code": "G06",
+      "room_piece_no": 2,
+      "cut_no": "06",
+      "display_badge": "G06 · ALLEY #02",
+      "is_flagship": false,
+      "is_latest_drop": true,
+      "label_line": "B-LABEL",
+      "status_badge": "B-LABEL · NEW DROP",
+      "issue": "ISSUE 01",
+      "cut_label": "ALLEY",
+      "ko_label": "골목",
+      "headline": "솟아오른 깃이\n골목의 바람을 가른다.",
+      "avantgarde_thesis": "어깨를 덮는 자켓이 아니다. 날개처럼 치켜선 초대형 와이드 칼라와 광폭 박시 소매가 화이트 스튜디오를 벗어나 거리의 보폭을 건축한다.",
+      "note": "딥 에스프레소 로우 엄버 톤의 마블 자카드 울 텍스처, 더블 브레스티드 글로시 블랙 버튼과 와이드 플레어 백 실루엣이 밤골목의 직광 속에서 살아난다.",
+      "product_no": 7712,
+      "product_name": "[B라벨] 마블자켓",
+      "spec": "B라벨 · 초대형 조형 와이드 칼라 · 드롭숄더 박시 핏 · 마블 텍스처 울 블렌드 (₩179,000)",
+      "image": "assets/g06-7712-b-marble-jacket-01.jpg",
+      "carousel_images": [
+        "assets/g06-7712-b-marble-jacket-01.jpg",
+        "assets/g06-7712-b-marble-jacket-02.jpg",
+        "assets/g06-7712-b-marble-jacket-03.jpg",
+        "assets/g06-7712-b-marble-jacket-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%EB%A7%88%EB%B8%94%EC%9E%90%EC%BC%93/7712/?utm_source=look&utm_medium=editorial&utm_campaign=b_label_live&utm_content=g06-alley-02-7712",
+      "cta_word": "B-Label",
+      "slash_accent": false,
+      "reverse_layout": true,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false,
+        "fb_post_id": null,
+        "synced_at": null
       }
     }
   ]
