@@ -14,7 +14,7 @@
       "ko_label": "기둥",
       "definition": "수직성 지배 — 몸의 굴곡을 지우고 땅까지 수직 기둥처럼 서는 구조",
       "target_garments": "맥시 롱코트 · H라인/코쿤 롱조끼 · 발목 슬릿 아우터",
-      "cover_image": "assets/g01-7706-yohji-unbal-longcoat-01.jpg",
+      "cover_image": "assets/g01-7378-b-baha-longcoat-01.jpg",
       "chapter_anchor": "l01"
     },
     {
@@ -573,7 +573,7 @@
       "cut_no": "06",
       "display_badge": "G06 · ALLEY #02",
       "is_flagship": false,
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "B-LABEL",
       "status_badge": "B-LABEL · NEW DROP",
       "issue": "ISSUE 01",
@@ -693,6 +693,49 @@
         "synced": true,
         "fb_post_id": "1479344941931811_122106454659573874",
         "synced_at": "2026-12-13T12:54:35.766498+00:00"
+      }
+    },
+    {
+      "id": "g01-7378",
+      "grammar_code": "G01",
+      "room_piece_no": 3,
+      "cut_no": "17",
+      "display_badge": "G01 · COLUMN #03",
+      "is_flagship": false,
+      "is_latest_drop": true,
+      "label_line": "B-LABEL",
+      "status_badge": "NEW DROP",
+      "issue": "ISSUE 01",
+      "cut_label": "COLUMN",
+      "ko_label": "기둥",
+      "headline": "열주 사이에 선\n회색 울의 직립 기둥.",
+      "avantgarde_thesis": "허리를 조이지 않는 코트만이 건축이 된다. 어깨에서 발목까지 단 한 번도 꺾이지 않는 수직 슬래브가 몸의 윤곽을 지운다.",
+      "note": "[B라벨] 바하롱코트는 밀도 높은 차콜 멜란지 울 위에 정교한 수직 절개선과 사선 코너 플랩 사각 빅포켓을 얹었다. 노출 콘크리트 열주 사이에서도 흔들리지 않는 단단한 기둥의 비례를 완성한다.",
+      "product_no": 7378,
+      "product_name": "[B라벨] 바하롱코트",
+      "spec": "노칼라 V넥 수직 맥시 실루엣 · 차콜 멜란지 헤비 울 · 사선 코너 버튼 플랩 사각 빅포켓",
+      "image": "assets/g01-7378-b-baha-longcoat-01.jpg",
+      "carousel_images": [
+        "assets/g01-7378-b-baha-longcoat-01.jpg",
+        "assets/g01-7378-b-baha-longcoat-02.jpg",
+        "assets/g01-7378-b-baha-longcoat-03.jpg",
+        "assets/g01-7378-b-baha-longcoat-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%EB%B0%94%ED%95%98%EB%A1%B1%EC%BD%94%ED%8A%B8bcot1522/7378/?utm_source=look&utm_medium=editorial&utm_campaign=issue01&utm_content=g01-column-03",
+      "cta_word": "Column",
+      "slash_accent": true,
+      "reverse_layout": false,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false,
+        "fb_post_id": null,
+        "synced_at": null
       }
     }
   ]
