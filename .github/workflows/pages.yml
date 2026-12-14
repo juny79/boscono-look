@@ -44,7 +44,7 @@ jobs:
 
   sync_instagram:
     needs: deploy_pages
-    if: "!contains(github.event.head_commit.message, '[skip-ig]')"
+    if: "always() && !contains(github.event.head_commit.message, '[skip-ig]')"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
