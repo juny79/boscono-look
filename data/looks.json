@@ -590,9 +590,9 @@
       },
       "threads_sync": {
         "auto_post": true,
-        "synced": false,
-        "threads_media_id": null,
-        "synced_at": null
+        "synced": true,
+        "threads_media_id": "18114117983213232",
+        "synced_at": "2026-12-14T12:14:17.646882+00:00"
       }
     },
     {
