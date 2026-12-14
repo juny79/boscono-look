@@ -511,7 +511,7 @@ def main():
             if (args.look_id and it.get("id") == args.look_id)
             or (not args.look_id and it.get("ig_sync", {}).get("auto_post", False) and not it.get("ig_sync", {}).get("synced", False))
         ]
-        for item in (ig_candidates if args.look_id else ig_candidates[-args.max_posts :]):
+        for item in (ig_candidates if args.look_id else ig_candidates[: args.max_posts]):
             try:
                 res = publish_to_instagram(item, ig_account_id, access_token, dry_run=args.dry_run)
                 results.append(res)
@@ -531,7 +531,7 @@ def main():
             if (args.look_id and it.get("id") == args.look_id)
             or (not args.look_id and it.get("fb_sync", {}).get("auto_post", False) and not it.get("fb_sync", {}).get("synced", False))
         ]
-        for item in (fb_candidates if args.look_id else fb_candidates[-args.max_posts :]):
+        for item in (fb_candidates if args.look_id else fb_candidates[: args.max_posts]):
             try:
                 res = publish_to_facebook_page(item, fb_page_id, access_token, dry_run=args.dry_run)
                 results.append(res)
@@ -555,7 +555,7 @@ def main():
                 and not it.get("threads_sync", {}).get("synced", False)
             )
         ]
-        for item in (th_candidates if args.look_id else th_candidates[-args.max_posts :]):
+        for item in (th_candidates if args.look_id else th_candidates[: args.max_posts]):
             try:
                 res = publish_to_threads(item, threads_user_id, threads_access_token, dry_run=args.dry_run)
                 results.append(res)
