@@ -74,6 +74,7 @@ jobs:
           python scripts/sync_to_instagram.py --platform "$PLATFORM_ARG" --max-posts "$MAX_ARG" $LOOK_ARG
 
       - name: Commit Synced State back to data/looks.json
+        if: always()
         run: |
           if ! git diff --quiet data/looks.json; then
             git config user.name "boscono-look-bot"
