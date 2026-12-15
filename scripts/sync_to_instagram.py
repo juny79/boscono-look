@@ -449,23 +449,41 @@ def publish_to_threads(
             )
             child_ids.append(child["id"])
 
-        time.sleep(3)
-        carousel = graph_post(
-            f"{THREADS_API_BASE}/{resolved_uid}/threads",
-            {
-                "media_type": "CAROUSEL",
-                "children": ",".join(child_ids),
-                "text": text,
-                "access_token": threads_access_token,
-            },
-        )
+        for cid in child_ids:
+            wait_for_threads_container(cid, threads_access_token, retries=12, delay_sec=3)
+
+        carousel = None
+        for attempt in range(1, 4):
+            try:
+                carousel = graph_post(
+                    f"{THREADS_API_BASE}/{resolved_uid}/threads",
+                    {
+                        "media_type": "CAROUSEL",
+                        "children": ",".join(child_ids),
+                        "text": text,
+                        "access_token": threads_access_token,
+                    },
+                )
+                break
+            except RuntimeError:
+                if attempt == 3:
+                    raise
+                time.sleep(5)
         creation_id = carousel["id"]
 
-    wait_for_threads_container(creation_id, threads_access_token)
-    published = graph_post(
-        f"{THREADS_API_BASE}/{resolved_uid}/threads_publish",
-        {"creation_id": creation_id, "access_token": threads_access_token},
-    )
+    wait_for_threads_container(creation_id, threads_access_token, retries=12, delay_sec=3)
+    published = None
+    for attempt in range(1, 4):
+        try:
+            published = graph_post(
+                f"{THREADS_API_BASE}/{resolved_uid}/threads_publish",
+                {"creation_id": creation_id, "access_token": threads_access_token},
+            )
+            break
+        except RuntimeError:
+            if attempt == 3:
+                raise
+            time.sleep(5)
     return {
         "platform": "threads",
         "mode": "PUBLISHED",
@@ -572,6 +590,8 @@ def main():
         LOOKS_JSON_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print(json.dumps({"status": "COMPLETED", "updated_json": updated, "results": results}, ensure_ascii=False, indent=2))
+    if any(r.get("mode") == "ERROR" for r in results):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
