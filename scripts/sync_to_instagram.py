@@ -590,7 +590,11 @@ def main():
         LOOKS_JSON_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print(json.dumps({"status": "COMPLETED", "updated_json": updated, "results": results}, ensure_ascii=False, indent=2))
-    if any(r.get("mode") == "ERROR" for r in results):
+    errors = [r for r in results if r.get("mode") == "ERROR"]
+    for err in errors:
+        safe_msg = str(err.get("error", "")).replace("\r", " ").replace("\n", " ")[:400]
+        print(f"::error title={err.get('platform')}-sync::{err.get('look_id')} -> {safe_msg}")
+    if errors:
         raise SystemExit(1)
 
 
