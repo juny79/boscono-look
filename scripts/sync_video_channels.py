@@ -1,0 +1,428 @@
+#!/usr/bin/env python3
+"""
+BOSCONO LOOK — Approval-Gated 5-Channel Short-Form Video Auto-Publisher
+(Instagram Reels · Facebook Reels · Threads Video · YouTube Shorts · TikTok)
+──────────────────────────────────────────────────────────────────────────────
+동작 원칙:
+  1. `data/looks.json`에서 `video_sync.approved == True` 인 항목만 발행 대상으로 취급한다.
+     (미승인 영상 `approved: false` 는 어떤 채널에도 절대 자동 업로드되지 않음!)
+  2. 채널별 독립 상태(`ig_reels`, `fb_reels`, `threads_video`, `youtube_shorts`, `tiktok`)를 추적해
+     이미 발행된 채널은 건너뛰고 미발행 채널만 안전하게 게시한다.
+  3. 시크릿이 아직 등록되지 않은 채널(예: YouTube / TikTok 초기 설정 전)은 오류 없이
+     `SKIPPED_NO_SECRET` 처리하여, 준비된 채널(IG Reels / FB Reels / Threads Video)부터 즉시 발행한다.
+"""
+import argparse
+import json
+import os
+import re
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+from sync_to_instagram import (
+    GRAPH_API_BASE,
+    LOOKS_JSON_PATH,
+    PUBLIC_SITE_BASE,
+    REPO_ROOT,
+    THREADS_API_BASE,
+    build_avantgarde_caption,
+    get_facebook_page_token,
+    graph_get,
+    graph_post,
+    resolve_threads_user_id,
+    wait_for_public_asset,
+    wait_for_threads_container,
+)
+
+
+def _http_json(req: Request, timeout: int = 60) -> dict:
+    try:
+        with urlopen(req, timeout=timeout) as resp:
+            raw = resp.read().decode("utf-8", "ignore")
+            return json.loads(raw) if raw.strip() else {}
+    except HTTPError as exc:
+        body = exc.read().decode("utf-8", "ignore")
+        raise RuntimeError(f"{req.get_method()} {req.full_url} HTTP {exc.code}: {body}") from exc
+
+
+def _wait_ig_video_container(creation_id: str, access_token: str, retries: int = 24, delay_sec: int = 5) -> None:
+    for attempt in range(1, retries + 1):
+        resp = graph_get(
+            f"{GRAPH_API_BASE}/{creation_id}",
+            {"fields": "status_code,status", "access_token": access_token},
+        )
+        code = resp.get("status_code")
+        if code == "FINISHED":
+            return
+        if code in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"IG Reels 컨테이너 처리 실패 ({code}): {resp}")
+        if attempt < retries:
+            time.sleep(delay_sec)
+    raise RuntimeError(f"IG Reels 컨테이너 처리 타임아웃: {creation_id}")
+
+
+def publish_ig_reels(item: dict, video_url: str, ig_account_id: str, access_token: str, dry_run: bool = False) -> dict:
+    if not (ig_account_id and access_token):
+        return {"channel": "ig_reels", "mode": "SKIPPED_NO_SECRET", "look_id": item["id"]}
+    caption = build_avantgarde_caption(item, platform="instagram")
+    if dry_run:
+        return {"channel": "ig_reels", "mode": "DRY_RUN", "look_id": item["id"], "video_url": video_url}
+
+    if not wait_for_public_asset(video_url, retries=8, delay_sec=5):
+        raise RuntimeError(f"공개 영상 URL 접근 불가: {video_url}")
+
+    container = graph_post(
+        f"{GRAPH_API_BASE}/{ig_account_id}/media",
+        {
+            "media_type": "REELS",
+            "video_url": video_url,
+            "caption": caption,
+            "share_to_feed": "true",
+            "access_token": access_token,
+        },
+    )
+    creation_id = container["id"]
+    _wait_ig_video_container(creation_id, access_token)
+    published = graph_post(
+        f"{GRAPH_API_BASE}/{ig_account_id}/media_publish",
+        {"creation_id": creation_id, "access_token": access_token},
+    )
+    return {
+        "channel": "ig_reels",
+        "mode": "PUBLISHED",
+        "look_id": item["id"],
+        "media_id": published.get("id"),
+    }
+
+
+def publish_fb_reels(item: dict, video_url: str, fb_page_id: str, user_access_token: str, dry_run: bool = False) -> dict:
+    if not (fb_page_id and user_access_token):
+        return {"channel": "fb_reels", "mode": "SKIPPED_NO_SECRET", "look_id": item["id"]}
+    description = build_avantgarde_caption(item, platform="facebook")
+    if dry_run:
+        return {"channel": "fb_reels", "mode": "DRY_RUN", "look_id": item["id"], "video_url": video_url}
+
+    if not wait_for_public_asset(video_url, retries=8, delay_sec=5):
+        raise RuntimeError(f"공개 영상 URL 접근 불가: {video_url}")
+
+    page_token = get_facebook_page_token(fb_page_id, user_access_token)
+
+    # Phase 1: Start
+    start_resp = graph_post(
+        f"{GRAPH_API_BASE}/{fb_page_id}/video_reels",
+        {"upload_phase": "start", "access_token": page_token},
+    )
+    video_id = start_resp["video_id"]
+    upload_url = start_resp["upload_url"]
+
+    # Phase 2: Hosted URL transfer to rupload.facebook.com
+    up_req = Request(
+        upload_url,
+        data=b"",
+        method="POST",
+        headers={
+            "Authorization": f"OAuth {page_token}",
+            "file_url": video_url,
+        },
+    )
+    _http_json(up_req, timeout=120)
+
+    # Phase 3: Finish & Publish
+    time.sleep(5)
+    finish_resp = graph_post(
+        f"{GRAPH_API_BASE}/{fb_page_id}/video_reels",
+        {
+            "upload_phase": "finish",
+            "video_id": video_id,
+            "video_state": "PUBLISHED",
+            "description": description,
+            "access_token": page_token,
+        },
+    )
+    return {
+        "channel": "fb_reels",
+        "mode": "PUBLISHED",
+        "look_id": item["id"],
+        "media_id": finish_resp.get("post_id") or video_id,
+    }
+
+
+def publish_threads_video(item: dict, video_url: str, threads_user_id: str, threads_access_token: str, dry_run: bool = False) -> dict:
+    if not threads_access_token:
+        return {"channel": "threads_video", "mode": "SKIPPED_NO_SECRET", "look_id": item["id"]}
+    text = build_avantgarde_caption(item, platform="threads")
+    if dry_run:
+        return {"channel": "threads_video", "mode": "DRY_RUN", "look_id": item["id"], "video_url": video_url}
+
+    if not wait_for_public_asset(video_url, retries=8, delay_sec=5):
+        raise RuntimeError(f"공개 영상 URL 접근 불가: {video_url}")
+
+    resolved_uid = resolve_threads_user_id(threads_user_id, threads_access_token)
+    container = graph_post(
+        f"{THREADS_API_BASE}/{resolved_uid}/threads",
+        {
+            "media_type": "VIDEO",
+            "video_url": video_url,
+            "text": text,
+            "access_token": threads_access_token,
+        },
+    )
+    creation_id = container["id"]
+    wait_for_threads_container(creation_id, threads_access_token, retries=24, delay_sec=5)
+    published = graph_post(
+        f"{THREADS_API_BASE}/{resolved_uid}/threads_publish",
+        {"creation_id": creation_id, "access_token": threads_access_token},
+    )
+    return {
+        "channel": "threads_video",
+        "mode": "PUBLISHED",
+        "look_id": item["id"],
+        "media_id": published.get("id"),
+    }
+
+
+def publish_youtube_shorts(
+    item: dict,
+    local_mp4: Path,
+    client_id: str,
+    client_secret: str,
+    refresh_token: str,
+    dry_run: bool = False,
+) -> dict:
+    if not (client_id and client_secret and refresh_token):
+        return {"channel": "youtube_shorts", "mode": "SKIPPED_NO_SECRET", "look_id": item["id"]}
+
+    product_name = item.get("product_name", "BOSCONO ARCHIVE")
+    search_keyword = re.sub(r"^\s*\[[^\]]+\]\s*", "", product_name).strip() or product_name
+    badge = item.get("display_badge") or item.get("grammar_code", "LOOK")
+    title = f"BOSCONO LOOK | {product_name} ({badge}) #Shorts"[:100]
+    description = build_avantgarde_caption(item, platform="facebook") + "\n\n#Shorts #bosconolook #아방가르드패션"
+
+    if dry_run:
+        return {"channel": "youtube_shorts", "mode": "DRY_RUN", "look_id": item["id"], "title": title}
+
+    # 1. Exchange Refresh Token for Access Token
+    tok_req = Request(
+        "https://oauth2.googleapis.com/token",
+        data=urlencode(
+            {
+                "client_id": client_id,
+                "client_secret": client_secret,
+                "refresh_token": refresh_token,
+                "grant_type": "refresh_token",
+            }
+        ).encode("utf-8"),
+        method="POST",
+    )
+    access_token = _http_json(tok_req)["access_token"]
+
+    # 2. Initiate Resumable Upload
+    video_bytes = local_mp4.read_bytes()
+    meta = {
+        "snippet": {
+            "title": title,
+            "description": description,
+            "tags": ["Shorts", "bosconolook", "보스코노룩", "보스코노", search_keyword, "아방가르드패션"],
+            "categoryId": "26",  # Howto & Style
+        },
+        "status": {
+            "privacyStatus": "public",
+            "selfDeclaredMadeForKids": False,
+        },
+    }
+    init_req = Request(
+        "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+        data=json.dumps(meta).encode("utf-8"),
+        method="POST",
+        headers={
+            "Authorization": f"Bearer {access_token}",
+            "Content-Type": "application/json; charset=UTF-8",
+            "X-Upload-Content-Length": str(len(video_bytes)),
+            "X-Upload-Content-Type": "video/mp4",
+        },
+    )
+    try:
+        with urlopen(init_req, timeout=30) as resp:
+            upload_url = resp.headers.get("Location")
+    except HTTPError as exc:
+        body = exc.read().decode("utf-8", "ignore")
+        raise RuntimeError(f"YouTube upload init HTTP {exc.code}: {body}") from exc
+
+    # 3. Upload MP4 Binary
+    put_req = Request(
+        upload_url,
+        data=video_bytes,
+        method="PUT",
+        headers={
+            "Authorization": f"Bearer {access_token}",
+            "Content-Type": "video/mp4",
+            "Content-Length": str(len(video_bytes)),
+        },
+    )
+    uploaded = _http_json(put_req, timeout=180)
+    return {
+        "channel": "youtube_shorts",
+        "mode": "PUBLISHED",
+        "look_id": item["id"],
+        "media_id": uploaded.get("id"),
+    }
+
+
+def publish_tiktok_inbox(
+    item: dict,
+    local_mp4: Path,
+    client_key: str,
+    client_secret: str,
+    refresh_token: str,
+    dry_run: bool = False,
+) -> dict:
+    if not (client_key and client_secret and refresh_token):
+        return {"channel": "tiktok", "mode": "SKIPPED_NO_SECRET", "look_id": item["id"]}
+    if dry_run:
+        return {"channel": "tiktok", "mode": "DRY_RUN", "look_id": item["id"], "file": str(local_mp4)}
+
+    # 1. Refresh TikTok Access Token
+    tok_req = Request(
+        "https://open.tiktokapis.com/v2/oauth/token/",
+        data=urlencode(
+            {
+                "client_key": client_key,
+                "client_secret": client_secret,
+                "grant_type": "refresh_token",
+                "refresh_token": refresh_token,
+            }
+        ).encode("utf-8"),
+        method="POST",
+        headers={"Content-Type": "application/x-www-form-urlencoded"},
+    )
+    access_token = _http_json(tok_req)["access_token"]
+
+    # 2. Init Inbox Draft Video Upload
+    video_bytes = local_mp4.read_bytes()
+    size = len(video_bytes)
+    init_req = Request(
+        "https://open.tiktokapis.com/v2/post/publish/inbox/video/init/",
+        data=json.dumps(
+            {
+                "source_info": {
+                    "source": "FILE_UPLOAD",
+                    "video_size": size,
+                    "chunk_size": size,
+                    "total_chunk_count": 1,
+                }
+            }
+        ).encode("utf-8"),
+        method="POST",
+        headers={
+            "Authorization": f"Bearer {access_token}",
+            "Content-Type": "application/json; charset=UTF-8",
+        },
+    )
+    init_resp = _http_json(init_req, timeout=30)
+    data_obj = init_resp.get("data", {})
+    upload_url = data_obj["upload_url"]
+    publish_id = data_obj.get("publish_id")
+
+    # 3. PUT MP4 Binary
+    put_req = Request(
+        upload_url,
+        data=video_bytes,
+        method="PUT",
+        headers={
+            "Content-Type": "video/mp4",
+            "Content-Range": f"bytes 0-{size - 1}/{size}",
+            "Content-Length": str(size),
+        },
+    )
+    try:
+        with urlopen(put_req, timeout=180):
+            pass
+    except HTTPError as exc:
+        body = exc.read().decode("utf-8", "ignore")
+        raise RuntimeError(f"TikTok upload PUT HTTP {exc.code}: {body}") from exc
+
+    return {
+        "channel": "tiktok",
+        "mode": "PUBLISHED_INBOX",
+        "look_id": item["id"],
+        "media_id": publish_id,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Approval-gated 5-channel video auto-publisher for boscono-look")
+    parser.add_argument("--look-id", type=str, default="", help="특정 look id만 지정 발행")
+    parser.add_argument("--max-posts", type=int, default=1, help="채널별 최대 발행 건수 (기본 1)")
+    parser.add_argument("--dry-run", action="store_true", help="실제 API 호출 없이 검증 출력")
+    args = parser.parse_args()
+
+    ig_account_id = os.environ.get("INSTAGRAM_ACCOUNT_ID", "").strip()
+    fb_page_id = os.environ.get("FACEBOOK_PAGE_ID", "").strip()
+    meta_token = os.environ.get("META_ACCESS_TOKEN", "").strip()
+    threads_uid = os.environ.get("THREADS_USER_ID", "").strip()
+    threads_token = os.environ.get("THREADS_ACCESS_TOKEN", "").strip()
+    yt_cid = os.environ.get("YOUTUBE_CLIENT_ID", "").strip()
+    yt_csec = os.environ.get("YOUTUBE_CLIENT_SECRET", "").strip()
+    yt_rtok = os.environ.get("YOUTUBE_REFRESH_TOKEN", "").strip()
+    tt_key = os.environ.get("TIKTOK_CLIENT_KEY", "").strip()
+    tt_sec = os.environ.get("TIKTOK_CLIENT_SECRET", "").strip()
+    tt_rtok = os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip()
+
+    payload = json.loads(LOOKS_JSON_PATH.read_text(encoding="utf-8"))
+    looks = payload.get("looks", [])
+
+    results = []
+    updated = False
+
+    approved_items = [
+        it for it in looks
+        if it.get("video_sync", {}).get("approved", False)
+        and it.get("video_sync", {}).get("video_path")
+        and (not args.look_id or it.get("id") == args.look_id)
+    ]
+
+    for item in approved_items[: args.max_posts if not args.look_id else len(approved_items)]:
+        vs = item["video_sync"]
+        rel_video = vs["video_path"].lstrip("/")
+        local_mp4 = REPO_ROOT / rel_video
+        video_url = f"{PUBLIC_SITE_BASE}/{rel_video}"
+        channels = vs.setdefault("channels", {})
+
+        channel_jobs = [
+            ("ig_reels", lambda: publish_ig_reels(item, video_url, ig_account_id, meta_token, args.dry_run)),
+            ("fb_reels", lambda: publish_fb_reels(item, video_url, fb_page_id, meta_token, args.dry_run)),
+            ("threads_video", lambda: publish_threads_video(item, video_url, threads_uid, threads_token, args.dry_run)),
+            ("youtube_shorts", lambda: publish_youtube_shorts(item, local_mp4, yt_cid, yt_csec, yt_rtok, args.dry_run)),
+            ("tiktok", lambda: publish_tiktok_inbox(item, local_mp4, tt_key, tt_sec, tt_rtok, args.dry_run)),
+        ]
+
+        for ch_name, fn in channel_jobs:
+            ch_state = channels.setdefault(ch_name, {"synced": False, "media_id": None, "synced_at": None})
+            if ch_state.get("synced"):
+                continue
+            try:
+                res = fn()
+                results.append(res)
+                if res["mode"] in ("PUBLISHED", "PUBLISHED_INBOX"):
+                    ch_state["synced"] = True
+                    ch_state["media_id"] = res.get("media_id")
+                    ch_state["synced_at"] = datetime.now(timezone.utc).isoformat()
+                    updated = True
+            except (HTTPError, URLError, RuntimeError, KeyError) as exc:
+                safe_msg = str(exc).replace("\r", " ").replace("\n", " ")[:400]
+                results.append({"channel": ch_name, "mode": "ERROR", "look_id": item["id"], "error": safe_msg})
+                print(f"::error title=video-{ch_name}::{item['id']} -> {safe_msg}")
+
+    if updated:
+        LOOKS_JSON_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    print(json.dumps({"status": "COMPLETED", "updated_json": updated, "results": results}, ensure_ascii=False, indent=2))
+    if any(r.get("mode") == "ERROR" for r in results):
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

@@ -838,6 +838,37 @@
         "synced": true,
         "threads_media_id": "18103866560436897",
         "synced_at": "2026-12-14T09:46:26.132971+00:00"
+      },
+      "video_sync": {
+        "approved": true,
+        "video_path": "assets/videos/g01-7378.mp4",
+        "channels": {
+          "ig_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "fb_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "threads_video": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "youtube_shorts": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "tiktok": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          }
+        }
       }
     }
   ]
