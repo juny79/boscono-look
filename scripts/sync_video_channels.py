@@ -74,15 +74,22 @@ def publish_ig_reels(item: dict, video_url: str, ig_account_id: str, access_toke
     if not wait_for_public_asset(video_url, retries=8, delay_sec=5):
         raise RuntimeError(f"공개 영상 URL 접근 불가: {video_url}")
 
+    cover_rel = (item.get("image") or "").lstrip("/")
+    cover_url = f"{PUBLIC_SITE_BASE}/{cover_rel}" if cover_rel else ""
+
+    media_params = {
+        "media_type": "REELS",
+        "video_url": video_url,
+        "caption": caption,
+        "share_to_feed": "true",
+        "access_token": access_token,
+    }
+    if cover_url:
+        media_params["cover_url"] = cover_url
+
     container = graph_post(
         f"{GRAPH_API_BASE}/{ig_account_id}/media",
-        {
-            "media_type": "REELS",
-            "video_url": video_url,
-            "caption": caption,
-            "share_to_feed": "true",
-            "access_token": access_token,
-        },
+        media_params,
     )
     creation_id = container["id"]
     _wait_ig_video_container(creation_id, access_token)

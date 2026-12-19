@@ -326,10 +326,7 @@ def render_look_video(look_id: str, output_path: Path) -> dict:
                 # Slight dark dip crossfade for editorial gravitas
                 frame = f1 * (1.0 - alpha) + f2 * alpha
 
-            # Opening fade-in (0.4s)
-            if f_idx < 12:
-                frame = frame * (f_idx / 12.0)
-
+            # Frame 0 starts at 100% brightness so Reels/Shorts/TikTok auto-thumbnails are crisp (no black frame)
             proc.stdin.write(frame.astype(np.uint8).tobytes())
 
         proc.stdin.close()
