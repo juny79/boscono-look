@@ -28,7 +28,7 @@ from urllib.request import Request, urlopen
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 LOOKS_JSON_PATH = REPO_ROOT / "data" / "looks.json"
-PUBLIC_SITE_BASE = os.environ.get("BOSCONO_LOOK_BASE_URL", "https://juny79.github.io/boscono-look").rstrip("/")
+PUBLIC_SITE_BASE = os.environ.get("BOSCONO_LOOK_BASE_URL", "https://www.boscono-look.art").rstrip("/")
 GRAPH_API_BASE = "https://graph.facebook.com/v21.0"
 THREADS_API_BASE = "https://graph.threads.net/v1.0"
 THREADS_MAX_CHARS = 500
