@@ -3,6 +3,9 @@ name: Deploy BOSCONO LOOK & Auto-Sync Meta (Instagram + Facebook + Threads)
 on:
   push:
     branches: [main]
+  schedule:
+    # 4시간 간격, 하루 4편 (한국시간 10:00 / 14:00 / 18:00 / 22:00 KST = UTC 01, 05, 09, 13시)
+    - cron: "0 1,5,9,13 * * *"
   workflow_dispatch:
     inputs:
       look_id:
@@ -44,7 +47,7 @@ jobs:
 
   sync_instagram:
     needs: deploy_pages
-    if: "always() && !contains(github.event.head_commit.message, '[skip-ig]')"
+    if: "always() && (github.event_name == 'schedule' || !contains(github.event.head_commit.message, '[skip-ig]'))"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

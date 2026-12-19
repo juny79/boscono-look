@@ -449,6 +449,37 @@
         "synced": true,
         "threads_media_id": "18106363145552271",
         "synced_at": "2026-12-14T10:12:45.905406+00:00"
+      },
+      "video_sync": {
+        "approved": true,
+        "video_path": "assets/videos/g08-7724.mp4",
+        "channels": {
+          "ig_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "fb_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "threads_video": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "youtube_shorts": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "tiktok": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          }
+        }
       }
     },
     {
@@ -498,6 +529,37 @@
         "synced": true,
         "threads_media_id": "18361271485168165",
         "synced_at": "2026-12-14T11:15:10.124711+00:00"
+      },
+      "video_sync": {
+        "approved": true,
+        "video_path": "assets/videos/g04-7708.mp4",
+        "channels": {
+          "ig_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "fb_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "threads_video": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "youtube_shorts": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "tiktok": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          }
+        }
       }
     },
     {
@@ -544,6 +606,37 @@
         "synced": true,
         "threads_media_id": "18148914301515795",
         "synced_at": "2026-12-14T11:30:10.905328+00:00"
+      },
+      "video_sync": {
+        "approved": true,
+        "video_path": "assets/videos/g05-7720.mp4",
+        "channels": {
+          "ig_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "fb_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "threads_video": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "youtube_shorts": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "tiktok": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          }
+        }
       }
     },
     {
@@ -593,6 +686,37 @@
         "synced": true,
         "threads_media_id": "18114117983213232",
         "synced_at": "2026-12-14T12:14:17.646882+00:00"
+      },
+      "video_sync": {
+        "approved": true,
+        "video_path": "assets/videos/g02-7673.mp4",
+        "channels": {
+          "ig_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "fb_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "threads_video": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "youtube_shorts": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "tiktok": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          }
+        }
       }
     },
     {
@@ -642,6 +766,37 @@
         "synced": true,
         "threads_media_id": "18123865139050678",
         "synced_at": "2026-12-14T13:15:40.084942+00:00"
+      },
+      "video_sync": {
+        "approved": true,
+        "video_path": "assets/videos/g03-7672.mp4",
+        "channels": {
+          "ig_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "fb_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "threads_video": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "youtube_shorts": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "tiktok": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          }
+        }
       }
     },
     {
@@ -691,6 +846,37 @@
         "synced": true,
         "threads_media_id": "17872241712696876",
         "synced_at": "2026-12-16T01:39:57.875966+00:00"
+      },
+      "video_sync": {
+        "approved": true,
+        "video_path": "assets/videos/g06-7712.mp4",
+        "channels": {
+          "ig_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "fb_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "threads_video": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "youtube_shorts": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "tiktok": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          }
+        }
       }
     },
     {
@@ -740,6 +926,37 @@
         "synced": true,
         "threads_media_id": "18150162325597173",
         "synced_at": "2026-12-16T02:24:37.161436+00:00"
+      },
+      "video_sync": {
+        "approved": true,
+        "video_path": "assets/videos/g01-7706.mp4",
+        "channels": {
+          "ig_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "fb_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "threads_video": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "youtube_shorts": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "tiktok": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          }
+        }
       }
     },
     {
@@ -789,6 +1006,37 @@
         "synced": true,
         "threads_media_id": "18080072831591715",
         "synced_at": "2026-12-16T02:59:55.383596+00:00"
+      },
+      "video_sync": {
+        "approved": true,
+        "video_path": "assets/videos/g07-7546.mp4",
+        "channels": {
+          "ig_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "fb_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "threads_video": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "youtube_shorts": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "tiktok": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          }
+        }
       }
     },
     {

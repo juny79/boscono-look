@@ -384,10 +384,17 @@ def main():
     results = []
     updated = False
 
+    def _has_unsynced_channel(it: dict) -> bool:
+        chs = it.get("video_sync", {}).get("channels", {})
+        if not chs:
+            return True
+        return any(not v.get("synced", False) for v in chs.values())
+
     approved_items = [
         it for it in looks
         if it.get("video_sync", {}).get("approved", False)
         and it.get("video_sync", {}).get("video_path")
+        and _has_unsynced_channel(it)
         and (not args.look_id or it.get("id") == args.look_id)
     ]
 
