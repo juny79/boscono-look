@@ -89,6 +89,7 @@ jobs:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          SKIP_TIKTOK: "true"
           BOSCONO_LOOK_BASE_URL: "https://www.boscono-look.art"
         run: |
           LOOK_ARG=""

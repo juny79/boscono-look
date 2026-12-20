@@ -384,41 +384,41 @@ def main():
     results = []
     updated = False
 
-    def _has_unsynced_channel(it: dict) -> bool:
-        chs = it.get("video_sync", {}).get("channels", {})
-        if not chs:
-            return True
-        return any(not v.get("synced", False) for v in chs.values())
+    skip_tiktok = os.environ.get("SKIP_TIKTOK", "").strip().lower() in ("1", "true", "yes")
 
-    approved_items = [
+    approved_all = [
         it for it in looks
         if it.get("video_sync", {}).get("approved", False)
         and it.get("video_sync", {}).get("video_path")
-        and _has_unsynced_channel(it)
         and (not args.look_id or it.get("id") == args.look_id)
     ]
 
-    for item in approved_items[: args.max_posts if not args.look_id else len(approved_items)]:
-        vs = item["video_sync"]
-        rel_video = vs["video_path"].lstrip("/")
-        local_mp4 = REPO_ROOT / rel_video
-        video_url = f"{PUBLIC_SITE_BASE}/{rel_video}"
-        channels = vs.setdefault("channels", {})
+    channel_specs = [
+        ("ig_reels", lambda it, vurl, lmp4: publish_ig_reels(it, vurl, ig_account_id, meta_token, args.dry_run)),
+        ("fb_reels", lambda it, vurl, lmp4: publish_fb_reels(it, vurl, fb_page_id, meta_token, args.dry_run)),
+        ("threads_video", lambda it, vurl, lmp4: publish_threads_video(it, vurl, threads_uid, threads_token, args.dry_run)),
+        ("youtube_shorts", lambda it, vurl, lmp4: publish_youtube_shorts(it, lmp4, yt_cid, yt_csec, yt_rtok, args.dry_run)),
+    ]
+    if not skip_tiktok:
+        channel_specs.append(
+            ("tiktok", lambda it, vurl, lmp4: publish_tiktok_inbox(it, lmp4, tt_key, tt_sec, tt_rtok, args.dry_run))
+        )
 
-        channel_jobs = [
-            ("ig_reels", lambda: publish_ig_reels(item, video_url, ig_account_id, meta_token, args.dry_run)),
-            ("fb_reels", lambda: publish_fb_reels(item, video_url, fb_page_id, meta_token, args.dry_run)),
-            ("threads_video", lambda: publish_threads_video(item, video_url, threads_uid, threads_token, args.dry_run)),
-            ("youtube_shorts", lambda: publish_youtube_shorts(item, local_mp4, yt_cid, yt_csec, yt_rtok, args.dry_run)),
-            ("tiktok", lambda: publish_tiktok_inbox(item, local_mp4, tt_key, tt_sec, tt_rtok, args.dry_run)),
+    for ch_name, fn in channel_specs:
+        candidates = [
+            it for it in approved_all
+            if not it["video_sync"].setdefault("channels", {}).setdefault(
+                ch_name, {"synced": False, "media_id": None, "synced_at": None}
+            ).get("synced", False)
         ]
-
-        for ch_name, fn in channel_jobs:
-            ch_state = channels.setdefault(ch_name, {"synced": False, "media_id": None, "synced_at": None})
-            if ch_state.get("synced"):
-                continue
+        batch = candidates if args.look_id else candidates[: args.max_posts]
+        for item in batch:
+            rel_video = item["video_sync"]["video_path"].lstrip("/")
+            local_mp4 = REPO_ROOT / rel_video
+            video_url = f"{PUBLIC_SITE_BASE}/{rel_video}"
+            ch_state = item["video_sync"]["channels"][ch_name]
             try:
-                res = fn()
+                res = fn(item, video_url, local_mp4)
                 results.append(res)
                 if res["mode"] in ("PUBLISHED", "PUBLISHED_INBOX"):
                     ch_state["synced"] = True
