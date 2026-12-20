@@ -91,7 +91,7 @@
       "is_flagship": true,
       "is_latest_drop": false,
       "label_line": "SIGNATURE",
-      "status_badge": "FLAGSHIP",
+      "status_badge": "FLAGSHIP RE-CUT",
       "issue": "ISSUE 00",
       "cut_label": "COLUMN",
       "ko_label": "기둥",
@@ -120,7 +120,10 @@
         "synced": false,
         "threads_media_id": null,
         "synced_at": null
-      }
+      },
+      "is_reinterpretation": true,
+      "edition_type": "FLAGSHIP_RECUT",
+      "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석"
     },
     {
       "id": "l02",
@@ -131,7 +134,7 @@
       "is_flagship": true,
       "is_latest_drop": false,
       "label_line": "SIGNATURE",
-      "status_badge": "FLAGSHIP",
+      "status_badge": "FLAGSHIP RE-CUT",
       "issue": "ISSUE 00",
       "cut_label": "DELAY",
       "ko_label": "지연",
@@ -160,7 +163,10 @@
         "synced": false,
         "threads_media_id": null,
         "synced_at": null
-      }
+      },
+      "is_reinterpretation": true,
+      "edition_type": "FLAGSHIP_RECUT",
+      "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석"
     },
     {
       "id": "l03",
@@ -171,7 +177,7 @@
       "is_flagship": true,
       "is_latest_drop": false,
       "label_line": "SIGNATURE",
-      "status_badge": "FLAGSHIP",
+      "status_badge": "FLAGSHIP RE-CUT",
       "issue": "ISSUE 00",
       "cut_label": "DROP",
       "ko_label": "낙하",
@@ -200,7 +206,10 @@
         "synced": false,
         "threads_media_id": null,
         "synced_at": null
-      }
+      },
+      "is_reinterpretation": true,
+      "edition_type": "FLAGSHIP_RECUT",
+      "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석"
     },
     {
       "id": "l04",
@@ -211,7 +220,7 @@
       "is_flagship": true,
       "is_latest_drop": false,
       "label_line": "SIGNATURE",
-      "status_badge": "FLAGSHIP",
+      "status_badge": "FLAGSHIP RE-CUT",
       "issue": "ISSUE 00",
       "cut_label": "AFTERIMAGE",
       "ko_label": "잔향",
@@ -240,7 +249,10 @@
         "synced": false,
         "threads_media_id": null,
         "synced_at": null
-      }
+      },
+      "is_reinterpretation": true,
+      "edition_type": "FLAGSHIP_RECUT",
+      "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석"
     },
     {
       "id": "l05",
@@ -251,7 +263,7 @@
       "is_flagship": true,
       "is_latest_drop": false,
       "label_line": "B-LABEL",
-      "status_badge": "B-LABEL · FLAGSHIP",
+      "status_badge": "FLAGSHIP RE-CUT",
       "issue": "ISSUE 00",
       "cut_label": "CROP",
       "ko_label": "절단",
@@ -280,7 +292,10 @@
         "synced": false,
         "threads_media_id": null,
         "synced_at": null
-      }
+      },
+      "is_reinterpretation": true,
+      "edition_type": "FLAGSHIP_RECUT",
+      "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석"
     },
     {
       "id": "l06",
@@ -291,7 +306,7 @@
       "is_flagship": true,
       "is_latest_drop": false,
       "label_line": "SIGNATURE",
-      "status_badge": "FLAGSHIP",
+      "status_badge": "FLAGSHIP RE-CUT",
       "issue": "ISSUE 00",
       "cut_label": "ALLEY",
       "ko_label": "골목",
@@ -320,7 +335,10 @@
         "synced": false,
         "threads_media_id": null,
         "synced_at": null
-      }
+      },
+      "is_reinterpretation": true,
+      "edition_type": "FLAGSHIP_RECUT",
+      "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석"
     },
     {
       "id": "l07",
@@ -331,7 +349,7 @@
       "is_flagship": true,
       "is_latest_drop": false,
       "label_line": "SIGNATURE",
-      "status_badge": "FLAGSHIP",
+      "status_badge": "FLAGSHIP RE-CUT",
       "issue": "ISSUE 00",
       "cut_label": "NOIR",
       "ko_label": "종결",
@@ -360,7 +378,10 @@
         "synced": false,
         "threads_media_id": null,
         "synced_at": null
-      }
+      },
+      "is_reinterpretation": true,
+      "edition_type": "FLAGSHIP_RECUT",
+      "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석"
     },
     {
       "id": "l08",
@@ -371,7 +392,7 @@
       "is_flagship": true,
       "is_latest_drop": false,
       "label_line": "SIGNATURE",
-      "status_badge": "RETURNED · 6TH",
+      "status_badge": "FLAGSHIP RE-CUT",
       "issue": "ISSUE 00",
       "cut_label": "DRAWING",
       "ko_label": "도면",
@@ -401,7 +422,10 @@
         "synced": false,
         "threads_media_id": null,
         "synced_at": null
-      }
+      },
+      "is_reinterpretation": true,
+      "edition_type": "FLAGSHIP_RECUT",
+      "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석"
     },
     {
       "id": "g08-7724",
@@ -480,7 +504,10 @@
             "synced_at": "2026-12-19T16:47:28.587972+00:00"
           }
         }
-      }
+      },
+      "is_reinterpretation": false,
+      "edition_type": "ORIGINAL_ARCHIVE",
+      "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣"
     },
     {
       "id": "g04-7708",
@@ -560,7 +587,10 @@
             "synced_at": null
           }
         }
-      }
+      },
+      "is_reinterpretation": false,
+      "edition_type": "ORIGINAL_ARCHIVE",
+      "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣"
     },
     {
       "id": "g05-7720",
@@ -637,7 +667,10 @@
             "synced_at": null
           }
         }
-      }
+      },
+      "is_reinterpretation": false,
+      "edition_type": "ORIGINAL_ARCHIVE",
+      "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣"
     },
     {
       "id": "g02-7673",
@@ -717,7 +750,10 @@
             "synced_at": null
           }
         }
-      }
+      },
+      "is_reinterpretation": false,
+      "edition_type": "ORIGINAL_ARCHIVE",
+      "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣"
     },
     {
       "id": "g03-7672",
@@ -797,7 +833,10 @@
             "synced_at": null
           }
         }
-      }
+      },
+      "is_reinterpretation": false,
+      "edition_type": "ORIGINAL_ARCHIVE",
+      "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣"
     },
     {
       "id": "g06-7712",
@@ -877,7 +916,10 @@
             "synced_at": null
           }
         }
-      }
+      },
+      "is_reinterpretation": false,
+      "edition_type": "ORIGINAL_ARCHIVE",
+      "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣"
     },
     {
       "id": "g01-7706",
@@ -957,7 +999,10 @@
             "synced_at": null
           }
         }
-      }
+      },
+      "is_reinterpretation": false,
+      "edition_type": "ORIGINAL_ARCHIVE",
+      "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣"
     },
     {
       "id": "g07-7546",
@@ -1037,7 +1082,10 @@
             "synced_at": null
           }
         }
-      }
+      },
+      "is_reinterpretation": false,
+      "edition_type": "ORIGINAL_ARCHIVE",
+      "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣"
     },
     {
       "id": "g01-7378",
@@ -1117,7 +1165,10 @@
             "synced_at": "2026-12-19T16:14:59.412527+00:00"
           }
         }
-      }
+      },
+      "is_reinterpretation": false,
+      "edition_type": "ORIGINAL_ARCHIVE",
+      "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣"
     },
     {
       "id": "g01-7378-x",
@@ -1128,7 +1179,7 @@
       "is_flagship": false,
       "is_latest_drop": true,
       "label_line": "B-LABEL · MUTATION",
-      "status_badge": "AVANT-GARDE RE-CUT",
+      "status_badge": "FLAGSHIP RE-CUT",
       "issue": "ISSUE 01",
       "cut_label": "COLUMN",
       "ko_label": "기둥",
@@ -1168,7 +1219,8 @@
         "synced_at": "2026-12-20T06:39:48.840355+00:00"
       },
       "is_reinterpretation": true,
-      "reinterpretation_label": "아방가르드 파격 재해석 디자인"
+      "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석",
+      "edition_type": "FLAGSHIP_RECUT"
     },
     {
       "id": "g07-7546-x",
@@ -1179,7 +1231,7 @@
       "is_flagship": false,
       "is_latest_drop": true,
       "label_line": "SIGNATURE · MUTATION",
-      "status_badge": "AVANT-GARDE RE-CUT",
+      "status_badge": "FLAGSHIP RE-CUT",
       "issue": "ISSUE 01",
       "cut_label": "NOIR",
       "ko_label": "종결",
@@ -1219,7 +1271,8 @@
         "synced_at": "2026-12-20T07:07:25.654189+00:00"
       },
       "is_reinterpretation": true,
-      "reinterpretation_label": "아방가르드 파격 재해석 디자인"
+      "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석",
+      "edition_type": "FLAGSHIP_RECUT"
     }
   ]
 }

@@ -28,6 +28,7 @@ from sync_to_instagram import (
     PUBLIC_SITE_BASE,
     REPO_ROOT,
     THREADS_API_BASE,
+    _is_reinterpretation_item,
     build_avantgarde_caption,
     get_facebook_page_token,
     graph_get,
@@ -205,7 +206,9 @@ def publish_youtube_shorts(
     product_name = item.get("product_name", "BOSCONO ARCHIVE")
     search_keyword = re.sub(r"^\s*\[[^\]]+\]\s*", "", product_name).strip() or product_name
     badge = item.get("display_badge") or item.get("grammar_code", "LOOK")
-    title = f"BOSCONO LOOK | {product_name} ({badge}) #Shorts"[:100]
+    is_recut = _is_reinterpretation_item(item)
+    edition_prefix = "[FLAGSHIP RE-CUT · 파격 재해석]" if is_recut else "[ORIGINAL · 원작 룩북]"
+    title = f"BOSCONO LOOK {edition_prefix} {product_name} ({badge}) #Shorts"[:100]
     description = build_avantgarde_caption(item, platform="facebook") + "\n\n#Shorts #bosconolook #아방가르드패션"
 
     if dry_run:

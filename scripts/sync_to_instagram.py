@@ -45,7 +45,9 @@ def _with_utm(raw_url: str, source: str, medium: str, content: str) -> str:
 
 def _is_reinterpretation_item(item: dict) -> bool:
     return bool(
-        item.get("is_reinterpretation")
+        item.get("is_flagship")
+        or item.get("is_reinterpretation")
+        or item.get("edition_type") == "FLAGSHIP_RECUT"
         or "RE-CUT" in str(item.get("status_badge", ""))
         or "MUTATION" in str(item.get("label_line", ""))
     )
@@ -142,8 +144,11 @@ def build_avantgarde_caption(item: dict, platform: str = "instagram") -> str:
     room_header += f" · NO.{room_piece_no:02d}"
 
     is_recut = _is_reinterpretation_item(item)
-    recut_label = item.get("reinterpretation_label") or "아방가르드 파격 재해석 디자인"
-    recut_short_tag = f"✦ [AVANT-GARDE RE-CUT | {recut_label}]" if is_recut else ""
+    edition_tag = (
+        "✦ [FLAGSHIP RE-CUT | 아방가르드 파격 재해석]"
+        if is_recut
+        else "▪ [ORIGINAL ARCHIVE | 보스코노 공식몰 원작 실루엣]"
+    )
 
     if platform == "threads":
         return _build_threads_caption(
@@ -155,7 +160,7 @@ def build_avantgarde_caption(item: dict, platform: str = "instagram") -> str:
             search_keyword=search_keyword,
             item_id=item_id,
             mall_raw=mall_raw,
-            reinterpretation_tag=recut_short_tag,
+            reinterpretation_tag=edition_tag,
         )
 
     hashtags = (
@@ -164,20 +169,28 @@ def build_avantgarde_caption(item: dict, platform: str = "instagram") -> str:
         "#해체주의패션 #독립디자이너 #다크미니멀 #여성의류"
     )
 
+    clarity_line = (
+        f"※ 안내: 본 비주얼은 보스코노 공식몰 판매 원작({product_name})을 아방가르드 조형 정신으로 해체·재창조한 파격 컨셉 아트워크(FLAGSHIP RE-CUT)입니다. 실제 판매 의류의 원작 디테일은 공식몰에서 확인하세요."
+        if is_recut
+        else f"※ 안내: 본 비주얼은 보스코노 공식몰 실제 판매 상품({product_name})의 원작 실루엣을 담은 아카이브 룩북(ORIGINAL ARCHIVE)입니다."
+    )
+
     lines = [
-        *( [recut_short_tag, ""] if is_recut else [] ),
+        edition_tag,
+        "",
         headline,
         "",
         thesis,
         note,
         "",
         room_header,
-        *( [f"▪ Label: [AVANT-GARDE RE-CUT] 보스코노 원작 기반 {recut_label}"] if is_recut else [] ),
-        f"▪ Original Piece: {product_name}" if is_recut else f"▪ Piece: {product_name}",
+        f"▪ Edition: {'FLAGSHIP RE-CUT (아방가르드 파격 재해석 디자인)' if is_recut else 'ORIGINAL ARCHIVE (공식몰 판매 원작 실루엣)'}",
+        f"▪ {'Original Base Piece' if is_recut else 'Piece'}: {product_name}",
         f'▪ 보스코노 몰(boscono.co.kr) 검색: "{search_keyword}"',
     ]
     if spec:
         lines.append(f"▪ Spec: {spec}")
+    lines.append(clarity_line)
 
     if platform == "facebook":
         look_fb_url = (

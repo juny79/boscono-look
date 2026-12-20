@@ -141,31 +141,43 @@ def _make_scrim_and_overlay(
     return ov
 
 
-def _make_outro_frame(badge: str, product_name: str, search_keyword: str) -> np.ndarray:
-    """칠흑 브루탈리스트 엔드카드(2.4초) — 공식몰 검색 유도."""
+def _make_outro_frame(badge: str, product_name: str, search_keyword: str, is_recut: bool = False) -> np.ndarray:
+    """칠흑 브루탈리스트 엔드카드(2.4초) — 에디션 구분(파격 재해석 vs 원작 실루엣) 및 공식몰 검색 유도."""
     im = Image.new("RGB", (W, H), (8, 8, 10))
     draw = ImageDraw.Draw(im)
 
     f_brand = _find_font(66, bold=True)
-    f_badge = _find_font(32, bold=False)
+    f_badge = _find_font(30, bold=True)
     f_prod = _find_font(46, bold=True)
     f_cta = _find_font(34, bold=False)
-    f_small = _find_font(26, bold=False)
+    f_notice = _find_font(25, bold=False)
+    f_small = _find_font(25, bold=False)
 
-    # Center architectural frame box
-    draw.rectangle([(96, 620), (W - 96, 1280)], outline=(120, 120, 128), width=2)
-    draw.line([(160, 840), (W - 160, 840)], fill=(75, 75, 82), width=2)
+    border_col = (225, 47, 32) if is_recut else (120, 120, 128)
+    draw.rectangle([(96, 600), (W - 96, 1310)], outline=border_col, width=2)
+    draw.line([(160, 835), (W - 160, 835)], fill=(75, 75, 82), width=2)
 
     def draw_centered(y: int, text: str, font, fill):
         bbox = draw.textbbox((0, 0), text, font=font)
         tw = bbox[2] - bbox[0]
         draw.text(((W - tw) // 2, y), text, font=font, fill=fill)
 
-    draw_centered(700, "BOSCONO LOOK", f_brand, (248, 248, 250))
-    draw_centered(782, badge, f_badge, (175, 175, 184))
-    draw_centered(900, product_name, f_prod, (242, 242, 245))
-    draw_centered(995, f'boscono.co.kr 검색: "{search_keyword}"', f_cta, (220, 220, 228))
-    draw_centered(1140, "DIGITAL ARCHIVE  ·  @boscono_look", f_small, (140, 140, 150))
+    draw_centered(678, "BOSCONO LOOK", f_brand, (248, 248, 250))
+    draw_centered(
+        766,
+        badge,
+        f_badge,
+        (255, 102, 88) if is_recut else (195, 195, 204),
+    )
+    draw_centered(885, product_name, f_prod, (242, 242, 245))
+    draw_centered(978, f'boscono.co.kr 검색: "{search_keyword}"', f_cta, (220, 220, 228))
+    notice_txt = (
+        "※ FLAGSHIP RE-CUT : 보스코노 원작 기반 아방가르드 파격 재해석 아트워크"
+        if is_recut
+        else "▪ ORIGINAL ARCHIVE : 보스코노 공식몰 실제 판매 원작 실루엣"
+    )
+    draw_centered(1082, notice_txt, f_notice, (235, 185, 178) if is_recut else (175, 175, 184))
+    draw_centered(1195, "www.boscono-look.art  ·  @boscono_look", f_small, (140, 140, 150))
 
     return np.asarray(im, dtype=np.float32)
 
@@ -222,12 +234,18 @@ def render_look_video(look_id: str, output_path: Path) -> dict:
         img_paths.append(img_paths[-1])
 
     is_recut = bool(
-        item.get("is_reinterpretation")
+        item.get("is_flagship")
+        or item.get("is_reinterpretation")
+        or item.get("edition_type") == "FLAGSHIP_RECUT"
         or "RE-CUT" in str(item.get("status_badge", ""))
         or "MUTATION" in str(item.get("label_line", ""))
     )
     base_badge = item.get("display_badge") or f"{item.get('grammar_code', 'G01')} · {item.get('cut_label', 'LOOK')}"
-    badge = f"{base_badge}  ·  ✦ AVANT-GARDE RE-CUT (파격 재해석)" if is_recut else base_badge
+    badge = (
+        f"{base_badge}  ·  ✦ FLAGSHIP RE-CUT (파격 재해석)"
+        if is_recut
+        else f"{base_badge}  ·  ORIGINAL ARCHIVE (원작 실루엣)"
+    )
     headline = item.get("headline", "").strip()
     product_name = item.get("product_name", "BOSCONO ARCHIVE")
     search_keyword = re.sub(r"^\s*\[[^\]]+\]\s*", "", product_name).strip() or product_name
@@ -255,7 +273,7 @@ def render_look_video(look_id: str, output_path: Path) -> dict:
         ov_arr = np.asarray(ov_im, dtype=np.float32)
         overlays.append((ov_arr[:, :, :3], ov_arr[:, :, 3:4] / 255.0))
 
-    outro_rgb = _make_outro_frame(badge, product_name, search_keyword)
+    outro_rgb = _make_outro_frame(badge, product_name, search_keyword, is_recut=is_recut)
 
     scene_frames = int(SCENE_SEC * FPS)
     fade_frames = int(FADE_SEC * FPS)

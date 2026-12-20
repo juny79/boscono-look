@@ -36,7 +36,9 @@
   function isRecutItem(item) {
     if (!item) return false;
     return Boolean(
+      item.is_flagship ||
       item.is_reinterpretation ||
+      item.edition_type === 'FLAGSHIP_RECUT' ||
       (item.status_badge && item.status_badge.includes('RE-CUT')) ||
       (item.label_line && item.label_line.includes('MUTATION'))
     );
@@ -117,10 +119,10 @@
       : '';
 
     const recutModalBanner = isRecutItem(item)
-      ? `<div class="recut-banner"><em>✦ AVANT-GARDE RE-CUT</em> <span>${item.reinterpretation_label || '아방가르드 파격 재해석 디자인'}</span></div>`
-      : '';
+      ? `<div class="recut-banner"><em>✦ FLAGSHIP RE-CUT</em> <span>아방가르드 파격 재해석 디자인</span></div>`
+      : `<div class="orig-banner"><em>▪ ORIGINAL ARCHIVE</em> <span>보스코노 공식몰 판매 원작 실루엣</span></div>`;
     const recutModalNotice = isRecutItem(item)
-      ? `<div class="recut-notice">※ 본 이미지는 보스코노 공식몰 판매 원작(<strong>${item.product_name}</strong>)의 핵심 구조를 바탕으로, 보스코노 룩의 아방가르드 정신을 극대화해 해체·변이(Re-Cut)시킨 파격 컨셉 아트워크입니다.</div>`
+      ? `<div class="recut-notice">※ [FLAGSHIP RE-CUT] 본 비주얼은 보스코노 공식몰 판매 원작(<strong>${item.product_name}</strong>)의 핵심 구조를 바탕으로 아방가르드 정신을 극대화해 해체·변이시킨 파격 컨셉 아트워크입니다. 실제 판매 의류의 원작 디테일은 공식몰에서 확인하세요.</div>`
       : '';
 
     modalBody.innerHTML = `
@@ -237,8 +239,8 @@
         const roomNo = String(item.room_piece_no || 1).padStart(2, '0');
         const mallHref = decorateMallUrl(item.mall_url);
         const recutSpBanner = isRecutItem(item)
-          ? `<div class="recut-banner"><em>✦ AVANT-GARDE RE-CUT</em> <span>${item.reinterpretation_label || '아방가르드 파격 재해석 디자인'}</span></div>`
-          : '';
+          ? `<div class="recut-banner"><em>✦ FLAGSHIP RE-CUT</em> <span>아방가르드 파격 재해석 디자인</span></div>`
+          : `<div class="orig-banner"><em>▪ ORIGINAL ARCHIVE</em> <span>보스코노 공식몰 판매 원작 실루엣</span></div>`;
 
         return `
         <article class="spotlight-box in" data-n="${item.grammar_code}">
@@ -307,17 +309,17 @@
   function renderChipBar() {
     if (!chipBar) return;
     const recutCnt = allLooks.filter(isRecutItem).length;
+    const origCnt = allLooks.length - recutCnt;
     const allBtn = `<button class="chip${activeGrammar === 'ALL' ? ' on' : ''}" type="button" data-chip="ALL">ALL 8 ROOMS (${allLooks.length})</button>`;
-    const recutBtn = recutCnt > 0
-      ? `<button class="chip recut-chip${activeGrammar === 'RECUT' ? ' on' : ''}" type="button" data-chip="RECUT">✦ 파격 재해석 (${recutCnt})</button>`
-      : '';
+    const recutBtn = `<button class="chip recut-chip${activeGrammar === 'RECUT' ? ' on' : ''}" type="button" data-chip="RECUT">✦ FLAGSHIP RE-CUT · 파격 재해석 (${recutCnt})</button>`;
+    const origBtn = `<button class="chip orig-chip${activeGrammar === 'ORIG' ? ' on' : ''}" type="button" data-chip="ORIG">▪ ORIGINAL ARCHIVE · 원작 실루엣 (${origCnt})</button>`;
     const roomBtns = grammars
       .map((g) => {
         const cnt = allLooks.filter((x) => x.grammar_code === g.code).length;
         return `<button class="chip${activeGrammar === g.code ? ' on' : ''}" type="button" data-chip="${g.code}">${g.code} · ${g.ko_label} (${cnt})</button>`;
       })
       .join('');
-    chipBar.innerHTML = allBtn + recutBtn + roomBtns;
+    chipBar.innerHTML = allBtn + recutBtn + origBtn + roomBtns;
 
     chipBar.querySelectorAll('[data-chip]').forEach((btn) => {
       btn.addEventListener('click', () => selectGrammarRoom(btn.dataset.chip, false));
@@ -327,7 +329,7 @@
   // [Layer 3] Clustered Room Gallery 렌더링 (무작위 나열 금지 — G01~G08 클러스터 정돈)
   function renderClusteredGallery() {
     if (!clusteredGallery) return;
-    const targetGrammars = (activeGrammar === 'ALL' || activeGrammar === 'RECUT')
+    const targetGrammars = (activeGrammar === 'ALL' || activeGrammar === 'RECUT' || activeGrammar === 'ORIG')
       ? grammars
       : grammars.filter((g) => g.code === activeGrammar);
 
@@ -335,7 +337,12 @@
     clusteredGallery.innerHTML = targetGrammars
       .map((g) => {
         const pieces = allLooks
-          .filter((x) => x.grammar_code === g.code && (activeGrammar !== 'RECUT' || isRecutItem(x)))
+          .filter((x) => {
+            if (x.grammar_code !== g.code) return false;
+            if (activeGrammar === 'RECUT') return isRecutItem(x);
+            if (activeGrammar === 'ORIG') return !isRecutItem(x);
+            return true;
+          })
           .sort((a, b) => Number(b.room_piece_no || 1) - Number(a.room_piece_no || 1)); // 방 내부에서는 최신 피스가 좌측 1번에 배치
         if (!pieces.length) return '';
         totalShown += pieces.length;
@@ -346,11 +353,11 @@
             const frameCnt = item.carousel_images ? item.carousel_images.length : 1;
             const recut = isRecutItem(item);
             const statusText = recut
-              ? 'AVANT-GARDE RE-CUT'
-              : (item.status_badge || (item.is_latest_drop ? 'NEW DROP' : 'ARCHIVE'));
+              ? 'FLAGSHIP RE-CUT'
+              : (item.is_latest_drop ? 'ORIGINAL · NEW' : 'ORIGINAL ARCHIVE');
             const statusCls = recut ? ' recut' : (item.is_latest_drop ? ' new' : '');
             const recutRibbon = recut
-              ? `<span class="recut-ribbon"><i>✦</i> ${item.reinterpretation_label || '아방가르드 파격 재해석'}</span>`
+              ? `<span class="recut-ribbon"><i>✦</i> 아방가르드 파격 재해석</span>`
               : '';
             return `
             <article class="wall-card in" id="card-${item.id}" data-n="${g.code}">
@@ -394,8 +401,10 @@
         activeGrammar === 'ALL'
           ? `8 GRAMMAR ROOMS · ${totalShown} TOTAL PIECES`
           : activeGrammar === 'RECUT'
-            ? `✦ AVANT-GARDE RE-CUT · ${totalShown} REINTERPRETED PIECES`
-            : `ROOM ${activeGrammar} · ${totalShown} ${totalShown === 1 ? 'PIECE' : 'PIECES'}`;
+            ? `✦ FLAGSHIP RE-CUT · ${totalShown} REINTERPRETED PIECES`
+            : activeGrammar === 'ORIG'
+              ? `▪ ORIGINAL ARCHIVE · ${totalShown} MALL SILHOUETTE PIECES`
+              : `ROOM ${activeGrammar} · ${totalShown} ${totalShown === 1 ? 'PIECE' : 'PIECES'}`;
     }
 
     clusteredGallery.querySelectorAll('[data-open]').forEach((el) => {
@@ -430,7 +439,7 @@
                 <button class="rs-item" type="button" data-modal="${sib.id}">
                   <img src="${sib.image}" alt="${sib.product_name}" loading="lazy"/>
                   <div>
-                    <small>${gCode} #0${sib.room_piece_no || 1}${sib.is_latest_drop ? ' · NEW' : ''}</small>
+                    <small>${gCode} #0${sib.room_piece_no || 1} · ${isRecutItem(sib) ? '✦ RE-CUT' : 'ORIGINAL'}</small>
                     ${sib.product_name}
                   </div>
                 </button>`
@@ -443,7 +452,7 @@
         const stillHtml = `<div class="still" data-modal="${item.id}"><img src="${item.image}" alt="${item.product_name}" loading="lazy"/></div>`;
         const textHtml = `
           <div class="text">
-            <p class="num">FLAGSHIP ARCHETYPE · ${gCode} / ${item.cut_label} (${item.ko_label})</p>
+            <p class="num">✦ FLAGSHIP RE-CUT · 아방가르드 파격 재해석 — ${gCode} / ${item.cut_label} (${item.ko_label})</p>
             <h2 class="in${slashClass}" style="white-space:pre-line">${item.headline}</h2>
             <p class="thesis-quote">${item.avantgarde_thesis}</p>
             <p class="note">${item.note}</p>
