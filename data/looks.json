@@ -14,7 +14,7 @@
       "ko_label": "기둥",
       "definition": "수직성 지배 — 몸의 굴곡을 지우고 땅까지 수직 기둥처럼 서는 구조",
       "target_garments": "맥시 롱코트 · H라인/코쿤 롱조끼 · 발목 슬릿 아우터",
-      "cover_image": "assets/g01-7378-b-baha-longcoat-01.jpg",
+      "cover_image": "assets/g01-7378x-baha-deconstructed-01.jpg",
       "chapter_anchor": "l01"
     },
     {
@@ -886,7 +886,7 @@
       "cut_no": "15",
       "display_badge": "G01 · COLUMN #02",
       "is_flagship": false,
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "SIGNATURE",
       "status_badge": "NEW DROP",
       "issue": "ISSUE 01",
@@ -1117,6 +1117,55 @@
             "synced_at": "2026-12-19T16:14:59.412527+00:00"
           }
         }
+      }
+    },
+    {
+      "id": "g01-7378-x",
+      "grammar_code": "G01",
+      "room_piece_no": 4,
+      "cut_no": "18",
+      "display_badge": "G01 · COLUMN #04",
+      "is_flagship": false,
+      "is_latest_drop": true,
+      "label_line": "B-LABEL · MUTATION",
+      "status_badge": "RADICAL RE-CUT",
+      "issue": "ISSUE 01",
+      "cut_label": "COLUMN",
+      "ko_label": "기둥",
+      "headline": "기성복의 봉제를 찢고\n검은 심연에 기둥을 박는다.",
+      "avantgarde_thesis": "얌전한 착용샷은 옷의 야성을 죽인다. 어깨의 각을 극한으로 세우고 시접을 밖으로 뒤집어, 바닥을 쓸며 걸어 나오는 하나의 불온한 건축물로 변이시킨다.",
+      "note": "[B라벨] 바하롱코트의 원형(차콜 멜란지 울·노칼라 V넥·사선 버튼 플랩 사각 포켓)을 보스코노 룩의 원초적 해체주의 정신으로 극단화한 변이(Mutation) 에디션. 암전 스포트라이트와 지하 수로 플래시 속에서 옷이 인간의 몸을 지배하는 순간을 포착했다.",
+      "product_no": 7378,
+      "product_name": "[B라벨] 바하롱코트",
+      "spec": "해체주의 로우엣지 변이 재해석 · 사선 버튼 플랩 사각 빅포켓 · 플로어 드래깅 더블 슬릿 맥시 컬럼",
+      "image": "assets/g01-7378x-baha-deconstructed-01.jpg",
+      "carousel_images": [
+        "assets/g01-7378x-baha-deconstructed-01.jpg",
+        "assets/g01-7378x-baha-deconstructed-02.jpg",
+        "assets/g01-7378x-baha-deconstructed-03.jpg",
+        "assets/g01-7378x-baha-deconstructed-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%EB%B0%94%ED%95%98%EB%A1%B1%EC%BD%94%ED%8A%B8bcot1522/7378/?utm_source=look&utm_medium=editorial&utm_campaign=radical_mutation&utm_content=g01-column-04",
+      "cta_word": "Mutation",
+      "slash_accent": true,
+      "reverse_layout": true,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false,
+        "fb_post_id": null,
+        "synced_at": null
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
       }
     }
   ]

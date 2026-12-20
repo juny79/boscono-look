@@ -77,6 +77,7 @@ jobs:
           python scripts/sync_to_instagram.py --platform "$PLATFORM_ARG" --max-posts "$MAX_ARG" $LOOK_ARG
 
       - name: Auto-Publish Approved 9:16 Videos (IG Reels, FB Reels, Threads, YouTube Shorts, TikTok)
+        if: "github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'"
         env:
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
