@@ -31,7 +31,16 @@
 
   let grammars = [];
   let allLooks = [];
-  let activeGrammar = 'ALL'; // 'ALL' or 'G01'..'G08'
+  let activeGrammar = 'ALL'; // 'ALL', 'RECUT', or 'G01'..'G08'
+
+  function isRecutItem(item) {
+    if (!item) return false;
+    return Boolean(
+      item.is_reinterpretation ||
+      (item.status_badge && item.status_badge.includes('RE-CUT')) ||
+      (item.label_line && item.label_line.includes('MUTATION'))
+    );
+  }
 
   function cutFlash() {
     if (!flash) return;
@@ -107,11 +116,20 @@
           .join('')}</div>`
       : '';
 
+    const recutModalBanner = isRecutItem(item)
+      ? `<div class="recut-banner"><em>✦ AVANT-GARDE RE-CUT</em> <span>${item.reinterpretation_label || '아방가르드 파격 재해석 디자인'}</span></div>`
+      : '';
+    const recutModalNotice = isRecutItem(item)
+      ? `<div class="recut-notice">※ 본 이미지는 보스코노 공식몰 판매 원작(<strong>${item.product_name}</strong>)의 핵심 구조를 바탕으로, 보스코노 룩의 아방가르드 정신을 극대화해 해체·변이(Re-Cut)시킨 파격 컨셉 아트워크입니다.</div>`
+      : '';
+
     modalBody.innerHTML = `
+      ${recutModalBanner}
       <p class="k">ROOM ${gCode} [${item.cut_label} : ${item.ko_label}] — PIECE #${roomNo}</p>
       <h2 style="white-space:pre-line">${item.headline}</h2>
       <p class="thesis-quote">${item.avantgarde_thesis}</p>
       <p class="note">${item.note}</p>
+      ${recutModalNotice}
       <div class="spec-box">
         <strong>ARCHIVE SPEC · SKU #${item.product_no} (${item.label_line || 'BOSCONO'})</strong><br/>
         ${item.product_name}<br/>${item.spec}
@@ -218,11 +236,15 @@
         const singleCls = slides.length === 1 ? ' single' : '';
         const roomNo = String(item.room_piece_no || 1).padStart(2, '0');
         const mallHref = decorateMallUrl(item.mall_url);
+        const recutSpBanner = isRecutItem(item)
+          ? `<div class="recut-banner"><em>✦ AVANT-GARDE RE-CUT</em> <span>${item.reinterpretation_label || '아방가르드 파격 재해석 디자인'}</span></div>`
+          : '';
 
         return `
         <article class="spotlight-box in" data-n="${item.grammar_code}">
           <div class="spotlight-frames${singleCls}">${framesHtml}</div>
           <div class="spotlight-info">
+            ${recutSpBanner}
             <div class="room-assign-pill">ASSIGNED ROOM → ${item.grammar_code} · ${item.cut_label} (${item.ko_label}) / PIECE #${roomNo}</div>
             <h3>${item.headline}</h3>
             <p class="thesis-quote">${item.avantgarde_thesis}</p>
@@ -284,14 +306,18 @@
   // Sticky Filter Chips 렌더링
   function renderChipBar() {
     if (!chipBar) return;
+    const recutCnt = allLooks.filter(isRecutItem).length;
     const allBtn = `<button class="chip${activeGrammar === 'ALL' ? ' on' : ''}" type="button" data-chip="ALL">ALL 8 ROOMS (${allLooks.length})</button>`;
+    const recutBtn = recutCnt > 0
+      ? `<button class="chip recut-chip${activeGrammar === 'RECUT' ? ' on' : ''}" type="button" data-chip="RECUT">✦ 파격 재해석 (${recutCnt})</button>`
+      : '';
     const roomBtns = grammars
       .map((g) => {
         const cnt = allLooks.filter((x) => x.grammar_code === g.code).length;
         return `<button class="chip${activeGrammar === g.code ? ' on' : ''}" type="button" data-chip="${g.code}">${g.code} · ${g.ko_label} (${cnt})</button>`;
       })
       .join('');
-    chipBar.innerHTML = allBtn + roomBtns;
+    chipBar.innerHTML = allBtn + recutBtn + roomBtns;
 
     chipBar.querySelectorAll('[data-chip]').forEach((btn) => {
       btn.addEventListener('click', () => selectGrammarRoom(btn.dataset.chip, false));
@@ -301,7 +327,7 @@
   // [Layer 3] Clustered Room Gallery 렌더링 (무작위 나열 금지 — G01~G08 클러스터 정돈)
   function renderClusteredGallery() {
     if (!clusteredGallery) return;
-    const targetGrammars = activeGrammar === 'ALL'
+    const targetGrammars = (activeGrammar === 'ALL' || activeGrammar === 'RECUT')
       ? grammars
       : grammars.filter((g) => g.code === activeGrammar);
 
@@ -309,7 +335,7 @@
     clusteredGallery.innerHTML = targetGrammars
       .map((g) => {
         const pieces = allLooks
-          .filter((x) => x.grammar_code === g.code)
+          .filter((x) => x.grammar_code === g.code && (activeGrammar !== 'RECUT' || isRecutItem(x)))
           .sort((a, b) => Number(b.room_piece_no || 1) - Number(a.room_piece_no || 1)); // 방 내부에서는 최신 피스가 좌측 1번에 배치
         if (!pieces.length) return '';
         totalShown += pieces.length;
@@ -318,14 +344,21 @@
           .map((item) => {
             const roomNo = String(item.room_piece_no || 1).padStart(2, '0');
             const frameCnt = item.carousel_images ? item.carousel_images.length : 1;
-            const statusText = item.status_badge || (item.is_latest_drop ? 'NEW DROP' : 'ARCHIVE');
-            const statusCls = item.is_latest_drop ? ' new' : '';
+            const recut = isRecutItem(item);
+            const statusText = recut
+              ? 'AVANT-GARDE RE-CUT'
+              : (item.status_badge || (item.is_latest_drop ? 'NEW DROP' : 'ARCHIVE'));
+            const statusCls = recut ? ' recut' : (item.is_latest_drop ? ' new' : '');
+            const recutRibbon = recut
+              ? `<span class="recut-ribbon"><i>✦</i> ${item.reinterpretation_label || '아방가르드 파격 재해석'}</span>`
+              : '';
             return `
             <article class="wall-card in" id="card-${item.id}" data-n="${g.code}">
               <div class="frame" data-open="${item.id}">
                 <img src="${item.image}" alt="${item.product_name}" loading="lazy"/>
                 <span class="cut-tag"><em>${g.code}</em> · ${g.cut_label} #${roomNo}</span>
                 <span class="status-tag${statusCls}">${statusText}</span>
+                ${recutRibbon}
                 ${frameCnt > 1 ? `<span class="frames-pill">${frameCnt} FRAMES</span>` : ''}
               </div>
               <div class="meta-box">
@@ -360,7 +393,9 @@
       lookCountLabel.textContent =
         activeGrammar === 'ALL'
           ? `8 GRAMMAR ROOMS · ${totalShown} TOTAL PIECES`
-          : `ROOM ${activeGrammar} · ${totalShown} ${totalShown === 1 ? 'PIECE' : 'PIECES'}`;
+          : activeGrammar === 'RECUT'
+            ? `✦ AVANT-GARDE RE-CUT · ${totalShown} REINTERPRETED PIECES`
+            : `ROOM ${activeGrammar} · ${totalShown} ${totalShown === 1 ? 'PIECE' : 'PIECES'}`;
     }
 
     clusteredGallery.querySelectorAll('[data-open]').forEach((el) => {

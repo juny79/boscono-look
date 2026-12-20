@@ -43,6 +43,14 @@ def _with_utm(raw_url: str, source: str, medium: str, content: str) -> str:
     return urlunparse(parsed._replace(query=urlencode(qs)))
 
 
+def _is_reinterpretation_item(item: dict) -> bool:
+    return bool(
+        item.get("is_reinterpretation")
+        or "RE-CUT" in str(item.get("status_badge", ""))
+        or "MUTATION" in str(item.get("label_line", ""))
+    )
+
+
 def _build_threads_caption(
     headline: str,
     thesis: str,
@@ -52,6 +60,7 @@ def _build_threads_caption(
     search_keyword: str,
     item_id: str,
     mall_raw: str,
+    reinterpretation_tag: str = "",
 ) -> str:
     """
     Threads API 500자 제한을 엄격히 준수하면서도 클릭 가능한 공식몰 직결 링크와
@@ -60,17 +69,18 @@ def _build_threads_caption(
     mall_th_url = _with_utm(mall_raw, "threads_boscono_look", "threads_post", f"th-{item_id}")
     look_th_url = f"{PUBLIC_SITE_BASE}/#{item_id}"
     short_tags = "#bosconolook #보스코노룩 #보스코노 #아방가르드패션"
+    header_block = f"{reinterpretation_tag}\n{room_header}" if reinterpretation_tag else room_header
 
     core_body = thesis or note
     candidates = [
-        # 1순위: 헤드라인 + 테제 + 룸 헤더 + 검색 안내 + 공식몰 직결 링크 + 아카이브 링크 + 해시태그
+        # 1순위: 헤드라인 + 테제 + 룸 헤더(+재해석 라벨) + 검색 안내 + 공식몰 직결 링크 + 아카이브 링크 + 해시태그
         "\n".join(
             [
                 headline,
                 "",
                 core_body,
                 "",
-                room_header,
+                header_block,
                 f'▪ Piece: {product_name} (몰 검색: "{search_keyword}")',
                 f"▶ 공식몰 직결: {mall_th_url}",
                 f"▶ 아카이브: {look_th_url}",
@@ -85,7 +95,7 @@ def _build_threads_caption(
                 "",
                 core_body,
                 "",
-                room_header,
+                header_block,
                 f'▪ {product_name} (검색: "{search_keyword}")',
                 f"▶ {mall_th_url}",
                 short_tags,
@@ -95,7 +105,7 @@ def _build_threads_caption(
         "\n".join(
             [
                 headline,
-                room_header,
+                header_block,
                 f'▪ {product_name} (몰 검색: "{search_keyword}")',
                 mall_th_url,
                 short_tags,
@@ -131,6 +141,10 @@ def build_avantgarde_caption(item: dict, platform: str = "instagram") -> str:
         room_header += f" ({ko_label})"
     room_header += f" · NO.{room_piece_no:02d}"
 
+    is_recut = _is_reinterpretation_item(item)
+    recut_label = item.get("reinterpretation_label") or "아방가르드 파격 재해석 디자인"
+    recut_short_tag = f"✦ [AVANT-GARDE RE-CUT | {recut_label}]" if is_recut else ""
+
     if platform == "threads":
         return _build_threads_caption(
             headline=headline,
@@ -141,6 +155,7 @@ def build_avantgarde_caption(item: dict, platform: str = "instagram") -> str:
             search_keyword=search_keyword,
             item_id=item_id,
             mall_raw=mall_raw,
+            reinterpretation_tag=recut_short_tag,
         )
 
     hashtags = (
@@ -150,13 +165,15 @@ def build_avantgarde_caption(item: dict, platform: str = "instagram") -> str:
     )
 
     lines = [
+        *( [recut_short_tag, ""] if is_recut else [] ),
         headline,
         "",
         thesis,
         note,
         "",
         room_header,
-        f"▪ Piece: {product_name}",
+        *( [f"▪ Label: [AVANT-GARDE RE-CUT] 보스코노 원작 기반 {recut_label}"] if is_recut else [] ),
+        f"▪ Original Piece: {product_name}" if is_recut else f"▪ Piece: {product_name}",
         f'▪ 보스코노 몰(boscono.co.kr) 검색: "{search_keyword}"',
     ]
     if spec:

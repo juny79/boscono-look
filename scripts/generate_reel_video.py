@@ -221,7 +221,13 @@ def render_look_video(look_id: str, output_path: Path) -> dict:
     while len(img_paths) < 4:
         img_paths.append(img_paths[-1])
 
-    badge = item.get("display_badge") or f"{item.get('grammar_code', 'G01')} · {item.get('cut_label', 'LOOK')}"
+    is_recut = bool(
+        item.get("is_reinterpretation")
+        or "RE-CUT" in str(item.get("status_badge", ""))
+        or "MUTATION" in str(item.get("label_line", ""))
+    )
+    base_badge = item.get("display_badge") or f"{item.get('grammar_code', 'G01')} · {item.get('cut_label', 'LOOK')}"
+    badge = f"{base_badge}  ·  ✦ AVANT-GARDE RE-CUT (파격 재해석)" if is_recut else base_badge
     headline = item.get("headline", "").strip()
     product_name = item.get("product_name", "BOSCONO ARCHIVE")
     search_keyword = re.sub(r"^\s*\[[^\]]+\]\s*", "", product_name).strip() or product_name

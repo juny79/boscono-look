@@ -1128,7 +1128,7 @@
       "is_flagship": false,
       "is_latest_drop": true,
       "label_line": "B-LABEL · MUTATION",
-      "status_badge": "RADICAL RE-CUT",
+      "status_badge": "AVANT-GARDE RE-CUT",
       "issue": "ISSUE 01",
       "cut_label": "COLUMN",
       "ko_label": "기둥",
@@ -1166,7 +1166,9 @@
         "synced": true,
         "threads_media_id": "18134051281893139",
         "synced_at": "2026-12-20T06:39:48.840355+00:00"
-      }
+      },
+      "is_reinterpretation": true,
+      "reinterpretation_label": "아방가르드 파격 재해석 디자인"
     },
     {
       "id": "g07-7546-x",
@@ -1177,7 +1179,7 @@
       "is_flagship": false,
       "is_latest_drop": true,
       "label_line": "SIGNATURE · MUTATION",
-      "status_badge": "RADICAL RE-CUT",
+      "status_badge": "AVANT-GARDE RE-CUT",
       "issue": "ISSUE 01",
       "cut_label": "NOIR",
       "ko_label": "종결",
@@ -1215,7 +1217,9 @@
         "synced": true,
         "threads_media_id": "18107358392642773",
         "synced_at": "2026-12-20T07:07:25.654189+00:00"
-      }
+      },
+      "is_reinterpretation": true,
+      "reinterpretation_label": "아방가르드 파격 재해석 디자인"
     }
   ]
 }
