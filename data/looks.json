@@ -1361,21 +1361,21 @@
       "reverse_layout": false,
       "ig_sync": {
         "auto_post": true,
-        "synced": false,
-        "ig_media_id": null,
-        "synced_at": null
+        "synced": true,
+        "ig_media_id": "17924171598469837",
+        "synced_at": "2026-12-21T15:33:30.805306+00:00"
       },
       "fb_sync": {
         "auto_post": true,
-        "synced": false,
-        "fb_post_id": null,
-        "synced_at": null
+        "synced": true,
+        "fb_post_id": "1479344941931811_122112166095573874",
+        "synced_at": "2026-12-21T15:33:42.467077+00:00"
       },
       "threads_sync": {
         "auto_post": true,
-        "synced": false,
-        "threads_media_id": null,
-        "synced_at": null
+        "synced": true,
+        "threads_media_id": "18177745771404632",
+        "synced_at": "2026-12-21T15:34:08.979411+00:00"
       }
     }
   ]
