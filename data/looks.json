@@ -41,7 +41,7 @@
       "ko_label": "잔향",
       "definition": "원형 공기 부피 지배 — 회전이 멈춘 직후에도 옷 안에 둥근 공기 구(Sphere)가 남는 설계",
       "target_garments": "벌룬 롱스커트 · 아방 통큰 배기팬츠 · 입체 다트 하의",
-      "cover_image": "assets/g04-7708-b-wide-baggy-01.jpg",
+      "cover_image": "assets/g04-7708x-yohji-hakama-baggy-01.jpg",
       "chapter_anchor": "l04"
     },
     {
@@ -1177,7 +1177,7 @@
       "cut_no": "18",
       "display_badge": "G01 · COLUMN #04",
       "is_flagship": false,
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "B-LABEL · MUTATION",
       "status_badge": "FLAGSHIP RE-CUT",
       "issue": "ISSUE 01",
@@ -1324,6 +1324,58 @@
         "synced": true,
         "threads_media_id": "18151150999570313",
         "synced_at": "2026-12-21T15:11:11.970732+00:00"
+      }
+    },
+    {
+      "id": "g04-7708-x",
+      "grammar_code": "G04",
+      "room_piece_no": 3,
+      "cut_no": "21",
+      "display_badge": "G04 · AFTERIMAGE #03",
+      "is_flagship": false,
+      "is_reinterpretation": true,
+      "edition_type": "FLAGSHIP_RECUT",
+      "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석",
+      "is_latest_drop": true,
+      "label_line": "B-LABEL · YOHJI RE-CUT",
+      "status_badge": "FLAGSHIP RE-CUT",
+      "issue": "ISSUE 01",
+      "cut_label": "AFTERIMAGE",
+      "ko_label": "잔향",
+      "headline": "몸이 빠져나간 뒤에도\n두 개의 검은 구체는 무너지지 않는다.",
+      "avantgarde_thesis": "요지 야마모토는 몸과 원단 사이의 빈 공기(間, Ma)야말로 옷의 진짜 실체라고 말했다. 무릎 아치 절개선을 극한으로 부풀려 걸음이 멈춘 뒤에도 허공에 떠 있는 쌍둥이 하카마 돔을 세운다.",
+      "note": "[B라벨] 아방통큰배기의 무릎 곡선 아치 절개와 헤비 차콜 울 볼륨을 요지 야마모토 아틀리에 스타일링(하얀 시침질이 노출된 비대칭 원슬리브 테일러링·늘어뜨린 서스펜더 스트랩과 오비 벨트·로우엣지 구체 볼륨)으로 재창조한 FLAGSHIP RE-CUT 에디션.",
+      "product_no": 7708,
+      "product_name": "[B라벨] 아방통큰배기",
+      "spec": "요지 야마모토 하카마 스타일링 변이 · 아틀리에 시침질 & 로우엣지 무릎 아치 트윈 돔 · 서스펜더/오비 레이어링",
+      "image": "assets/g04-7708x-yohji-hakama-baggy-01.jpg",
+      "carousel_images": [
+        "assets/g04-7708x-yohji-hakama-baggy-01.jpg",
+        "assets/g04-7708x-yohji-hakama-baggy-02.jpg",
+        "assets/g04-7708x-yohji-hakama-baggy-03.jpg",
+        "assets/g04-7708x-yohji-hakama-baggy-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%EC%95%84%EB%B0%A9%ED%86%B5%ED%81%B0%EB%B0%B0%EA%B8%B0/7708/?utm_source=look&utm_medium=editorial&utm_campaign=flagship_recut&utm_content=g04-afterimage-03",
+      "cta_word": "Re-Cut",
+      "slash_accent": true,
+      "reverse_layout": false,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false,
+        "fb_post_id": null,
+        "synced_at": null
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
       }
     }
   ]
