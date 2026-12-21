@@ -891,24 +891,24 @@
         "video_path": "assets/videos/g06-7712.mp4",
         "channels": {
           "ig_reels": {
-            "synced": false,
-            "media_id": null,
-            "synced_at": null
+            "synced": true,
+            "media_id": "17940051213420673",
+            "synced_at": "2026-12-21T07:18:55.812895+00:00"
           },
           "fb_reels": {
-            "synced": false,
-            "media_id": null,
-            "synced_at": null
+            "synced": true,
+            "media_id": "122112010785573874",
+            "synced_at": "2026-12-21T07:19:08.226045+00:00"
           },
           "threads_video": {
-            "synced": false,
-            "media_id": null,
-            "synced_at": null
+            "synced": true,
+            "media_id": "18431658214157794",
+            "synced_at": "2026-12-21T07:19:40.496381+00:00"
           },
           "youtube_shorts": {
-            "synced": false,
-            "media_id": null,
-            "synced_at": null
+            "synced": true,
+            "media_id": "dRMlmR11rFQ",
+            "synced_at": "2026-12-21T07:19:42.861735+00:00"
           },
           "tiktok": {
             "synced": false,
