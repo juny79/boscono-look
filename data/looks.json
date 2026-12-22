@@ -32,7 +32,7 @@
       "ko_label": "낙하",
       "definition": "중력·하중 지배 — 입체 빅포켓과 드레이프가 무게중심을 아래로 끌어내리는 장치",
       "target_garments": "빅포켓 배기팬츠 · 입체 카고 스커트 · 드롭 포켓 베스트",
-      "cover_image": "assets/g03-7672x-avant-drop-cargo-01.jpg",
+      "cover_image": "assets/g03-7672w-femme-drop-cargo-01.jpg",
       "chapter_anchor": "l03"
     },
     {
@@ -1284,7 +1284,7 @@
       "is_reinterpretation": true,
       "edition_type": "FLAGSHIP_RECUT",
       "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석",
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "C-LABEL · YOHJI RE-CUT",
       "status_badge": "FLAGSHIP RE-CUT",
       "issue": "ISSUE 01",
@@ -1428,6 +1428,58 @@
         "synced": true,
         "threads_media_id": "18227369485351804",
         "synced_at": "2026-12-22T01:36:29.407602+00:00"
+      }
+    },
+    {
+      "id": "g03-7672-w",
+      "grammar_code": "G03",
+      "room_piece_no": 4,
+      "cut_no": "23",
+      "display_badge": "G03 · DROP #04",
+      "is_flagship": false,
+      "is_reinterpretation": true,
+      "edition_type": "FLAGSHIP_RECUT",
+      "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석",
+      "is_latest_drop": true,
+      "label_line": "C-LABEL · FEMME ATELIER RE-CUT",
+      "status_badge": "FLAGSHIP RE-CUT",
+      "issue": "ISSUE 01",
+      "cut_label": "DROP",
+      "ko_label": "낙하",
+      "headline": "여성의 어깨는 비워두고\n모든 무게를 무릎 아래로 떨어뜨린다.",
+      "avantgarde_thesis": "투박한 카고의 문법을 다크 페미닌 아틀리에의 언어로 해체한다. 비대칭 오프숄더 오간자와 백리스 시침질 코르셋의 가벼움 아래, 두 개의 셔링 빅포켓이 중력의 꽃잎처럼 육중하게 피어난다.",
+      "note": "보스코노 아방가르드 혁신 디자이너 그룹 1호 검수 통과작. [C라벨] 빅포켓벌룬카고팬츠의 크링클 나일론 볼륨과 입체 셔링 빅포켓을 Yohji Yamamoto Femme & Ann Demeulemeester 감성의 하이엔드 여성 아방가르드 스타일링으로 재창조한 FLAGSHIP RE-CUT 에디션.",
+      "product_no": 7672,
+      "product_name": "[C라벨] 빅포켓벌룬카고팬츠",
+      "spec": "여성 아방가르드 아틀리에 변이 · 오간자 코르셋 & 백리스 바스팅 베스트 매칭 · 드롭 셔링 튤립 빅포켓",
+      "image": "assets/g03-7672w-femme-drop-cargo-01.jpg",
+      "carousel_images": [
+        "assets/g03-7672w-femme-drop-cargo-01.jpg",
+        "assets/g03-7672w-femme-drop-cargo-02.jpg",
+        "assets/g03-7672w-femme-drop-cargo-03.jpg",
+        "assets/g03-7672w-femme-drop-cargo-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/c%EB%9D%BC%EB%B2%A8-%EB%B9%85%ED%8F%AC%EC%BC%93%EB%B2%8C%EB%A3%AC%EC%B9%B4%EA%B3%A0%ED%8C%AC%EC%B8%A0/7672/?utm_source=look&utm_medium=editorial&utm_campaign=femme_atelier_recut&utm_content=g03-drop-04",
+      "cta_word": "Femme Re-Cut",
+      "slash_accent": true,
+      "reverse_layout": false,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false,
+        "fb_post_id": null,
+        "synced_at": null
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
       }
     }
   ]
