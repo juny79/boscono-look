@@ -32,7 +32,7 @@
       "ko_label": "낙하",
       "definition": "중력·하중 지배 — 입체 빅포켓과 드레이프가 무게중심을 아래로 끌어내리는 장치",
       "target_garments": "빅포켓 배기팬츠 · 입체 카고 스커트 · 드롭 포켓 베스트",
-      "cover_image": "assets/g03-7672-c-cargo-balloon-01.jpg",
+      "cover_image": "assets/g03-7672x-avant-drop-cargo-01.jpg",
       "chapter_anchor": "l03"
     },
     {
@@ -1229,7 +1229,7 @@
       "cut_no": "19",
       "display_badge": "G07 · NOIR #03",
       "is_flagship": false,
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "SIGNATURE · MUTATION",
       "status_badge": "FLAGSHIP RE-CUT",
       "issue": "ISSUE 01",
@@ -1376,6 +1376,58 @@
         "synced": true,
         "threads_media_id": "18177745771404632",
         "synced_at": "2026-12-21T15:34:08.979411+00:00"
+      }
+    },
+    {
+      "id": "g03-7672-x",
+      "grammar_code": "G03",
+      "room_piece_no": 3,
+      "cut_no": "22",
+      "display_badge": "G03 · DROP #03",
+      "is_flagship": false,
+      "is_reinterpretation": true,
+      "edition_type": "FLAGSHIP_RECUT",
+      "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석",
+      "is_latest_drop": true,
+      "label_line": "C-LABEL · TECH-AVANT RE-CUT",
+      "status_badge": "FLAGSHIP RE-CUT",
+      "issue": "ISSUE 01",
+      "cut_label": "DROP",
+      "ko_label": "낙하",
+      "headline": "포켓에 중력을 매달아\n하체의 건축축을 무너뜨린다.",
+      "avantgarde_thesis": "수납을 위한 주머니가 아니다. 허벅지 바깥에서 종아리까지 육중하게 매달린 두 개의 검은 부피가 스트랩과 버클의 하중을 끌고 내려가 보행의 관성을 지배한다.",
+      "note": "[C라벨] 빅포켓벌룬카고팬츠의 크링클 나일론 볼륨과 셔링 입체 빅포켓 구조를 해체주의 테크-하네스 아방가르드 스타일링(시어 메쉬 & 레더 코브라 버클 X-하네스·2단 캐스케이딩 드롭 포켓·바닥을 스치는 웨빙 스트랩)으로 극단화한 FLAGSHIP RE-CUT 에디션.",
+      "product_no": 7672,
+      "product_name": "[C라벨] 빅포켓벌룬카고팬츠",
+      "spec": "테크-아방가르드 하네스 스타일링 변이 · 2단 드롭 셔링 카고 색 & 코브라 버클 컴프레션 스트랩",
+      "image": "assets/g03-7672x-avant-drop-cargo-01.jpg",
+      "carousel_images": [
+        "assets/g03-7672x-avant-drop-cargo-01.jpg",
+        "assets/g03-7672x-avant-drop-cargo-02.jpg",
+        "assets/g03-7672x-avant-drop-cargo-03.jpg",
+        "assets/g03-7672x-avant-drop-cargo-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/c%EB%9D%BC%EB%B2%A8-%EB%B9%85%ED%8F%AC%EC%BC%93%EB%B2%8C%EB%A3%AC%EC%B9%B4%EA%B3%A0%ED%8C%AC%EC%B8%A0/7672/?utm_source=look&utm_medium=editorial&utm_campaign=flagship_recut&utm_content=g03-drop-03",
+      "cta_word": "Re-Cut",
+      "slash_accent": true,
+      "reverse_layout": true,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false,
+        "fb_post_id": null,
+        "synced_at": null
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
       }
     }
   ]
