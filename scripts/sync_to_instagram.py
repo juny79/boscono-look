@@ -149,7 +149,7 @@ def build_avantgarde_caption(item: dict, platform: str = "instagram") -> str:
     edition_tag = (
         ("✦ [FLAGSHIP RE-CUT | 아방가르드 파격 재해석" + (" · AI 이미지]" if item.get("ai_generated") else "]"))
         if is_recut
-        else "▪ [ORIGINAL ARCHIVE | 보스코노 공식몰 원작 실루엣]"
+        else "▪ [ORIGINAL ARCHIVE | 보스코노 공식몰 원작 실루엣" + (" · AI 이미지]" if item.get("ai_generated") else "]")
     )
 
     if platform == "threads":
@@ -174,6 +174,8 @@ def build_avantgarde_caption(item: dict, platform: str = "instagram") -> str:
     clarity_line = (
         f"※ 안내: 본 비주얼은 보스코노 공식몰 판매 원작({product_name})을 아방가르드 조형 정신으로 해체·재창조한 파격 컨셉 아트워크(FLAGSHIP RE-CUT)입니다. 실제 판매 의류의 원작 디테일은 공식몰에서 확인하세요."
         if is_recut
+        else f"※ 안내: 본 비주얼은 보스코노 공식몰 실제 판매 상품({product_name})을 AI 가상 모델 착용 이미지로 재현한 룩북(ORIGINAL ARCHIVE)입니다. 실제 색감과 디테일은 공식몰에서 확인하세요."
+        if item.get("ai_generated")
         else f"※ 안내: 본 비주얼은 보스코노 공식몰 실제 판매 상품({product_name})의 원작 실루엣을 담은 아카이브 룩북(ORIGINAL ARCHIVE)입니다."
     )
 

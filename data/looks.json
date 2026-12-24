@@ -1388,7 +1388,7 @@
       "is_reinterpretation": true,
       "edition_type": "FLAGSHIP_RECUT",
       "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석",
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "C-LABEL · TECH-AVANT RE-CUT",
       "status_badge": "FLAGSHIP RE-CUT",
       "issue": "ISSUE 01",
@@ -1538,6 +1538,64 @@
         "approved": true,
         "digest": "df06d60d8797cf3ecaa079a8db0e4564ca6f4d15cb910953f5244ced07b42127",
         "approved_at": "2026-12-24T10:59:59.765672+00:00"
+      }
+    },
+    {
+      "id": "g06-7735",
+      "grammar_code": "G06",
+      "room_piece_no": 4,
+      "cut_no": "25",
+      "display_badge": "G06 · ALLEY #04",
+      "is_flagship": false,
+      "is_reinterpretation": false,
+      "ai_generated": true,
+      "edition_type": "ORIGINAL_ARCHIVE",
+      "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣",
+      "is_latest_drop": true,
+      "label_line": "BOSCONO · QUILTED MANTA",
+      "status_badge": "NEW DROP",
+      "issue": "ISSUE 01",
+      "cut_label": "ALLEY",
+      "ko_label": "골목",
+      "headline": "팔을 펼치면\n골목이 넓어진다.",
+      "avantgarde_thesis": "몸에 맞추지 않은 가슴단면 106cm. 소매와 몸판이 한 흐름으로 이어진 가오리핏이 걸음마다 공기를 품고, 촘촘한 누빔이 검정 위에 조용한 그림자를 새긴다.",
+      "note": "포근한 누비 원단과 여유로운 터틀넥, 손이 깊게 들어가는 사선 빅포켓, 앞뒤 길이가 다른 언발란스 밑단. 누빔마름모배기와 셋업으로 연출했다. 원작을 바탕으로 AI가 만든 가상 모델 착용 이미지입니다.",
+      "product_no": 7735,
+      "product_name": "누빔마름모가오리티",
+      "spec": "총장 67~85cm · 가슴단면 106cm · 화장 73cm · FREE(55~77) · 블랙/브라운 · 폴리에스테르 65% 레이온 35%",
+      "image": "assets/g06-7735-quilted-manta-01.jpg",
+      "carousel_images": [
+        "assets/g06-7735-quilted-manta-01.jpg",
+        "assets/g06-7735-quilted-manta-02.jpg",
+        "assets/g06-7735-quilted-manta-03.jpg",
+        "assets/g06-7735-quilted-manta-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/%EB%88%84%EB%B9%94%EB%A7%88%EB%A6%84%EB%AA%A8%EA%B0%80%EC%98%A4%EB%A6%AC%ED%8B%B0/7735/?utm_source=look&utm_medium=editorial&utm_campaign=quilted_manta&utm_content=g06-alley-04-7735",
+      "cta_word": "Quilted Manta",
+      "slash_accent": false,
+      "reverse_layout": true,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false,
+        "fb_post_id": null,
+        "synced_at": null
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
+      },
+      "publish_approval": {
+        "approved": true,
+        "digest": "8cf650b37c5fe4e8a7efaf1f744e6aab080beb66ec1cb67be948d02d923fd840",
+        "approved_at": "2026-12-24T11:29:25.134717+00:00"
       }
     }
   ]
