@@ -1493,7 +1493,7 @@
       "ai_generated": true,
       "edition_type": "FLAGSHIP_RECUT",
       "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석",
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "BOSCONO · MANTA DIAMOND RE-CUT",
       "status_badge": "FLAGSHIP RE-CUT",
       "issue": "ISSUE 01",
@@ -1654,6 +1654,64 @@
         "approved": true,
         "digest": "56cb50f4b5a6207b6a58fd82356069569544c473c25dbcb66dd47b596ddcfb71",
         "approved_at": "2026-12-24T13:49:08.254683+00:00"
+      }
+    },
+    {
+      "id": "g05-7745",
+      "grammar_code": "G05",
+      "room_piece_no": 4,
+      "cut_no": "27",
+      "display_badge": "G05 · CROP #04",
+      "is_flagship": false,
+      "is_reinterpretation": false,
+      "ai_generated": true,
+      "edition_type": "ORIGINAL_ARCHIVE",
+      "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣",
+      "is_latest_drop": true,
+      "label_line": "B-LABEL",
+      "status_badge": "B-LABEL · NEW DROP",
+      "issue": "ISSUE 01",
+      "cut_label": "CROP",
+      "ko_label": "절단",
+      "headline": "주머니가 아니다.\n가슴에 그은 사각의 선.",
+      "avantgarde_thesis": "총장 52cm에서 멈춘 짧은 몸판, 가슴단면 62cm의 넉넉한 품. 앞면을 가르는 큼직한 사각 절개가 셔츠와 자켓 사이에 단단한 구조를 세운다.",
+      "note": "은은한 잔무늬의 카키브라운 원단, 자연스럽게 퍼지는 밑단, 세우면 목을 감싸는 셔츠 깃. 노출콘크리트 카페를 배경으로 연출했다. 원작을 바탕으로 AI가 만든 가상 모델 착용 이미지입니다.",
+      "product_no": 7745,
+      "product_name": "[B라벨] 키치탑셔켓",
+      "spec": "B라벨 · 총장 52cm · 어깨 43cm · 가슴단면 62cm · 소매 55cm · FREE(55~77) · 그레이/브라운/카키브라운 · 폴리에스테르 78% 레이온 20% 폴리우레탄 2%",
+      "image": "assets/g05-7745-b-kitsch-shacket-01.jpg",
+      "carousel_images": [
+        "assets/g05-7745-b-kitsch-shacket-01.jpg",
+        "assets/g05-7745-b-kitsch-shacket-02.jpg",
+        "assets/g05-7745-b-kitsch-shacket-03.jpg",
+        "assets/g05-7745-b-kitsch-shacket-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%ED%82%A4%EC%B9%98%ED%83%91%EC%85%94%EC%BC%93/7745/?utm_source=look&utm_medium=editorial&utm_campaign=b_label_kitsch&utm_content=g05-crop-04-7745",
+      "cta_word": "B-Label",
+      "slash_accent": false,
+      "reverse_layout": true,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false,
+        "fb_post_id": null,
+        "synced_at": null
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
+      },
+      "publish_approval": {
+        "approved": true,
+        "digest": "c2b5f879fe84066b7b8b2347a0bf0d17af44859d6fef3d26494de5def5660a81",
+        "approved_at": "2026-12-24T16:49:47.320258+00:00"
       }
     }
   ]
