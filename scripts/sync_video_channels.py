@@ -22,6 +22,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+from approval_gate import is_approved
 from sync_to_instagram import (
     GRAPH_API_BASE,
     LOOKS_JSON_PATH,
@@ -382,7 +383,7 @@ def main():
     tt_rtok = os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip()
 
     payload = json.loads(LOOKS_JSON_PATH.read_text(encoding="utf-8"))
-    looks = payload.get("looks", [])
+    looks = [it for it in payload.get("looks", []) if is_approved(it)]  # 미승인 룩은 지정 발행도 차단
 
     results = []
     updated = False

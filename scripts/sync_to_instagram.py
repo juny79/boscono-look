@@ -26,6 +26,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlparse, parse_qsl, urlunparse
 from urllib.request import Request, urlopen
 
+from approval_gate import is_approved
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 LOOKS_JSON_PATH = REPO_ROOT / "data" / "looks.json"
 PUBLIC_SITE_BASE = os.environ.get("BOSCONO_LOOK_BASE_URL", "https://www.boscono-look.art").rstrip("/")
@@ -145,7 +147,7 @@ def build_avantgarde_caption(item: dict, platform: str = "instagram") -> str:
 
     is_recut = _is_reinterpretation_item(item)
     edition_tag = (
-        "✦ [FLAGSHIP RE-CUT | 아방가르드 파격 재해석]"
+        ("✦ [FLAGSHIP RE-CUT | 아방가르드 파격 재해석" + (" · AI 이미지]" if item.get("ai_generated") else "]"))
         if is_recut
         else "▪ [ORIGINAL ARCHIVE | 보스코노 공식몰 원작 실루엣]"
     )
@@ -547,7 +549,7 @@ def main():
     threads_access_token = os.environ.get("THREADS_ACCESS_TOKEN", "").strip()
 
     payload = json.loads(LOOKS_JSON_PATH.read_text(encoding="utf-8"))
-    looks = payload.get("looks", [])
+    looks = [it for it in payload.get("looks", []) if is_approved(it)]  # 미승인 룩은 지정 발행도 차단
 
     results = []
     updated = False

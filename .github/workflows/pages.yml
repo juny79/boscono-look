@@ -38,6 +38,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Block unapproved looks
+        run: python3 scripts/approval_gate.py check
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

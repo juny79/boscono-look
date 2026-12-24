@@ -59,7 +59,7 @@
       "ko_label": "골목",
       "definition": "광폭 사각 어깨·보폭 지배 — 화이트 스튜디오 밖 거리의 바람과 부딪히는 박시 레이어링",
       "target_garments": "오버사이즈 박시 셔츠 · 드롭숄더 루즈핏 탑 · 터틀넥",
-      "cover_image": "assets/g06-7712-b-marble-jacket-01.jpg",
+      "cover_image": "assets/g06-7735x-manta-diamond-01.jpg",
       "chapter_anchor": "l06"
     },
     {
@@ -1336,7 +1336,7 @@
       "is_reinterpretation": true,
       "edition_type": "FLAGSHIP_RECUT",
       "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석",
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "B-LABEL · YOHJI RE-CUT",
       "status_badge": "FLAGSHIP RE-CUT",
       "issue": "ISSUE 01",
@@ -1480,6 +1480,64 @@
         "synced": true,
         "threads_media_id": "17963454087341124",
         "synced_at": "2026-12-22T18:43:32.284563+00:00"
+      }
+    },
+    {
+      "id": "g06-7735-x",
+      "grammar_code": "G06",
+      "room_piece_no": 3,
+      "cut_no": "24",
+      "display_badge": "G06 · ALLEY #03",
+      "is_flagship": false,
+      "is_reinterpretation": true,
+      "ai_generated": true,
+      "edition_type": "FLAGSHIP_RECUT",
+      "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석",
+      "is_latest_drop": true,
+      "label_line": "BOSCONO · MANTA DIAMOND RE-CUT",
+      "status_badge": "FLAGSHIP RE-CUT",
+      "issue": "ISSUE 01",
+      "cut_label": "ALLEY",
+      "ko_label": "골목",
+      "headline": "누빔 한 칸이 자라\n몸을 삼키는 날개가 된다.",
+      "avantgarde_thesis": "소매와 몸판은 처음부터 한 장이었다. 팔을 펼치는 순간 옷은 사라지고 거대한 검은 마름모 하나가 선다. 목에서 촘촘하던 누빔은 끝으로 갈수록 부풀어, 골목의 바람을 밀어내는 날개가 된다.",
+      "note": "원작 누빔마름모가오리티의 가오리 패턴, 마름모 누빔, 터틀넥, 사선 빅포켓, 언발란스 밑단을 그대로 두고 크기와 부피만 극한까지 확장했다. AI로 제작한 재해석 이미지이며 실제 판매 상품과 다릅니다.",
+      "product_no": 7735,
+      "product_name": "누빔마름모가오리티",
+      "spec": "원작 기준 총장 67~85cm · 가슴단면 106cm · 화장 73cm · 블랙/브라운 · 폴리에스테르 65% 레이온 35%",
+      "image": "assets/g06-7735x-manta-diamond-01.jpg",
+      "carousel_images": [
+        "assets/g06-7735x-manta-diamond-01.jpg",
+        "assets/g06-7735x-manta-diamond-02.jpg",
+        "assets/g06-7735x-manta-diamond-03.jpg",
+        "assets/g06-7735x-manta-diamond-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/%EB%88%84%EB%B9%94%EB%A7%88%EB%A6%84%EB%AA%A8%EA%B0%80%EC%98%A4%EB%A6%AC%ED%8B%B0/7735/?utm_source=look&utm_medium=editorial&utm_campaign=manta_diamond_recut&utm_content=g06-alley-03",
+      "cta_word": "Manta Re-Cut",
+      "slash_accent": true,
+      "reverse_layout": false,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false,
+        "fb_post_id": null,
+        "synced_at": null
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
+      },
+      "publish_approval": {
+        "approved": true,
+        "digest": "df06d60d8797cf3ecaa079a8db0e4564ca6f4d15cb910953f5244ced07b42127",
+        "approved_at": "2026-12-24T10:59:59.765672+00:00"
       }
     }
   ]
