@@ -103,10 +103,11 @@
   }, 4400);
 
   // 모달 열기/닫기
-  function openModal(item) {
+  function openModal(item, startSlideIdx) {
     if (!modal || !item) return;
     const slides = item.carousel_images && item.carousel_images.length ? item.carousel_images : [item.image];
-    modalImg.src = slides[0];
+    const initIdx = Math.min(Math.max(0, Number(startSlideIdx) || 0), slides.length - 1);
+    modalImg.src = slides[initIdx];
     modalImg.alt = item.product_name;
     const trackedMallUrl = decorateMallUrl(item.mall_url);
     const roomNo = String(item.room_piece_no || 1).padStart(2, '0');
@@ -114,7 +115,7 @@
 
     const slideBtns = slides.length > 1
       ? `<div class="cta-row" style="margin-top:14px">${slides
-          .map((s, idx) => `<button class="pill${idx === 0 ? ' active' : ''}" type="button" data-slide-src="${s}">FRAME 0${idx + 1}</button>`)
+          .map((s, idx) => `<button class="pill${idx === initIdx ? ' active' : ''}" type="button" data-slide-src="${s}">FRAME 0${idx + 1}</button>`)
           .join('')}</div>`
       : '';
 
@@ -216,22 +217,42 @@
     resetRoomsBtn.addEventListener('click', () => selectGrammarRoom('ALL', false));
   }
 
-  // [Layer 1] Latest Drop Spotlight 렌더링
+  // [Layer 1] Latest Drop Spotlight 렌더링 (기존 좌측 2컷 + 우측 설명 가로형 구성 복원 & 최신 3개 상품 상시 노출)
   function renderSpotlight() {
     if (!spotlightContainer) return;
-    const latestItems = allLooks.filter((x) => x.is_latest_drop).slice(-3).reverse();
-    const targets = latestItems.length ? latestItems : allLooks.slice(-1);
+    const nonSeedLooks = allLooks.filter((x) => !x.is_flagship);
+    const pool = nonSeedLooks.length ? nonSeedLooks : allLooks;
+    let targets = pool.filter((x) => x.is_latest_drop).slice(-3).reverse();
+    if (targets.length < 3) {
+      const seenIds = new Set(targets.map((x) => x.id));
+      const seenSkus = new Set(targets.map((x) => x.product_no));
+      for (let i = pool.length - 1; i >= 0 && targets.length < 3; i--) {
+        if (!seenIds.has(pool[i].id) && !seenSkus.has(pool[i].product_no)) {
+          targets.push(pool[i]);
+          seenIds.add(pool[i].id);
+          seenSkus.add(pool[i].product_no);
+        }
+      }
+      for (let i = pool.length - 1; i >= 0 && targets.length < 3; i--) {
+        if (!seenIds.has(pool[i].id)) {
+          targets.push(pool[i]);
+          seenIds.add(pool[i].id);
+        }
+      }
+    }
 
     spotlightContainer.innerHTML = targets
       .map((item) => {
         const slides = item.carousel_images && item.carousel_images.length ? item.carousel_images : [item.image];
+        const extraCount = Math.max(0, slides.length - 2);
         const framesHtml = slides
           .slice(0, 2)
           .map(
             (src, idx) => `
-            <div class="sp-img" data-open="${item.id}">
+            <div class="sp-img" data-open="${item.id}" data-frame-idx="${idx}">
               <img src="${src}" alt="${item.product_name}" loading="lazy"/>
               <span class="sp-label">FRAME 0${idx + 1}</span>
+              ${idx === 1 && extraCount > 0 ? `<span class="sp-more-badge">+${extraCount} CUTS</span>` : ''}
             </div>`
           )
           .join('');
@@ -255,7 +276,7 @@
               <strong>${item.product_name} · SKU #${item.product_no}</strong><br/>${item.spec}
             </div>
             <div class="cta-row">
-              <button class="pill active" type="button" data-open="${item.id}">도면 상세 해부</button>
+              <button class="pill active" type="button" data-open="${item.id}" data-frame-idx="0">도면 상세 해부</button>
               <button class="pill" type="button" data-room-jump="${item.grammar_code}">${item.grammar_code} 전시실 보기 ↓</button>
               <a class="pill" href="${mallHref}" target="_blank" rel="noopener">공식몰 바로가기 ↗</a>
             </div>
@@ -265,7 +286,13 @@
       .join('');
 
     spotlightContainer.querySelectorAll('[data-open]').forEach((el) => {
-      el.addEventListener('click', () => openModal(allLooks.find((x) => x.id === el.dataset.open)));
+      el.addEventListener('click', () =>
+        openModal(
+          allLooks.find((x) => x.id === el.dataset.open),
+          Number(el.dataset.frameIdx || 0)
+        )
+      );
+    });
     });
     spotlightContainer.querySelectorAll('[data-room-jump]').forEach((el) => {
       el.addEventListener('click', () => selectGrammarRoom(el.dataset.roomJump, true));
