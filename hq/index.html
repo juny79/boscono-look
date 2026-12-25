@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>BOSCONO COMMAND & STRATEGY HQ v6.0</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #09090b;
+      --card: #121215;
+      --card-border: #27272a;
+      --border: #3f3f46;
+      --foreground: #f4f4f5;
+      --muted-foreground: #a1a1aa;
+      --primary: #e12f20;
+      --primary-foreground: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 sm:p-6 m-0 min-h-screen">
+
+  <!-- Passcode Lock Overlay (Web Domain Only; auto-bypassed on localhost / file://) -->
+  <div id="hqLockGate" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/95 p-4">
+    <form id="hqLockForm" class="w-full max-w-sm rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-6 space-y-4 shadow-2xl">
+      <div class="space-y-1">
+        <div class="text-xs font-mono tracking-widest text-[var(--primary)] uppercase">BOSCONO PRIVATE HQ // RESTRICTED</div>
+        <h2 class="text-lg font-bold">보스코노 통합 관제 대시보드</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">내부 운영자 전용 페이지입니다. 접속 패스코드를 입력하세요.</p>
+      </div>
+      <div class="space-y-2">
+        <input id="hqPassInput" type="password" autocomplete="current-password" placeholder="패스코드 입력"
+          class="w-full px-3 py-2 text-sm rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+        <p id="hqLockErr" class="hidden text-xs text-[var(--error)]">패스코드가 일치하지 않습니다.</p>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <label class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] cursor-pointer">
+          <input id="hqRemember" type="checkbox" checked class="accent-[var(--primary)]" />
+          <span>이 기기에서 로그인 유지</span>
+        </label>
+        <button type="submit" class="px-4 py-2 text-xs font-semibold rounded bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
+          관제실 입장 →
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div id="hqAppRoot" class="max-w-7xl mx-auto space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[var(--card-border)]">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-mono tracking-wider uppercase text-[var(--muted-foreground)]">
+          <span class="inline-block w-2 h-2 rounded-full bg-[var(--success)]"></span>
+          <span>BOSCONO AGENT v6.0 // OMNICHANNEL COMMAND & STRATEGY HQ</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">보스코노 통합 발행 관제 & 마케팅 전략 구체화 플랫폼</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          Single Source of Truth: <a href="https://www.boscono-look.art" target="_blank" class="font-mono text-[var(--foreground)] underline">www.boscono-look.art</a> ↔ 8대 SNS 포맷 실시간 동기화 및 <a href="https://boscono.co.kr" target="_blank" class="font-mono text-[var(--foreground)] underline">boscono.co.kr</a> 매출 퍼널 설계
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="syncStatusPill" class="px-2.5 py-1 text-xs font-mono rounded border border-[var(--card-border)] bg-[var(--card)]">
+          SYNCING LIVE DATA...
+        </span>
+        <button id="refreshLiveBtn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
+          ↻ 실시간 동기화
+        </button>
+        <button id="lockNowBtn" type="button" class="hidden px-2.5 py-1.5 text-xs font-mono rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          잠금
+        </button>
+      </div>
+    </header>
+
+    <!-- Top KPI Strip -->
+    <section id="kpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></section>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex overflow-x-auto whitespace-nowrap gap-1.5 pb-1 border-b border-[var(--card-border)]" id="tabNav">
+      <button data-tab="matrix" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-t border-b-2 border-[var(--primary)] text-[var(--foreground)] bg-[var(--card)]">
+        1. 실시간 9포맷 발행 관제
+      </button>
+      <button data-tab="balance" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-t border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+        2. 8대 조형 & 2-Track 밸런서
+      </button>
+      <button data-tab="strategy" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-t border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+        3. 마케팅 전략 & 매출 시뮬레이터
+      </button>
+      <button data-tab="studio" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-t border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+        4. 영상 승인 게이트 & 검수실
+      </button>
+    </nav>
+
+    <!-- TAB 1: OMNICHANNEL MATRIX -->
+    <section id="tab-matrix" class="tab-panel space-y-4">
+      <div class="p-4 rounded-lg border border-[var(--card-border)] bg-[var(--card)] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold">채널별 누적 배포 현황 (9대 포맷)</h2>
+          <span class="text-xs font-mono text-[var(--muted-foreground)]">오프피크 자동 크론: 10:17 · 14:17 · 18:17 · 22:17 KST</span>
+        </div>
+        <div id="channelBars" class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-2.5"></div>
+      </div>
+
+      <div class="p-4 rounded-lg border border-[var(--card-border)] bg-[var(--card)] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5" id="editionFilterBar">
+            <button data-ef="ALL" id="efAllBtn" class="ef-btn px-2.5 py-1 text-xs font-semibold rounded bg-[var(--primary)] text-[var(--primary-foreground)]">전체</button>
+            <button data-ef="ACTIVE" id="efActiveBtn" class="ef-btn px-2.5 py-1 text-xs rounded border border-[var(--card-border)] text-[var(--muted-foreground)]">SNS 활성 드롭</button>
+            <button data-ef="FLAGSHIP_RECUT" id="efRecutBtn" class="ef-btn px-2.5 py-1 text-xs rounded border border-[var(--card-border)] text-[var(--muted-foreground)]">✦ FLAGSHIP RE-CUT</button>
+            <button data-ef="ORIGINAL_ARCHIVE" id="efOrigBtn" class="ef-btn px-2.5 py-1 text-xs rounded border border-[var(--card-border)] text-[var(--muted-foreground)]">▪ ORIGINAL ARCHIVE</button>
+            <button data-ef="QUEUED" id="efQueuedBtn" class="ef-btn px-2.5 py-1 text-xs rounded border border-[var(--card-border)] text-[var(--muted-foreground)]">⏱ 영상 예약 대기</button>
+          </div>
+          <input id="searchBox" type="text" placeholder="상품명 / ID / 문법 검색..." class="px-2.5 py-1 text-xs rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] min-w-[180px]" />
+        </div>
+
+        <div class="w-full overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--card-border)] text-[var(--muted-foreground)] font-mono">
+                <th class="py-2 pr-3">ID / 전시실</th>
+                <th class="py-2 pr-3">상품명 (SKU)</th>
+                <th class="py-2 pr-3">에디션 구분</th>
+                <th class="py-2 px-1.5 text-center">WEB</th>
+                <th class="py-2 px-1.5 text-center">IG피드</th>
+                <th class="py-2 px-1.5 text-center">FB피드</th>
+                <th class="py-2 px-1.5 text-center">TH피드</th>
+                <th class="py-2 px-1.5 text-center">IG릴스</th>
+                <th class="py-2 px-1.5 text-center">FB릴스</th>
+                <th class="py-2 px-1.5 text-center">TH영상</th>
+                <th class="py-2 px-1.5 text-center">YT쇼츠</th>
+                <th class="py-2 px-1.5 text-center">TikTok</th>
+              </tr>
+            </thead>
+            <tbody id="matrixBody" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 8 GRAMMAR ROOMS & 2-TRACK BALANCER -->
+    <section id="tab-balance" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="p-4 rounded-lg border border-[var(--card-border)] bg-[var(--card)] space-y-3">
+          <h2 class="text-sm font-bold">2-Track 포트폴리오 황금비율 진단</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            시선 후킹용 <strong>FLAGSHIP RE-CUT(목표 40%)</strong>과 실구매 전환용 <strong>ORIGINAL ARCHIVE(목표 60%)</strong>의 균형을 관리합니다.
+          </p>
+          <div id="trackGaugeBox" class="space-y-2 pt-1"></div>
+          <div class="p-3 rounded border border-[var(--card-border)] bg-[var(--background)] text-xs space-y-1.5">
+            <div class="font-semibold">전략 코멘트 (Co-Pilot 실시간 진단)</div>
+            <p id="trackAdviceText" class="text-[var(--muted-foreground)]"></p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 p-4 rounded-lg border border-[var(--card-border)] bg-[var(--card)] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-bold">8대 조형 문법 전시실(G01~G08) 수납 밀도</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">2피스 이하 전시실은 차주 우선 보강 대상</span>
+          </div>
+          <div id="roomsBalanceGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: STRATEGY WORKBENCH & FUNNEL SIMULATOR -->
+    <section id="tab-strategy" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 p-4 rounded-lg border border-[var(--card-border)] bg-[var(--card)] space-y-4">
+          <div>
+            <h2 class="text-sm font-bold">보스코노 공식몰 매출 전환 퍼널 시뮬레이터</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">주간 배포량과 채널 전환율을 조절하여 예상 공식몰 유입·주문·매출 및 최우선 병목 구간을 구체화합니다.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <label class="space-y-1 block">
+              <div class="flex justify-between"><span>주간 신규 의류 배포 수</span><strong id="valDrops" class="font-mono">4건/주</strong></div>
+              <input id="simDrops" type="range" min="1" max="14" value="4" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="space-y-1 block">
+              <div class="flex justify-between"><span>피스당 8포맷 합산 평균 노출수</span><strong id="valViews" class="font-mono">3,500회</strong></div>
+              <input id="simViews" type="range" min="500" max="20000" step="500" value="3500" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="space-y-1 block">
+              <div class="flex justify-between"><span>링크 클릭 + 몰 상품명 검색률 (CTR)</span><strong id="valCtr" class="font-mono">2.4%</strong></div>
+              <input id="simCtr" type="range" min="0.5" max="8.0" step="0.1" value="2.4" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="space-y-1 block">
+              <div class="flex justify-between"><span>보스코노 공식몰 구매 전환율 (CVR)</span><strong id="valCvr" class="font-mono">2.2%</strong></div>
+              <input id="simCvr" type="range" min="0.5" max="6.0" step="0.1" value="2.2" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="space-y-1 block sm:col-span-2">
+              <div class="flex justify-between"><span>평균 주문 객단가 (AOV · B라벨/세트 반영)</span><strong id="valAov" class="font-mono">₩148,000</strong></div>
+              <input id="simAov" type="range" min="60000" max="320000" step="5000" value="148000" class="w-full accent-[var(--primary)]" />
+            </label>
+          </div>
+
+          <div id="simResults" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-[var(--card-border)]"></div>
+          <div id="simBottleneck" class="p-3 rounded border border-[var(--card-border)] bg-[var(--background)] text-xs"></div>
+        </div>
+
+        <div class="lg:col-span-5 p-4 rounded-lg border border-[var(--card-border)] bg-[var(--card)] space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold">이번 주 AI 마케팅 전략 처방전</h2>
+            <span class="text-xs font-mono text-[var(--primary)]">AUTO-DIAGNOSED</span>
+          </div>
+          <div id="prescriptionList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-lg border border-[var(--card-border)] bg-[var(--card)] space-y-3">
+        <h2 class="text-sm font-bold">채널별 마케팅 퍼널 역할 분담 매트릭스 (Omnichannel Playbook)</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded border border-[var(--card-border)] bg-[var(--background)] space-y-1">
+            <div class="font-mono font-bold text-[var(--primary)]">STAGE 1 · 비팔로워 발견 (Discovery)</div>
+            <div class="font-semibold">YouTube Shorts · IG Reels · TikTok</div>
+            <p class="text-[var(--muted-foreground)]">FLAGSHIP RE-CUT 파격 비주얼과 16초 다크 앰비언트 필름으로 스크롤 정지 유도. 엔드카드에 공식몰 검색 키워드 각인.</p>
+          </div>
+          <div class="p-3 rounded border border-[var(--card-border)] bg-[var(--background)] space-y-1">
+            <div class="font-mono font-bold text-[var(--primary)]">STAGE 2 · 세계관 설득 (Curation)</div>
+            <div class="font-semibold">www.boscono-look.art · IG 4컷 피드</div>
+            <p class="text-[var(--muted-foreground)]">8대 조형 문법 전시실에서 파격 재해석과 원작 실루엣을 나란히 비교 탐색하며 브랜드 팬덤 및 저장(Save) 축적.</p>
+          </div>
+          <div class="p-3 rounded border border-[var(--card-border)] bg-[var(--background)] space-y-1">
+            <div class="font-mono font-bold text-[var(--primary)]">STAGE 3 · 직결 클릭 유입 (Direct Bridge)</div>
+            <div class="font-semibold">Threads · Facebook Page</div>
+            <p class="text-[var(--muted-foreground)]">본문 내 클릭 가능한 공식몰 직결 UTM 링크를 통해 이탈 없이 boscono.co.kr 상품 상세페이지로 즉시 수송.</p>
+          </div>
+          <div class="p-3 rounded border border-[var(--card-border)] bg-[var(--background)] space-y-1">
+            <div class="font-mono font-bold text-[var(--primary)]">STAGE 4 · 검색 회수 & 구매 확정 (Harvest)</div>
+            <div class="font-semibold">boscono.co.kr · 네이버 클립/검색</div>
+            <p class="text-[var(--muted-foreground)]">영상/캡션에서 각인된 정확한 상품명("키치탑셔켓", "바하롱코트", "아방통큰배기") 검색 고객을 자사몰 실착 스펙으로 최종 구매 전환.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: APPROVAL GATE & CREATIVE STUDIO -->
+    <section id="tab-studio" class="tab-panel hidden space-y-4">
+      <div class="p-4 rounded-lg border border-[var(--card-border)] bg-[var(--card)] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">숏폼 영상 승인 게이트 (Human-in-the-Loop Approval Gate)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              <span class="font-mono">video_sync.approved == true</span> 승인된 영상만 4시간 오프피크 스케줄러가 자동 배포합니다. (원클릭 로컬 MP4 렌더링은 로컬 서버 <span class="font-mono">http://localhost:8787</span> 에서 실행)
+            </p>
+          </div>
+        </div>
+        <div id="studioList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const SNAPSHOT = {"generated_at": "2026-12-25T09:24:10.984576+00:00", "data_source": "local_repo", "site_url": "https://www.boscono-look.art", "mall_url": "https://boscono.co.kr", "kpis": {"total_looks": 29, "flagship_recut_count": 17, "original_archive_count": 12, "recut_ratio_pct": 58.6, "orig_ratio_pct": 41.4, "total_channel_publications": 101, "video_queued_count": 0, "unfilmed_recut_count": 12}, "channel_totals": {"web_archive": 29, "ig_feed": 21, "fb_feed": 21, "threads_feed": 21, "ig_reels": 9, "fb_reels": 9, "threads_video": 9, "youtube_shorts": 9, "tiktok": 2}, "room_stats": [{"code": "G01", "cut_label": "COLUMN", "ko_label": "기둥", "definition": "수직성 지배 — 몸의 굴곡을 지우고 땅까지 수직 기둥처럼 서는 구조", "target_garments": "맥시 롱코트 · H라인/코쿤 롱조끼 · 발목 슬릿 아우터", "total": 4, "recut_count": 2, "orig_count": 2, "priority": "안정"}, {"code": "G02", "cut_label": "DELAY", "ko_label": "지연", "definition": "시간차 비대칭 지배 — 앞이 도착한 뒤에도 뒷자락이 한 박자 늦게 남는 기장 편차", "target_garments": "앞뒤 편차 언발란스 자켓 · 사선 헴라인 탑/니트/베스트", "total": 3, "recut_count": 2, "orig_count": 1, "priority": "안정"}, {"code": "G03", "cut_label": "DROP", "ko_label": "낙하", "definition": "중력·하중 지배 — 입체 빅포켓과 드레이프가 무게중심을 아래로 끌어내리는 장치", "target_garments": "빅포켓 배기팬츠 · 입체 카고 스커트 · 드롭 포켓 베스트", "total": 4, "recut_count": 3, "orig_count": 1, "priority": "안정"}, {"code": "G04", "cut_label": "AFTERIMAGE", "ko_label": "잔향", "definition": "원형 공기 부피 지배 — 회전이 멈춘 직후에도 옷 안에 둥근 공기 구(Sphere)가 남는 설계", "target_garments": "벌룬 롱스커트 · 아방 통큰 배기팬츠 · 입체 다트 하의", "total": 3, "recut_count": 2, "orig_count": 1, "priority": "안정"}, {"code": "G05", "cut_label": "CROP", "ko_label": "절단", "definition": "수평 절단·비례 역전 지배 — 허리선을 과감히 잘라내어 어깨 사각 프레임을 확장하는 비례", "target_garments": "크롭 자켓 · 숏 점퍼/블루종 · 미니 후드 베스트", "total": 6, "recut_count": 3, "orig_count": 3, "priority": "안정"}, {"code": "G06", "cut_label": "ALLEY", "ko_label": "골목", "definition": "광폭 사각 어깨·보폭 지배 — 화이트 스튜디오 밖 거리의 바람과 부딪히는 박시 레이어링", "target_garments": "오버사이즈 박시 셔츠 · 드롭숄더 루즈핏 탑 · 터틀넥", "total": 4, "recut_count": 2, "orig_count": 2, "priority": "안정"}, {"code": "G07", "cut_label": "NOIR", "ko_label": "종결", "definition": "단독 완결성 지배 — 추가 레이어링 없이 단 한 장의 칠흑 수직선으로 코디를 끝내는 옷", "target_garments": "블랙 맥시 원피스 · 올인원 점프수트 · 자켓형 원피스", "total": 3, "recut_count": 2, "orig_count": 1, "priority": "안정"}, {"code": "G08", "cut_label": "DRAWING", "ko_label": "도면", "definition": "선·봉제·해체 구조 지배 — 파이핑, 노출 스티치, 절개선이 곧 건축 설계도가 되는 옷", "target_garments": "가죽 파이핑 코트 · 노출 스티치 자켓 · 절개 셋업", "total": 2, "recut_count": 1, "orig_count": 1, "priority": "보강 1순위"}], "video_queue": [], "unfilmed_candidates": [{"id": "g01-7378-x", "name": "[B라벨] 바하롱코트", "edition": "FLAGSHIP RE-CUT"}, {"id": "g07-7546-x", "name": "그래픽롱원피스", "edition": "FLAGSHIP RE-CUT"}, {"id": "g02-7673-x", "name": "[C라벨] 사선스트링롱스커트", "edition": "FLAGSHIP RE-CUT"}, {"id": "g04-7708-x", "name": "[B라벨] 아방통큰배기", "edition": "FLAGSHIP RE-CUT"}, {"id": "g03-7672-x", "name": "[C라벨] 빅포켓벌룬카고팬츠", "edition": "FLAGSHIP RE-CUT"}, {"id": "g03-7672-w", "name": "[C라벨] 빅포켓벌룬카고팬츠", "edition": "FLAGSHIP RE-CUT"}, {"id": "g06-7735-x", "name": "누빔마름모가오리티", "edition": "FLAGSHIP RE-CUT"}, {"id": "g06-7735", "name": "누빔마름모가오리티", "edition": "ORIGINAL ARCHIVE"}, {"id": "g05-7690", "name": "체크배색골덴자켓", "edition": "ORIGINAL ARCHIVE"}, {"id": "g05-7745", "name": "[B라벨] 키치탑셔켓", "edition": "ORIGINAL ARCHIVE"}, {"id": "g05-7745-x", "name": "[B라벨] 키치탑셔켓", "edition": "FLAGSHIP RE-CUT"}, {"id": "g05-7745-y", "name": "[B라벨] 키치탑셔켓", "edition": "FLAGSHIP RE-CUT"}], "pairing_candidates": [{"id": "g08-7724", "sku": 7724, "name": "[B라벨] 스타일코트", "grammar": "G08"}, {"id": "g05-7720", "sku": 7720, "name": "[B라벨] 솔로점퍼자켓", "grammar": "G05"}, {"id": "g06-7712", "sku": 7712, "name": "[B라벨] 마블자켓", "grammar": "G06"}, {"id": "g01-7706", "sku": 7706, "name": "오버핏언발롱코트", "grammar": "G01"}, {"id": "g05-7690", "sku": 7690, "name": "체크배색골덴자켓", "grammar": "G05"}], "prescriptions": [{"tag": "SHORT-FORM HOOK", "priority": "HIGH", "title": "파격 재해석(FLAGSHIP RE-CUT) 신규 피스 12건 숏폼 영상화 추천", "action": "g01-7378-x([B라벨] 바하롱코트), g07-7546-x(그래픽롱원피스), g02-7673-x([C라벨] 사선스트링롱스커트), g04-7708-x([B라벨] 아방통큰배기), g03-7672-x([C라벨] 빅포켓벌룬카고팬츠), g03-7672-w([C라벨] 빅포켓벌룬카고팬츠), g06-7735-x(누빔마름모가오리티), g06-7735(누빔마름모가오리티), g05-7690(체크배색골덴자켓), g05-7745([B라벨] 키치탑셔켓), g05-7745-x([B라벨] 키치탑셔켓), g05-7745-y([B라벨] 키치탑셔켓)는 현재 4컷 이미지만 발행된 상태입니다. 압도적 비주얼 후킹을 가진 파격 재해석 컷을 16초 릴스·유튜브 Shorts로 제작·승인하면 비팔로워 도달률을 3배 이상 높일 수 있습니다."}, {"tag": "ROOM BALANCE", "priority": "MEDIUM", "title": "조형 전시실 밀도 보강 추천: G08 도면", "action": "G01(4피스)·G07(3피스) 대비 2피스만 수납된 전시실(G08 도면)에 보스코노 몰 신규 B/C라벨 실착 아카이브(ORIGINAL ARCHIVE)를 우선 배치해 8대 문법 균형과 구매 전환 비중(목표 55~60%)을 맞추세요."}, {"tag": "PAIRING DROP", "priority": "MEDIUM", "title": "2-Track 페어링 드롭 후보: [B라벨] 스타일코트 (#7724)", "action": "이미 실착 원작(ORIGINAL ARCHIVE)과 영상이 검증된 '[B라벨] 스타일코트'에 FLAGSHIP RE-CUT(파격 재해석) 에디션을 페어링 투입하면 '시선 강탈(재해석) → 실핏 안심 확인(원작) → 공식몰 검색 구매' 2단 퍼널이 완성됩니다."}], "looks": [{"id": "l01", "grammar_code": "G01", "cut_label": "COLUMN", "ko_label": "기둥", "room_piece_no": 1, "product_no": 6452, "product_name": "아방포켓롱조끼", "headline": "기둥이\n몸을 기다린다.", "spec": "좌측 총장 108cm / 우측 언발 119cm / 빅포켓 폭 32cm", "image": "assets/01-column.jpg", "frames_count": 1, "mall_url": "https://boscono.co.kr/product/%EC%95%84%EB%B0%A9%ED%8F%AC%EC%BC%93%EB%A1%B1%EC%A1%B0%EB%81%BC/6452/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=g01-column-01", "is_flagship_seed": true, "is_latest_drop": false, "edition_type": "FLAGSHIP_RECUT", "edition_badge": "FLAGSHIP RE-CUT", "label_line": "SIGNATURE", "channels": {"web": true, "ig_feed": false, "fb_feed": false, "threads_feed": false, "ig_reels": false, "fb_reels": false, "threads_video": false, "youtube_shorts": false, "tiktok": false}, "youtube_id": null, "video_approved": false, "video_path": ""}, {"id": "l02", "grammar_code": "G02", "cut_label": "DELAY", "ko_label": "지연", "room_piece_no": 1, "product_no": 7657, "product_name": "메리언발롱자켓", "headline": "뒤가\n한 박자 거절한다.", "spec": "앞기장 78cm / 뒷기장 104cm (앞뒤 편차 26cm)", "image": "assets/02-air.jpg", "frames_count": 1, "mall_url": "https://boscono.co.kr/product/%EB%A9%94%EB%A6%AC%EC%96%B8%EB%B0%9C%EB%A1%B1%EC%9E%90%EC%BC%93/7657/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=g02-delay-01", "is_flagship_seed": true, "is_latest_drop": false, "edition_type": "FLAGSHIP_RECUT", "edition_badge": "FLAGSHIP RE-CUT", "label_line": "SIGNATURE", "channels": {"web": true, "ig_feed": false, "fb_feed": false, "threads_feed": false, "ig_reels": false, "fb_reels": false, "threads_video": false, "youtube_shorts": false, "tiktok": false}, "youtube_id": null, "video_approved": false, "video_path": ""}, {"id": "l03", "grammar_code": "G03", "cut_label": "DROP", "ko_label": "낙하", "room_piece_no": 1, "product_no": 6452, "product_name": "아방포켓롱조끼 / 아방빅포켓팬츠", "headline": "손이 들어가면\n세계가 내려앉는다.", "spec": "언발 총장 119cm / 구조적 드롭 포켓 아키텍처", "image": "assets/03-pocket.jpg", "frames_count": 1, "mall_url": "https://boscono.co.kr/product/%EC%95%84%EB%B0%A9%ED%8F%AC%EC%BC%93%EB%A1%B1%EC%A1%B0%EB%81%BC/6452/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=g03-drop-01", "is_flagship_seed": true, "is_latest_drop": false, "edition_type": "FLAGSHIP_RECUT", "edition_badge": "FLAGSHIP RE-CUT", "label_line": "SIGNATURE", "channels": {"web": true, "ig_feed": false, "fb_feed": false, "threads_feed": false, "ig_reels": false, "fb_reels": false, "threads_video": false, "youtube_shorts": false, "tiktok": false}, "youtube_id": null, "video_approved": false, "video_path": ""}, {"id": "l04", "grammar_code": "G04", "cut_label": "AFTERIMAGE", "ko_label": "잔향", "room_piece_no": 1, "product_no": 7174, "product_name": "벌룬아방롱스커트", "headline": "스커트가\n원을 유기한다.", "spec": "총장 91cm / 입체 벌룬 밑단 둘레 210cm", "image": "assets/04-volume.jpg", "frames_count": 1, "mall_url": "https://boscono.co.kr/product/%EB%B2%8C%EB%A3%AC%EC%95%84%EB%B0%A9%EB%A1%B1%EC%8A%A4%EC%BB%A4%ED%8A%B8bcsk1043/7174/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=g04-afterimage-01", "is_flagship_seed": true, "is_latest_drop": false, "edition_type": "FLAGSHIP_RECUT", "edition_badge": "FLAGSHIP RE-CUT", "label_line": "SIGNATURE", "channels": {"web": true, "ig_feed": false, "fb_feed": false, "threads_feed": false, "ig_reels": false, "fb_reels": false, "threads_video": false, "youtube_shorts": false, "tiktok": false}, "youtube_id": null, "video_approved": false, "video_path": ""}, {"id": "l05", "grammar_code": "G05", "cut_label": "CROP", "ko_label": "절단", "room_piece_no": 1, "product_no": 7630, "product_name": "[B] 포키탑자켓", "headline": "기장을 버리면\n태도가 커진다.", "spec": "절단 크롭 총장 46cm / 구조적 어깨단면 52cm", "image": "assets/05-crop.jpg", "frames_count": 1, "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%ED%8F%AC%ED%82%A4%ED%83%91%EC%9E%90%EC%BC%93/7630/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=g05-crop-01", "is_flagship_seed": true, "is_latest_drop": false, "edition_type": "FLAGSHIP_RECUT", "edition_badge": "FLAGSHIP RE-CUT", "label_line": "B-LABEL", "channels": {"web": true, "ig_feed": false, "fb_feed": false, "threads_feed": false, "ig_reels": false, "fb_reels": false, "threads_video": false, "youtube_shorts": false, "tiktok": false}, "youtube_id": null, "video_approved": false, "video_path": ""}, {"id": "l06", "grammar_code": "G06", "cut_label": "ALLEY", "ko_label": "골목", "room_piece_no": 1, "product_no": 7626, "product_name": "박시아방셔츠", "headline": "골목이\n런웨이를 삼킨다.", "spec": "총장 84cm / 광폭 가슴단면 68cm / 드롭숄더 62cm", "image": "assets/06-street.jpg", "frames_count": 1, "mall_url": "https://boscono.co.kr/product/%EB%B0%95%EC%8B%9C%EC%95%84%EB%B0%A9%EC%85%94%EC%B8%A0/7626/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=g06-alley-01", "is_flagship_seed": true, "is_latest_drop": false, "edition_type": "FLAGSHIP_RECUT", "edition_badge": "FLAGSHIP RE-CUT", "label_line": "SIGNATURE", "channels": {"web": true, "ig_feed": false, "fb_feed": false, "threads_feed": false, "ig_reels": false, "fb_reels": false, "threads_video": false, "youtube_shorts": false, "tiktok": false}, "youtube_id": null, "video_approved": false, "video_path": ""}, {"id": "l07", "grammar_code": "G07", "cut_label": "NOIR", "ko_label": "종결", "room_piece_no": 1, "product_no": 7287, "product_name": "누아르원피스", "headline": "한 장의 검정.\n코디 종료.", "spec": "수직 총장 124cm / 가슴단면 59cm (단독 완결 피스)", "image": "assets/07-noir.jpg", "frames_count": 1, "mall_url": "https://boscono.co.kr/product/%EB%88%84%EC%95%84%EB%A5%B4%EC%9B%90%ED%94%BC%EC%8A%A4/7287/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=g07-noir-01", "is_flagship_seed": true, "is_latest_drop": false, "edition_type": "FLAGSHIP_RECUT", "edition_badge": "FLAGSHIP RE-CUT", "label_line": "SIGNATURE", "channels": {"web": true, "ig_feed": false, "fb_feed": false, "threads_feed": false, "ig_reels": false, "fb_reels": false, "threads_video": false, "youtube_shorts": false, "tiktok": false}, "youtube_id": null, "video_approved": false, "video_path": ""}, {"id": "l08", "grammar_code": "G08", "cut_label": "DRAWING", "ko_label": "도면", "room_piece_no": 1, "product_no": 7223, "product_name": "언발헤레조끼 6차 아카이브", "headline": "이 선은\n장식이 아니다.", "spec": "최단 기장 69cm / 최장 비대칭 기장 96cm", "image": "assets/08-stitch.jpg", "frames_count": 2, "mall_url": "https://boscono.co.kr/product/%EC%96%B8%EB%B0%9C%ED%97%A4%EB%A0%88%EC%A1%B0%EB%81%BC-6%EC%B0%A8-%EC%B6%94%EA%B0%80%EC%A0%9C%EC%9E%91/7223/?utm_source=look&utm_medium=editorial&utm_campaign=issue00&utm_content=g08-drawing-01", "is_flagship_seed": true, "is_latest_drop": false, "edition_type": "FLAGSHIP_RECUT", "edition_badge": "FLAGSHIP RE-CUT", "label_line": "SIGNATURE", "channels": {"web": true, "ig_feed": false, "fb_feed": false, "threads_feed": false, "ig_reels": false, "fb_reels": false, "threads_video": false, "youtube_shorts": false, "tiktok": false}, "youtube_id": null, "video_approved": false, "video_path": ""}, {"id": "g08-7724", "grammar_code": "G08", "cut_label": "DRAWING", "ko_label": "도면", "room_piece_no": 2, "product_no": 7724, "product_name": "[B라벨] 스타일코트", "headline": "사선이 몸을\n다시 재단한다.", "spec": "울 93% 국내제작 · 총장 109cm / 가슴단면 61cm / 어깨 43cm / 암홀 30cm (블랙·브라운)", "image": "assets/g08-7724-b-style-coat-01.jpg", "frames_count": 2, "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%EC%8A%A4%ED%83%80%EC%9D%BC%EC%BD%94%ED%8A%B8/7724/?utm_source=look&utm_medium=editorial&utm_campaign=b_label_live&utm_content=g08-drawing-02-7724", "is_flagship_seed": false, "is_latest_drop": false, "edition_type": "ORIGINAL_ARCHIVE", "edition_badge": "ORIGINAL ARCHIVE", "label_line": "B-LABEL", "channels": {"web": true, "ig_feed": true, "fb_feed": true, "threads_feed": true, "ig_reels": true, "fb_reels": true, "threads_video": true, "youtube_shorts": true, "tiktok": true}, "youtube_id": "D6tV3rVHbcM", "video_approved": true, "video_path": "assets/videos/g08-7724.mp4"}, {"id": "g04-7708", "grammar_code": "G04", "cut_label": "AFTERIMAGE", "ko_label": "잔향", "room_piece_no": 2, "product_no": 7708, "product_name": "[B라벨] 아방통큰배기", "headline": "회전이 멈춘 자리,\n두 개의 돔이 남는다.", "spec": "B라벨 2차 재입고 · FREE 허리 밴딩 · 무릎 입체 곡선 절개 초광폭 벌룬 핏 (블랙·브라운 · ₩106,000)", "image": "assets/g04-7708-b-wide-baggy-01.jpg", "frames_count": 4, "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%EC%95%84%EB%B0%A9%ED%86%B5%ED%81%B0%EB%B0%B0%EA%B8%B0/7708/?utm_source=look&utm_medium=editorial&utm_campaign=b_label_live&utm_content=g04-afterimage-02-7708", "is_flagship_seed": false, "is_latest_drop": false, "edition_type": "ORIGINAL_ARCHIVE", "edition_badge": "ORIGINAL ARCHIVE", "label_line": "B-LABEL", "channels": {"web": true, "ig_feed": true, "fb_feed": true, "threads_feed": true, "ig_reels": true, "fb_reels": true, "threads_video": true, "youtube_shorts": true, "tiktok": false}, "youtube_id": "yxPZYtYPsP0", "video_approved": true, "video_path": "assets/videos/g04-7708.mp4"}, {"id": "g05-7720", "grammar_code": "G05", "cut_label": "CROP", "ko_label": "절단", "room_piece_no": 2, "product_no": 7720, "product_name": "[B라벨] 솔로점퍼자켓", "headline": "허리를 베어내면\n상체가 건축이 된다.", "spec": "B라벨 아방가르드 아우터 · 하이넥 셔링 칼라 · 크링클 블랙 · 밑단 스트랩 조절 (블랙·브라운 · ₩179,000)", "image": "assets/g05-7720-b-solo-jumper-01.jpg", "frames_count": 1, "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%EC%86%94%EB%A1%9C%EC%A0%90%ED%8D%BC%EC%9E%90%EC%BC%93/7720/?utm_source=look&utm_medium=editorial&utm_campaign=b_label_live&utm_content=g05-crop-02-7720", "is_flagship_seed": false, "is_latest_drop": false, "edition_type": "ORIGINAL_ARCHIVE", "edition_badge": "ORIGINAL ARCHIVE", "label_line": "B-LABEL", "channels": {"web": true, "ig_feed": true, "fb_feed": true, "threads_feed": true, "ig_reels": true, "fb_reels": true, "threads_video": true, "youtube_shorts": true, "tiktok": false}, "youtube_id": "hpd79MgaSoA", "video_approved": true, "video_path": "assets/videos/g05-7720.mp4"}, {"id": "g02-7673", "grammar_code": "G02", "cut_label": "DELAY", "ko_label": "지연", "room_piece_no": 2, "product_no": 7673, "product_name": "[C라벨] 사선스트링롱스커트", "headline": "두 줄의 사선이\n치마의 시간을 비튼다.", "spec": "C라벨 · 사선 이중 드로스트링 셔링 조절 · 크링클 매트 블랙 롱스커트 (₩76,000)", "image": "assets/g02-7673-c-diagonal-skirt-01.jpg", "frames_count": 4, "mall_url": "https://boscono.co.kr/product/c%EB%9D%BC%EB%B2%A8-%EC%82%AC%EC%84%A0%EC%8A%A4%ED%8A%B8%EB%A7%81%EB%A1%B1%EC%8A%A4%EC%BB%A4%ED%8A%B8/7673/?utm_source=look&utm_medium=editorial&utm_campaign=c_label_live&utm_content=g02-delay-02-7673", "is_flagship_seed": false, "is_latest_drop": false, "edition_type": "ORIGINAL_ARCHIVE", "edition_badge": "ORIGINAL ARCHIVE", "label_line": "C-LABEL", "channels": {"web": true, "ig_feed": true, "fb_feed": true, "threads_feed": true, "ig_reels": true, "fb_reels": true, "threads_video": true, "youtube_shorts": true, "tiktok": false}, "youtube_id": "e6_HNjUF9VM", "video_approved": true, "video_path": "assets/videos/g02-7673.mp4"}, {"id": "g03-7672", "grammar_code": "G03", "cut_label": "DROP", "ko_label": "낙하", "room_piece_no": 2, "product_no": 7672, "product_name": "[C라벨] 빅포켓벌룬카고팬츠", "headline": "두 개의 포켓이\n중력의 방향을 바꾼다.", "spec": "C라벨 · 허벅지 외곽 입체 셔링 빅포켓 · 발목 와이드 커프스 벌룬 카고 (₩95,400)", "image": "assets/g03-7672-c-cargo-balloon-01.jpg", "frames_count": 4, "mall_url": "https://boscono.co.kr/product/c%EB%9D%BC%EB%B2%A8-%EB%B9%85%ED%8F%AC%EC%BC%93%EB%B2%8C%EB%A3%AC%EC%B9%B4%EA%B3%A0%ED%8C%AC%EC%B8%A0/7672/?utm_source=look&utm_medium=editorial&utm_campaign=c_label_live&utm_content=g03-drop-02-7672", "is_flagship_seed": false, "is_latest_drop": false, "edition_type": "ORIGINAL_ARCHIVE", "edition_badge": "ORIGINAL ARCHIVE", "label_line": "C-LABEL", "channels": {"web": true, "ig_feed": true, "fb_feed": true, "threads_feed": true, "ig_reels": true, "fb_reels": true, "threads_video": true, "youtube_shorts": true, "tiktok": false}, "youtube_id": "xYr9eTWMj1E", "video_approved": true, "video_path": "assets/videos/g03-7672.mp4"}, {"id": "g06-7712", "grammar_code": "G06", "cut_label": "ALLEY", "ko_label": "골목", "room_piece_no": 2, "product_no": 7712, "product_name": "[B라벨] 마블자켓", "headline": "솟아오른 깃이\n골목의 바람을 가른다.", "spec": "B라벨 · 초대형 조형 와이드 칼라 · 드롭숄더 박시 핏 · 마블 텍스처 울 블렌드 (₩179,000)", "image": "assets/g06-7712-b-marble-jacket-01.jpg", "frames_count": 4, "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%EB%A7%88%EB%B8%94%EC%9E%90%EC%BC%93/7712/?utm_source=look&utm_medium=editorial&utm_campaign=b_label_live&utm_content=g06-alley-02-7712", "is_flagship_seed": false, "is_latest_drop": false, "edition_type": "ORIGINAL_ARCHIVE", "edition_badge": "ORIGINAL ARCHIVE", "label_line": "B-LABEL", "channels": {"web": true, "ig_feed": true, "fb_feed": true, "threads_feed": true, "ig_reels": true, "fb_reels": true, "threads_video": true, "youtube_shorts": true, "tiktok": false}, "youtube_id": "dRMlmR11rFQ", "video_approved": true, "video_path": "assets/videos/g06-7712.mp4"}, {"id": "g01-7706", "grammar_code": "G01", "cut_label": "COLUMN", "ko_label": "기둥", "room_piece_no": 2, "product_no": 7706, "product_name": "오버핏언발롱코트", "headline": "중심선을 거부한\n칠흑의 사선 기둥.", "spec": "사선 오프센터 5버튼 여밈 · 래글런 코쿤 실루엣 · 크링클 패딩 롱코트 · 대형 사선 패치 포켓", "image": "assets/g01-7706-yohji-unbal-longcoat-01.jpg", "frames_count": 4, "mall_url": "https://boscono.co.kr/product/%EC%98%A4%EB%B2%84%ED%95%8F%EC%96%B8%EB%B0%9C%EB%A1%B1%EC%BD%94%ED%8A%B8/7706/?utm_source=look&utm_medium=editorial&utm_campaign=issue01&utm_content=g01-column-02", "is_flagship_seed": false, "is_latest_drop": false, "edition_type": "ORIGINAL_ARCHIVE", "edition_badge": "ORIGINAL ARCHIVE", "label_line": "SIGNATURE", "channels": {"web": true, "ig_feed": true, "fb_feed": true, "threads_feed": true, "ig_reels": true, "fb_reels": true, "threads_video": true, "youtube_shorts": true, "tiktok": false}, "youtube_id": "10F7cqi96VM", "video_approved": true, "video_path": "assets/videos/g01-7706.mp4"}, {"id": "g07-7546", "grammar_code": "G07", "cut_label": "NOIR", "ko_label": "종결", "room_piece_no": 2, "product_no": 7546, "product_name": "그래픽롱원피스", "headline": "단 한 장으로\n모든 레이어를 끝낸다.", "spec": "입체 카울 후드 넥 · 모노크롬 브러시 그래픽 · 곡선 힙 포켓 · 하단 사이드 곡선 슬릿", "image": "assets/g07-7546-noir-graphic-dress-01.jpg", "frames_count": 4, "mall_url": "https://boscono.co.kr/product/%EA%B7%B8%EB%9E%98%ED%94%BD%EB%A1%B1%EC%9B%90%ED%94%BC%EC%8A%A4/7546/?utm_source=look&utm_medium=editorial&utm_campaign=issue01&utm_content=g07-noir-02", "is_flagship_seed": false, "is_latest_drop": false, "edition_type": "ORIGINAL_ARCHIVE", "edition_badge": "ORIGINAL ARCHIVE", "label_line": "SIGNATURE", "channels": {"web": true, "ig_feed": true, "fb_feed": true, "threads_feed": true, "ig_reels": true, "fb_reels": true, "threads_video": true, "youtube_shorts": true, "tiktok": false}, "youtube_id": "zzBSNCWE-lM", "video_approved": true, "video_path": "assets/videos/g07-7546.mp4"}, {"id": "g01-7378", "grammar_code": "G01", "cut_label": "COLUMN", "ko_label": "기둥", "room_piece_no": 3, "product_no": 7378, "product_name": "[B라벨] 바하롱코트", "headline": "열주 사이에 선\n회색 울의 직립 기둥.", "spec": "노칼라 V넥 수직 맥시 실루엣 · 차콜 멜란지 헤비 울 · 사선 코너 버튼 플랩 사각 빅포켓", "image": "assets/g01-7378-b-baha-longcoat-01.jpg", "frames_count": 4, "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%EB%B0%94%ED%95%98%EB%A1%B1%EC%BD%94%ED%8A%B8bcot1522/7378/?utm_source=look&utm_medium=editorial&utm_campaign=issue01&utm_content=g01-column-03", "is_flagship_seed": false, "is_latest_drop": false, "edition_type": "ORIGINAL_ARCHIVE", "edition_badge": "ORIGINAL ARCHIVE", "label_line": "B-LABEL", "channels": {"web": true, "ig_feed": true, "fb_feed": true, "threads_feed": true, "ig_reels": true, "fb_reels": true, "threads_video": true, "youtube_shorts": true, "tiktok": true}, "youtube_id": "6oP5fe44tYk", "video_approved": true, "video_path": "assets/videos/g01-7378.mp4"}, {"id": "g01-7378-x", "grammar_code": "G01", "cut_label": "COLUMN", "ko_label": "기둥", "room_piece_no": 4, "product_no": 7378, "product_name": "[B라벨] 바하롱코트", "headline": "기성복의 봉제를 찢고\n검은 심연에 기둥을 박는다.", "spec": "해체주의 로우엣지 변이 재해석 · 사선 버튼 플랩 사각 빅포켓 · 플로어 드래깅 더블 슬릿 맥시 컬럼", "image": "assets/g01-7378x-baha-deconstructed-01.jpg", "frames_count": 4, "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%EB%B0%94%ED%95%98%EB%A1%B1%EC%BD%94%ED%8A%B8bcot1522/7378/?utm_source=look&utm_medium=editorial&utm_campaign=radical_mutation&utm_content=g01-column-04", "is_flagship_seed": false, "is_latest_drop": false, "edition_type": "FLAGSHIP_RECUT", "edition_badge": "FLAGSHIP RE-CUT", "label_line": "B-LABEL · MUTATION", "channels": {"web": true, "ig_feed": true, "fb_feed": true, "threads_feed": true, "ig_reels": false, "fb_reels": false, "threads_video": false, "youtube_shorts": false, "tiktok": false}, "youtube_id": null, "video_approved": false, "video_path": ""}, {"id": "g07-7546-x", "grammar_code": "G07", "cut_label": "NOIR", "ko_label": "종결", "room_piece_no": 3, "product_no": 7546, "product_name": "그래픽롱원피스", "headline": "어둠 한 벌을 뒤집어쓰고\n가슴에 균열의 물감을 긋는다.", "spec": "해체주의 카울 슈라우드 변이 · 크랙 임파스토 Regardez moi 그래픽 · 로우엣지 척추 시접 & 하이 커브 슬릿", "image": "assets/g07-7546x-noir-deconstructed-01.jpg", "frames_count": 4, "mall_url": "https://boscono.co.kr/product/%EA%B7%B8%EB%9E%98%ED%94%BD%EB%A1%B1%EC%9B%90%ED%94%BC%EC%8A%A4/7546/?utm_source=look&utm_medium=editorial&utm_campaign=radical_mutation&utm_content=g07-noir-03", "is_flagship_seed": false, "is_latest_drop": false, "edition_type": "FLAGSHIP_RECUT", "edition_badge": "FLAGSHIP RE-CUT", "label_line": "SIGNATURE · MUTATION", "channels": {"web": true, "ig_feed": true, "fb_feed": true, "threads_feed": true, "ig_reels": false, "fb_reels": false, "threads_video": false, "youtube_shorts": false, "tiktok": false}, "youtube_id": null, "video_approved": false, "video_path": ""}, {"id": "g02-7673-x", "grammar_code": "G02", "cut_label": "DELAY", "ko_label": "지연", "room_piece_no": 3, "product_no": 7673, "product_name": "[C라벨] 사선스트링롱스커트", "headline": "당겨진 두 줄의 현이\n걸음 뒤의 어둠을 조각한다.", "spec": "요지 야마모토 스타일링 변이 · 극한 장력 이중 사선 드로스트링 벌룬 트레인 · 로우엣지 해체 테일러링 매칭", "image": "assets/g02-7673x-yohji-diagonal-skirt-01.jpg", "frames_count": 4, "mall_url": "https://boscono.co.kr/product/c%EB%9D%BC%EB%B2%A8-%EC%82%AC%EC%84%A0%EC%8A%A4%ED%8A%B8%EB%A7%81%EB%A1%B1%EC%8A%A4%EC%BB%A4%ED%8A%B8/7673/?utm_source=look&utm_medium=editorial&utm_campaign=flagship_recut&utm_content=g02-delay-03", "is_flagship_seed": false, "is_latest_drop": false, "edition_type": "FLAGSHIP_RECUT", "edition_badge": "FLAGSHIP RE-CUT", "label_line": "C-LABEL · YOHJI RE-CUT", "channels": {"web": true, "ig_feed": true, "fb_feed": true, "threads_feed": true, "ig_reels": false, "fb_reels": false, "threads_video": false, "youtube_shorts": false, "tiktok": false}, "youtube_id": null, "video_approved": false, "video_path": ""}, {"id": "g04-7708-x", "grammar_code": "G04", "cut_label": "AFTERIMAGE", "ko_label": "잔향", "room_piece_no": 3, "product_no": 7708, "product_name": "[B라벨] 아방통큰배기", "headline": "몸이 빠져나간 뒤에도\n두 개의 검은 구체는 무너지지 않는다.", "spec": "요지 야마모토 하카마 스타일링 변이 · 아틀리에 시침질 & 로우엣지 무릎 아치 트윈 돔 · 서스펜더/오비 레이어링", "image": "assets/g04-7708x-yohji-hakama-baggy-01.jpg", "frames_count": 4, "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%EC%95%84%EB%B0%A9%ED%86%B5%ED%81%B0%EB%B0%B0%EA%B8%B0/7708/?utm_source=look&utm_medium=editorial&utm_campaign=flagship_recut&utm_content=g04-afterimage-03", "is_flagship_seed": false, "is_latest_drop": false, "edition_type": "FLAGSHIP_RECUT", "edition_badge": "FLAGSHIP RE-CUT", "label_line": "B-LABEL · YOHJI RE-CUT", "channels": {"web": true, "ig_feed": true, "fb_feed": true, "threads_feed": true, "ig_reels": false, "fb_reels": false, "threads_video": false, "youtube_shorts": false, "tiktok": false}, "youtube_id": null, "video_approved": false, "video_path": ""}, {"id": "g03-7672-x", "grammar_code": "G03", "cut_label": "DROP", "ko_label": "낙하", "room_piece_no": 3, "product_no": 7672, "product_name": "[C라벨] 빅포켓벌룬카고팬츠", "headline": "포켓에 중력을 매달아\n하체의 건축축을 무너뜨린다.", "spec": "테크-아방가르드 하네스 스타일링 변이 · 2단 드롭 셔링 카고 색 & 코브라 버클 컴프레션 스트랩", "image": "assets/g03-7672x-avant-drop-cargo-01.jpg", "frames_count": 4, "mall_url": "https://boscono.co.kr/product/c%EB%9D%BC%EB%B2%A8-%EB%B9%85%ED%8F%AC%EC%BC%93%EB%B2%8C%EB%A3%AC%EC%B9%B4%EA%B3%A0%ED%8C%AC%EC%B8%A0/7672/?utm_source=look&utm_medium=editorial&utm_campaign=flagship_recut&utm_content=g03-drop-03", "is_flagship_seed": false, "is_latest_drop": false, "edition_type": "FLAGSHIP_RECUT", "edition_badge": "FLAGSHIP RE-CUT", "label_line": "C-LABEL · TECH-AVANT RE-CUT", "channels": {"web": true, "ig_feed": true, "fb_feed": true, "threads_feed": true, "ig_reels": false, "fb_reels": false, "threads_video": false, "youtube_shorts": false, "tiktok": false}, "youtube_id": null, "video_approved": false, "video_path": ""}, {"id": "g03-7672-w", "grammar_code": "G03", "cut_label": "DROP", "ko_label": "낙하", "room_piece_no": 4, "product_no": 7672, "product_name": "[C라벨] 빅포켓벌룬카고팬츠", "headline": "여성의 어깨는 비워두고\n모든 무게를 무릎 아래로 떨어뜨린다.", "spec": "여성 아방가르드 아틀리에 변이 · 오간자 코르셋 & 백리스 바스팅 베스트 매칭 · 드롭 셔링 튤립 빅포켓", "image": "assets/g03-7672w-femme-drop-cargo-01.jpg", "frames_count": 4, "mall_url": "https://boscono.co.kr/product/c%EB%9D%BC%EB%B2%A8-%EB%B9%85%ED%8F%AC%EC%BC%93%EB%B2%8C%EB%A3%AC%EC%B9%B4%EA%B3%A0%ED%8C%AC%EC%B8%A0/7672/?utm_source=look&utm_medium=editorial&utm_campaign=femme_atelier_recut&utm_content=g03-drop-04", "is_flagship_seed": false, "is_latest_drop": false, "edition_type": "FLAGSHIP_RECUT", "edition_badge": "FLAGSHIP RE-CUT", "label_line": "C-LABEL · FEMME ATELIER RE-CUT", "channels": {"web": true, "ig_feed": true, "fb_feed": true, "threads_feed": true, "ig_reels": false, "fb_reels": false, "threads_video": false, "youtube_shorts": false, "tiktok": false}, "youtube_id": null, "video_approved": false, "video_path": ""}, {"id": "g06-7735-x", "grammar_code": "G06", "cut_label": "ALLEY", "ko_label": "골목", "room_piece_no": 3, "product_no": 7735, "product_name": "누빔마름모가오리티", "headline": "누빔 한 칸이 자라\n몸을 삼키는 날개가 된다.", "spec": "원작 기준 총장 67~85cm · 가슴단면 106cm · 화장 73cm · 블랙/브라운 · 폴리에스테르 65% 레이온 35%", "image": "assets/g06-7735x-manta-diamond-01.jpg", "frames_count": 4, "mall_url": "https://boscono.co.kr/product/%EB%88%84%EB%B9%94%EB%A7%88%EB%A6%84%EB%AA%A8%EA%B0%80%EC%98%A4%EB%A6%AC%ED%8B%B0/7735/?utm_source=look&utm_medium=editorial&utm_campaign=manta_diamond_recut&utm_content=g06-alley-03", "is_flagship_seed": false, "is_latest_drop": false, "edition_type": "FLAGSHIP_RECUT", "edition_badge": "FLAGSHIP RE-CUT", "label_line": "BOSCONO · MANTA DIAMOND RE-CUT", "channels": {"web": true, "ig_feed": true, "fb_feed": true, "threads_feed": true, "ig_reels": false, "fb_reels": false, "threads_video": false, "youtube_shorts": false, "tiktok": false}, "youtube_id": null, "video_approved": false, "video_path": ""}, {"id": "g06-7735", "grammar_code": "G06", "cut_label": "ALLEY", "ko_label": "골목", "room_piece_no": 4, "product_no": 7735, "product_name": "누빔마름모가오리티", "headline": "팔을 펼치면\n골목이 넓어진다.", "spec": "총장 67~85cm · 가슴단면 106cm · 화장 73cm · FREE(55~77) · 블랙/브라운 · 폴리에스테르 65% 레이온 35%", "image": "assets/g06-7735-quilted-manta-01.jpg", "frames_count": 4, "mall_url": "https://boscono.co.kr/product/%EB%88%84%EB%B9%94%EB%A7%88%EB%A6%84%EB%AA%A8%EA%B0%80%EC%98%A4%EB%A6%AC%ED%8B%B0/7735/?utm_source=look&utm_medium=editorial&utm_campaign=quilted_manta&utm_content=g06-alley-04-7735", "is_flagship_seed": false, "is_latest_drop": false, "edition_type": "ORIGINAL_ARCHIVE", "edition_badge": "ORIGINAL ARCHIVE", "label_line": "BOSCONO · QUILTED MANTA", "channels": {"web": true, "ig_feed": true, "fb_feed": true, "threads_feed": true, "ig_reels": false, "fb_reels": false, "threads_video": false, "youtube_shorts": false, "tiktok": false}, "youtube_id": null, "video_approved": false, "video_path": ""}, {"id": "g05-7690", "grammar_code": "G05", "cut_label": "CROP", "ko_label": "절단", "room_piece_no": 3, "product_no": 7690, "product_name": "체크배색골덴자켓", "headline": "깃을 세우면\n숨은 체크가 말을 건다.", "spec": "총장 59cm · 가슴단면 58cm · 화장 69cm · FREE(55~77) · 딥그린/브라운/퍼플와인 · 코튼, 안감 폴리에스테르", "image": "assets/g05-7690-check-corduroy-01.jpg", "frames_count": 4, "mall_url": "https://boscono.co.kr/product/%EC%B2%B4%ED%81%AC%EB%B0%B0%EC%83%89%EA%B3%A8%EB%8D%B4%EC%9E%90%EC%BC%93/7690/?utm_source=look&utm_medium=editorial&utm_campaign=check_corduroy&utm_content=g05-crop-03-7690", "is_flagship_seed": false, "is_latest_drop": false, "edition_type": "ORIGINAL_ARCHIVE", "edition_badge": "ORIGINAL ARCHIVE", "label_line": "BOSCONO · CHECK CORDUROY", "channels": {"web": true, "ig_feed": true, "fb_feed": true, "threads_feed": true, "ig_reels": false, "fb_reels": false, "threads_video": false, "youtube_shorts": false, "tiktok": false}, "youtube_id": null, "video_approved": false, "video_path": ""}, {"id": "g05-7745", "grammar_code": "G05", "cut_label": "CROP", "ko_label": "절단", "room_piece_no": 4, "product_no": 7745, "product_name": "[B라벨] 키치탑셔켓", "headline": "주머니가 아니다.\n가슴에 그은 사각의 선.", "spec": "B라벨 · 총장 52cm · 어깨 43cm · 가슴단면 62cm · 소매 55cm · FREE(55~77) · 그레이/브라운/카키브라운 · 폴리에스테르 78% 레이온 20% 폴리우레탄 2%", "image": "assets/g05-7745-b-kitsch-shacket-01.jpg", "frames_count": 4, "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%ED%82%A4%EC%B9%98%ED%83%91%EC%85%94%EC%BC%93/7745/?utm_source=look&utm_medium=editorial&utm_campaign=b_label_kitsch&utm_content=g05-crop-04-7745", "is_flagship_seed": false, "is_latest_drop": false, "edition_type": "ORIGINAL_ARCHIVE", "edition_badge": "ORIGINAL ARCHIVE", "label_line": "B-LABEL", "channels": {"web": true, "ig_feed": true, "fb_feed": true, "threads_feed": true, "ig_reels": false, "fb_reels": false, "threads_video": false, "youtube_shorts": false, "tiktok": false}, "youtube_id": null, "video_approved": false, "video_path": ""}, {"id": "g05-7745-x", "grammar_code": "G05", "cut_label": "CROP", "ko_label": "절단", "room_piece_no": 5, "product_no": 7745, "product_name": "[B라벨] 키치탑셔켓", "headline": "가슴에 그은 사각이\n바닥까지 쏟아졌다.", "spec": "원작 기준 총장 52cm · 어깨 43cm · 가슴단면 62cm · 소매 55cm · FREE(55~77) · 그레이/브라운/카키브라운 · 폴리에스테르 78% 레이온 20% 폴리우레탄 2%", "image": "assets/g05-7745x-square-eaves-01.jpg", "frames_count": 4, "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%ED%82%A4%EC%B9%98%ED%83%91%EC%85%94%EC%BC%93/7745/?utm_source=look&utm_medium=editorial&utm_campaign=square_eaves_recut&utm_content=g05-crop-05", "is_flagship_seed": false, "is_latest_drop": false, "edition_type": "FLAGSHIP_RECUT", "edition_badge": "FLAGSHIP RE-CUT", "label_line": "B-LABEL · SQUARE EAVES RE-CUT", "channels": {"web": true, "ig_feed": true, "fb_feed": true, "threads_feed": true, "ig_reels": false, "fb_reels": false, "threads_video": false, "youtube_shorts": false, "tiktok": false}, "youtube_id": null, "video_approved": false, "video_path": ""}, {"id": "g05-7745-y", "grammar_code": "G05", "cut_label": "CROP", "ko_label": "절단", "room_piece_no": 6, "product_no": 7745, "product_name": "[B라벨] 키치탑셔켓", "headline": "52cm에서 끊은 선,\n가슴의 사각만 허공으로 솟는다.", "spec": "원작 기준 B라벨 · 총장 52cm · 어깨 43cm · 가슴단면 62cm · 소매 55cm · FREE(55~77) · 그레이/브라운/카키브라운 · 폴리에스테르 78% 레이온 20% 폴리우레탄 2%", "image": "assets/g05-7745y-yohji-crop-01.jpg", "frames_count": 4, "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%ED%82%A4%EC%B9%98%ED%83%91%EC%85%94%EC%BC%93/7745/?utm_source=look&utm_medium=editorial&utm_campaign=yohji_crop_recut&utm_content=g05-crop-06-7745y", "is_flagship_seed": false, "is_latest_drop": true, "edition_type": "FLAGSHIP_RECUT", "edition_badge": "FLAGSHIP RE-CUT", "label_line": "B-LABEL · YOHJI CROP RE-CUT", "channels": {"web": true, "ig_feed": true, "fb_feed": true, "threads_feed": true, "ig_reels": false, "fb_reels": false, "threads_video": false, "youtube_shorts": false, "tiktok": false}, "youtube_id": null, "video_approved": false, "video_path": ""}]};
+    const PASSCODE_SALT = "boscono-hq-v6::";
+    const PASSCODE_HASH = "0adc7a3f1b58d603b8d5fdc20ea55747f92643f757b8ea89cf16f6984e2991f5";
+    const AUTH_KEY = "boscono_hq_auth_v6";
+
+    let state = SNAPSHOT;
+    let activeEditionFilter = 'ALL';
+
+    const isLocalEnv = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function checkPasscodeGate() {
+      const gate = document.getElementById('hqLockGate');
+      const lockBtn = document.getElementById('lockNowBtn');
+      if (isLocalEnv) {
+        gate.classList.add('hidden');
+        gate.classList.remove('flex');
+        return;
+      }
+      lockBtn.classList.remove('hidden');
+      const saved = localStorage.getItem(AUTH_KEY) || sessionStorage.getItem(AUTH_KEY);
+      if (saved === PASSCODE_HASH) {
+        gate.classList.add('hidden');
+        gate.classList.remove('flex');
+      } else {
+        gate.classList.remove('hidden');
+        gate.classList.add('flex');
+        setTimeout(() => document.getElementById('hqPassInput').focus(), 50);
+      }
+    }
+
+    document.getElementById('hqLockForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const val = (document.getElementById('hqPassInput').value || '').trim();
+      const h = await sha256Hex(PASSCODE_SALT + val);
+      if (h === PASSCODE_HASH) {
+        if (document.getElementById('hqRemember').checked) {
+          localStorage.setItem(AUTH_KEY, h);
+        } else {
+          sessionStorage.setItem(AUTH_KEY, h);
+        }
+        document.getElementById('hqLockErr').classList.add('hidden');
+        document.getElementById('hqPassInput').value = '';
+        checkPasscodeGate();
+      } else {
+        document.getElementById('hqLockErr').classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('lockNowBtn').addEventListener('click', () => {
+      localStorage.removeItem(AUTH_KEY);
+      sessionStorage.removeItem(AUTH_KEY);
+      checkPasscodeGate();
+    });
+
+    // In-browser Strategy Intelligence Builder (identical to server.py so /hq/ stays 100% live forever)
+    function isRecutItem(x) {
+      return Boolean(
+        x.is_flagship ||
+        x.is_reinterpretation ||
+        x.edition_type === 'FLAGSHIP_RECUT' ||
+        String(x.status_badge || '').includes('RE-CUT') ||
+        String(x.label_line || '').includes('MUTATION')
+      );
+    }
+
+    function buildStateFromLooksPayload(payload, source) {
+      const grammars = payload.grammars || [];
+      const looks = payload.looks || [];
+      const total = looks.length;
+      const recutItems = looks.filter(isRecutItem);
+      const origItems = looks.filter(x => !isRecutItem(x));
+
+      const chTotals = {
+        web_archive: total,
+        ig_feed: 0,
+        fb_feed: 0,
+        threads_feed: 0,
+        ig_reels: 0,
+        fb_reels: 0,
+        threads_video: 0,
+        youtube_shorts: 0,
+        tiktok: 0
+      };
+      const videoQueued = [];
+      const unfilmedActive = [];
+
+      const normalizedLooks = looks.map(x => {
+        const recut = isRecutItem(x);
+        const igF = Boolean(x.ig_sync && x.ig_sync.synced);
+        const fbF = Boolean(x.fb_sync && x.fb_sync.synced);
+        const thF = Boolean(x.threads_sync && x.threads_sync.synced);
+
+        const vs = x.video_sync || {};
+        const vApp = Boolean(vs.approved);
+        const vPath = vs.video_path || '';
+        const vChs = vs.channels || {};
+
+        const igR = Boolean(vChs.ig_reels && vChs.ig_reels.synced);
+        const fbR = Boolean(vChs.fb_reels && vChs.fb_reels.synced);
+        const thV = Boolean(vChs.threads_video && vChs.threads_video.synced);
+        const ytS = Boolean(vChs.youtube_shorts && vChs.youtube_shorts.synced);
+        const ttV = Boolean(vChs.tiktok && vChs.tiktok.synced);
+
+        chTotals.ig_feed += igF ? 1 : 0;
+        chTotals.fb_feed += fbF ? 1 : 0;
+        chTotals.threads_feed += thF ? 1 : 0;
+        chTotals.ig_reels += igR ? 1 : 0;
+        chTotals.fb_reels += fbR ? 1 : 0;
+        chTotals.threads_video += thV ? 1 : 0;
+        chTotals.youtube_shorts += ytS ? 1 : 0;
+        chTotals.tiktok += ttV ? 1 : 0;
+
+        if (vApp && !(igR && fbR && thV && ytS)) {
+          videoQueued.push({ id: x.id, name: x.product_name || '', grammar: x.grammar_code || '' });
+        } else if (!vPath && !x.is_flagship) {
+          unfilmedActive.push({ id: x.id, name: x.product_name || '', edition: recut ? 'FLAGSHIP RE-CUT' : 'ORIGINAL ARCHIVE' });
+        }
+
+        return {
+          id: x.id,
+          grammar_code: x.grammar_code || 'G01',
+          cut_label: x.cut_label || '',
+          ko_label: x.ko_label || '',
+          room_piece_no: x.room_piece_no || 1,
+          product_no: x.product_no || 0,
+          product_name: x.product_name || '',
+          headline: x.headline || '',
+          spec: x.spec || '',
+          image: x.image || '',
+          frames_count: (x.carousel_images && x.carousel_images.length) ? x.carousel_images.length : 1,
+          mall_url: x.mall_url || 'https://boscono.co.kr/',
+          is_flagship_seed: Boolean(x.is_flagship),
+          is_latest_drop: Boolean(x.is_latest_drop),
+          edition_type: recut ? 'FLAGSHIP_RECUT' : 'ORIGINAL_ARCHIVE',
+          edition_badge: recut ? 'FLAGSHIP RE-CUT' : 'ORIGINAL ARCHIVE',
+          label_line: x.label_line || 'SIGNATURE',
+          channels: {
+            web: true,
+            ig_feed: igF,
+            fb_feed: fbF,
+            threads_feed: thF,
+            ig_reels: igR,
+            fb_reels: fbR,
+            threads_video: thV,
+            youtube_shorts: ytS,
+            tiktok: ttV
+          },
+          youtube_id: (vChs.youtube_shorts && vChs.youtube_shorts.media_id) || null,
+          video_approved: vApp,
+          video_path: vPath
+        };
+      });
+
+      const roomStats = grammars.map(g => {
+        const rItems = normalizedLooks.filter(it => it.grammar_code === g.code);
+        const rRecut = rItems.filter(it => it.edition_type === 'FLAGSHIP_RECUT').length;
+        return {
+          code: g.code,
+          cut_label: g.cut_label || '',
+          ko_label: g.ko_label || '',
+          definition: g.definition || '',
+          target_garments: g.target_garments || '',
+          total: rItems.length,
+          recut_count: rRecut,
+          orig_count: rItems.length - rRecut,
+          priority: rItems.length <= 2 ? '보강 1순위' : '안정'
+        };
+      });
+
+      const underfilledRooms = roomStats.filter(r => r.total <= 2);
+      const recutRatio = Math.round((recutItems.length / Math.max(1, total)) * 1000) / 10;
+      const origRatio = Math.round((100 - recutRatio) * 10) / 10;
+
+      const recutSkus = new Set(normalizedLooks.filter(it => !it.is_flagship_seed && it.edition_type === 'FLAGSHIP_RECUT').map(it => it.product_no));
+      const pairingCandidates = normalizedLooks
+        .filter(it => it.edition_type === 'ORIGINAL_ARCHIVE' && !recutSkus.has(it.product_no))
+        .map(it => ({ id: it.id, sku: it.product_no, name: it.product_name, grammar: it.grammar_code }));
+
+      const prescriptions = [];
+      if (videoQueued.length) {
+        prescriptions.push({
+          tag: 'QUEUE ACTIVE',
+          priority: 'HIGH',
+          title: `4시간 오프피크 자동 영상 큐 ${videoQueued.length}편 진행 중`,
+          action: `대기 중인 ${videoQueued.map(q => q.id + '(' + q.name + ')').join(', ')} 영상이 10:17 · 14:17 · 18:17 · 22:17 KST 스케줄에 맞춰 IG 릴스·FB 릴스·Threads·YouTube Shorts에 무인 완주됩니다.`
+        });
+      }
+      if (unfilmedActive.length) {
+        prescriptions.push({
+          tag: 'SHORT-FORM HOOK',
+          priority: 'HIGH',
+          title: `미영상화 신규 피스 ${unfilmedActive.length}건 숏폼 영상화 추천`,
+          action: `${unfilmedActive.slice(-5).map(u => u.id + '(' + u.name + ')').join(', ')} 등 총 ${unfilmedActive.length}건은 현재 4컷 이미지만 발행된 상태입니다. 16초 릴스·유튜브 Shorts로 제작·승인하면 비팔로워 도달률을 3배 이상 높일 수 있습니다.`
+        });
+      }
+      if (underfilledRooms.length) {
+        const rCodes = underfilledRooms.slice(0, 4).map(r => `${r.code} ${r.ko_label}`).join(', ');
+        prescriptions.push({
+          tag: 'ROOM BALANCE',
+          priority: 'MEDIUM',
+          title: `조형 전시실 밀도 보강 추천: ${rCodes}`,
+          action: `상대적으로 피스 수가 적은 전시실(${rCodes})에 보스코노 몰 신규 B/C라벨 실착 아카이브(ORIGINAL ARCHIVE)를 우선 배치해 8대 문법 균형과 구매 전환 비중을 맞추세요.`
+        });
+      }
+      if (pairingCandidates.length) {
+        const topPair = pairingCandidates[0];
+        prescriptions.push({
+          tag: 'PAIRING DROP',
+          priority: 'MEDIUM',
+          title: `2-Track 페어링 드롭 후보: ${topPair.name} (#${topPair.sku})`,
+          action: `이미 원작(ORIGINAL ARCHIVE)이 검증된 '${topPair.name}'에 원작 의도를 보존한 FLAGSHIP RE-CUT 에디션을 페어링 투입하면 '시선 강탈(재해석) → 실핏 확인(원작) → 공식몰 검색 구매' 2단 퍼널이 완성됩니다.`
+        });
+      }
+
+      const totalPubs = Object.entries(chTotals).reduce((acc, [k, v]) => k === 'web_archive' ? acc : acc + v, 0);
+
+      return {
+        generated_at: new Date().toISOString(),
+        data_source: source,
+        site_url: 'https://www.boscono-look.art',
+        mall_url: 'https://boscono.co.kr',
+        kpis: {
+          total_looks: total,
+          flagship_recut_count: recutItems.length,
+          original_archive_count: origItems.length,
+          recut_ratio_pct: recutRatio,
+          orig_ratio_pct: origRatio,
+          total_channel_publications: totalPubs,
+          video_queued_count: videoQueued.length,
+          unfilmed_recut_count: unfilmedActive.length
+        },
+        channel_totals: chTotals,
+        room_stats: roomStats,
+        video_queue: videoQueued,
+        unfilmed_candidates: unfilmedActive,
+        pairing_candidates: pairingCandidates,
+        prescriptions: prescriptions,
+        looks: normalizedLooks
+      };
+    }
+
+    function fmtKRW(n) {
+      return '₩' + Math.round(n).toLocaleString('ko-KR');
+    }
+
+    function renderKPIs() {
+      const k = state.kpis;
+      const cards = [
+        { label: '아카이브 총 수납 피스', val: `${k.total_looks} 피스`, sub: `8대 조형 문법 전 룸 활성화` },
+        { label: '2-Track 에디션 구성', val: `RE-CUT ${k.flagship_recut_count} : 원작 ${k.original_archive_count}`, sub: `파격 ${k.recut_ratio_pct}% / 실착 ${k.orig_ratio_pct}%` },
+        { label: 'SNS 누적 자동 발행 건수', val: `${k.total_channel_publications} 건`, sub: `IG · FB · Threads · YT · TikTok 합산` },
+        { label: '숏폼 예약 큐 / 제작 후보', val: `대기 ${k.video_queued_count}편 / 후보 ${k.unfilmed_recut_count}건`, sub: `4시간 간격 오프피크 자동 발행` },
+      ];
+      document.getElementById('kpiGrid').innerHTML = cards.map(c => `
+        <div class="p-3.5 rounded-lg border border-[var(--card-border)] bg-[var(--card)] space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)]">${c.label}</div>
+          <div class="text-lg sm:text-xl font-bold font-mono tabular-nums">${c.val}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">${c.sub}</div>
+        </div>
+      `).join('');
+
+      // Dynamic filter counts
+      const activeCount = state.looks.filter(x => !x.is_flagship_seed).length;
+      document.getElementById('efAllBtn').textContent = `전체 (${k.total_looks})`;
+      document.getElementById('efActiveBtn').textContent = `SNS 활성 드롭 (${activeCount})`;
+      document.getElementById('efRecutBtn').textContent = `✦ FLAGSHIP RE-CUT (${k.flagship_recut_count})`;
+      document.getElementById('efOrigBtn').textContent = `▪ ORIGINAL ARCHIVE (${k.original_archive_count})`;
+      document.getElementById('efQueuedBtn').textContent = `⏱ 영상 예약 대기 (${k.video_queued_count})`;
+    }
+
+    function renderChannelBars() {
+      const ch = state.channel_totals;
+      const activeTarget = Math.max(1, state.looks.filter(x => !x.is_flagship_seed).length);
+      const videoTarget = Math.max(1, state.looks.filter(x => x.video_approved).length);
+      const items = [
+        { name: '공식 웹 (.art)', cur: ch.web_archive, max: state.kpis.total_looks },
+        { name: 'Instagram 피드', cur: ch.ig_feed, max: activeTarget },
+        { name: 'Facebook 피드', cur: ch.fb_feed, max: activeTarget },
+        { name: 'Threads 피드', cur: ch.threads_feed, max: activeTarget },
+        { name: 'Instagram 릴스', cur: ch.ig_reels, max: videoTarget },
+        { name: 'Facebook 릴스', cur: ch.fb_reels, max: videoTarget },
+        { name: 'Threads 영상', cur: ch.threads_video, max: videoTarget },
+        { name: 'YouTube Shorts', cur: ch.youtube_shorts, max: videoTarget },
+        { name: 'TikTok (일시대기)', cur: ch.tiktok, max: videoTarget },
+      ];
+      document.getElementById('channelBars').innerHTML = items.map(it => {
+        const pct = Math.min(100, Math.round((it.cur / Math.max(1, it.max)) * 100));
+        return `
+          <div class="p-2.5 rounded border border-[var(--card-border)] bg-[var(--background)] space-y-1.5">
+            <div class="flex justify-between text-xs">
+              <span class="font-medium">${it.name}</span>
+              <span class="font-mono tabular-nums">${it.cur}/${it.max}</span>
+            </div>
+            <div class="w-full h-1.5 rounded bg-[var(--card-border)] overflow-hidden">
+              <div class="h-full bg-[var(--primary)]" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function badgeCell(ok, queued, isSeed, link) {
+      if (ok) {
+        const inner = `<span class="inline-block px-1.5 py-0.5 rounded text-xs font-mono bg-[var(--success)]/20 text-[var(--success)] font-bold">✓</span>`;
+        return link ? `<a href="${link}" target="_blank" class="underline">${inner}</a>` : inner;
+      }
+      if (queued) {
+        return `<span class="inline-block px-1.5 py-0.5 rounded text-xs font-mono bg-[var(--warning)]/20 text-[var(--warning)]">⏱큐</span>`;
+      }
+      if (isSeed) {
+        return `<span class="text-xs font-mono text-[var(--muted-foreground)]">시드</span>`;
+      }
+      return `<span class="text-xs font-mono text-[var(--muted-foreground)]">·</span>`;
+    }
+
+    function renderMatrix() {
+      const q = (document.getElementById('searchBox').value || '').trim().toLowerCase();
+      const rows = [...state.looks].reverse().filter(it => {
+        if (activeEditionFilter === 'ACTIVE' && it.is_flagship_seed) return false;
+        if (activeEditionFilter === 'FLAGSHIP_RECUT' && it.edition_type !== 'FLAGSHIP_RECUT') return false;
+        if (activeEditionFilter === 'ORIGINAL_ARCHIVE' && it.edition_type !== 'ORIGINAL_ARCHIVE') return false;
+        if (activeEditionFilter === 'QUEUED' && !(it.video_approved && !it.channels.youtube_shorts)) return false;
+        if (q) {
+          const hay = `${it.id} ${it.grammar_code} ${it.cut_label} ${it.ko_label} ${it.product_name} ${it.product_no}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('matrixBody').innerHTML = rows.map(it => {
+        const isRecut = it.edition_type === 'FLAGSHIP_RECUT';
+        const vQueued = it.video_approved && !it.channels.youtube_shorts;
+        const edPill = isRecut
+          ? `<span class="px-2 py-0.5 rounded text-xs font-semibold border border-[var(--error)] text-[var(--error)]">✦ FLAGSHIP RE-CUT</span>`
+          : `<span class="px-2 py-0.5 rounded text-xs font-medium border border-[var(--card-border)] text-[var(--foreground)]">▪ ORIGINAL</span>`;
+        const ytUrl = it.youtube_id ? `https://youtube.com/shorts/${it.youtube_id}` : '';
+        return `
+          <tr class="hover:bg-[var(--background)]/60">
+            <td class="py-2.5 pr-3 font-mono whitespace-nowrap">
+              <a href="https://www.boscono-look.art/#${it.id}" target="_blank" class="font-bold hover:underline">${it.id}</a>
+              <div class="text-xs text-[var(--muted-foreground)]">${it.grammar_code} · ${it.ko_label} #0${it.room_piece_no}</div>
+            </td>
+            <td class="py-2.5 pr-3">
+              <a href="${it.mall_url}" target="_blank" class="font-semibold hover:underline">${it.product_name}</a>
+              <div class="text-xs text-[var(--muted-foreground)]">SKU #${it.product_no} · ${it.frames_count}컷</div>
+            </td>
+            <td class="py-2.5 pr-3 whitespace-nowrap">${edPill}</td>
+            <td class="py-2.5 px-1.5 text-center">${badgeCell(true, false, false, `https://www.boscono-look.art/#${it.id}`)}</td>
+            <td class="py-2.5 px-1.5 text-center">${badgeCell(it.channels.ig_feed, false, it.is_flagship_seed)}</td>
+            <td class="py-2.5 px-1.5 text-center">${badgeCell(it.channels.fb_feed, false, it.is_flagship_seed)}</td>
+            <td class="py-2.5 px-1.5 text-center">${badgeCell(it.channels.threads_feed, false, it.is_flagship_seed)}</td>
+            <td class="py-2.5 px-1.5 text-center">${badgeCell(it.channels.ig_reels, vQueued, it.is_flagship_seed)}</td>
+            <td class="py-2.5 px-1.5 text-center">${badgeCell(it.channels.fb_reels, vQueued, it.is_flagship_seed)}</td>
+            <td class="py-2.5 px-1.5 text-center">${badgeCell(it.channels.threads_video, vQueued, it.is_flagship_seed)}</td>
+            <td class="py-2.5 px-1.5 text-center">${badgeCell(it.channels.youtube_shorts, vQueued, it.is_flagship_seed, ytUrl)}</td>
+            <td class="py-2.5 px-1.5 text-center">${badgeCell(it.channels.tiktok, false, it.is_flagship_seed)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderBalanceTab() {
+      const k = state.kpis;
+      document.getElementById('trackGaugeBox').innerHTML = `
+        <div class="flex justify-between text-xs font-semibold">
+          <span>✦ FLAGSHIP RE-CUT (${k.flagship_recut_count}건 · ${k.recut_ratio_pct}%)</span>
+          <span>▪ ORIGINAL (${k.original_archive_count}건 · ${k.orig_ratio_pct}%)</span>
+        </div>
+        <div class="w-full h-3 rounded-full overflow-hidden flex border border-[var(--card-border)]">
+          <div class="bg-[var(--error)] h-full" style="width:${k.recut_ratio_pct}%"></div>
+          <div class="bg-[var(--primary)] h-full" style="width:${k.orig_ratio_pct}%"></div>
+        </div>
+        <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+          <span>권장 목표: 40% (후킹·팬덤)</span>
+          <span>권장 목표: 60% (실착·구매전환)</span>
+        </div>
+      `;
+
+      document.getElementById('trackAdviceText').innerHTML =
+        `현재 초기 시드 8종 포함 파격 재해석 비중이 <strong>${k.recut_ratio_pct}%</strong>입니다. ` +
+        (k.recut_ratio_pct > 50
+          ? `다음 신규 드롭 2~3건은 공식몰 구매 전환율을 받쳐주는 <strong>ORIGINAL ARCHIVE (B/C라벨 원작 실루엣 4컷)</strong> 투입이 유리합니다.`
+          : `원작과 파격 재해석 비율이 이상적입니다. 원작 의도를 보존한 <strong>FLAGSHIP RE-CUT</strong> 페어링 드롭을 이어가세요.`);
+
+      document.getElementById('roomsBalanceGrid').innerHTML = state.room_stats.map(r => {
+        const needBoost = r.total <= 2;
+        return `
+          <div class="p-3 rounded border border-[var(--card-border)] bg-[var(--background)] space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold text-xs">${r.code} · ${r.cut_label} (${r.ko_label})</span>
+              <span class="px-2 py-0.5 rounded text-xs font-mono ${needBoost ? 'bg-[var(--warning)]/20 text-[var(--warning)] font-semibold' : 'bg-[var(--success)]/20 text-[var(--success)]'}">
+                ${r.total} 피스 · ${r.priority}
+              </span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] line-clamp-1">${r.target_garments}</p>
+            <div class="flex items-center gap-3 text-xs font-mono pt-1">
+              <span>✦ 파격 재해석: <strong>${r.recut_count}</strong></span>
+              <span>▪ 원작 실루엣: <strong>${r.orig_count}</strong></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateSimulator() {
+      const dropsPerWeek = Number(document.getElementById('simDrops').value);
+      const viewsPerDrop = Number(document.getElementById('simViews').value);
+      const ctr = Number(document.getElementById('simCtr').value);
+      const cvr = Number(document.getElementById('simCvr').value);
+      const aov = Number(document.getElementById('simAov').value);
+
+      document.getElementById('valDrops').textContent = `${dropsPerWeek}건/주 (월 ${dropsPerWeek * 4}건)`;
+      document.getElementById('valViews').textContent = `${viewsPerDrop.toLocaleString()}회`;
+      document.getElementById('valCtr').textContent = `${ctr.toFixed(1)}%`;
+      document.getElementById('valCvr').textContent = `${cvr.toFixed(1)}%`;
+      document.getElementById('valAov').textContent = fmtKRW(aov);
+
+      const monthlyImpressions = dropsPerWeek * 4 * viewsPerDrop;
+      const monthlyMallVisits = Math.round(monthlyImpressions * (ctr / 100));
+      const monthlyOrders = (monthlyMallVisits * (cvr / 100));
+      const monthlyRevenue = monthlyOrders * aov;
+
+      const boxes = [
+        { label: '월간 예상 총 도달/조회', val: `${monthlyImpressions.toLocaleString()}회` },
+        { label: '월간 보스코노 몰 유입', val: `${monthlyMallVisits.toLocaleString()}명` },
+        { label: '월간 예상 주문 전환', val: `${monthlyOrders.toFixed(1)}건` },
+        { label: '월간 예상 기여 매출', val: fmtKRW(monthlyRevenue) },
+      ];
+      document.getElementById('simResults').innerHTML = boxes.map(b => `
+        <div class="p-2.5 rounded border border-[var(--card-border)] bg-[var(--background)]">
+          <div class="text-xs text-[var(--muted-foreground)]">${b.label}</div>
+          <div class="text-sm sm:text-base font-bold font-mono mt-0.5">${b.val}</div>
+        </div>
+      `).join('');
+
+      let advice = '';
+      if (ctr < 1.8) {
+        advice = '<strong>[최우선 병목: 유입 CTR 부족]</strong> 조회수 대비 공식몰 이동률이 낮습니다. 스레드·페북 본문 최상단 직결 링크 배치와 릴스/쇼츠 엔드카드의 상품 검색명 강조, 고정 댓글 유도를 강화하세요.';
+      } else if (cvr < 1.8) {
+        advice = '<strong>[최우선 병목: 몰 구매 전환율(CVR)]</strong> 유입 고객이 실제 상품 핏을 확신하지 못하는 구간입니다. 파격 재해석(FLAGSHIP RE-CUT) 게시 후 반드시 동일 상품의 실착 원작(ORIGINAL ARCHIVE) 4컷을 페어링해 반품 불안감을 해소하세요.';
+      } else {
+        advice = '<strong>[성장 가속 구간: 도달 볼륨 확장]</strong> CTR·CVR 전환 구조가 건강합니다! 미영상화 파격 재해석 피스의 숏폼 영상을 추가 투입하고 주간 배포 수를 늘리면 매출이 선형 비례해 상승합니다.';
+      }
+      document.getElementById('simBottleneck').innerHTML = advice;
+    }
+
+    function renderPrescriptions() {
+      document.getElementById('prescriptionList').innerHTML = state.prescriptions.map(p => `
+        <div class="p-3 rounded border border-[var(--card-border)] bg-[var(--background)] space-y-1">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="px-1.5 py-0.5 rounded bg-[var(--primary)]/15 text-[var(--primary)] font-bold">${p.tag}</span>
+            <span class="text-[var(--muted-foreground)]">PRIORITY: ${p.priority}</span>
+          </div>
+          <div class="text-xs font-bold pt-0.5">${p.title}</div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${p.action}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderStudio() {
+      const targets = state.looks.filter(x => !x.is_flagship_seed).reverse();
+      document.getElementById('studioList').innerHTML = targets.map(it => {
+        const hasVideo = Boolean(it.video_path);
+        const done4 = it.channels.ig_reels && it.channels.fb_reels && it.channels.threads_video && it.channels.youtube_shorts;
+        let statusHtml = '';
+        if (done4) {
+          statusHtml = `<span class="px-2 py-0.5 rounded text-xs font-mono bg-[var(--success)]/20 text-[var(--success)] font-bold">✓ 4대 숏폼 완주</span>`;
+        } else if (it.video_approved) {
+          statusHtml = `<span class="px-2 py-0.5 rounded text-xs font-mono bg-[var(--warning)]/20 text-[var(--warning)] font-bold">⏱ 승인 완료 · 크론 대기 중</span>`;
+        } else {
+          statusHtml = `<span class="px-2 py-0.5 rounded text-xs font-mono border border-[var(--card-border)] text-[var(--muted-foreground)]">미제작 (4컷 사진만 발행됨)</span>`;
+        }
+        const previewHref = isLocalEnv ? `/look-media/${it.video_path}` : `https://www.boscono-look.art/${it.video_path}`;
+        return `
+          <div class="p-3.5 rounded border border-[var(--card-border)] bg-[var(--background)] flex flex-col justify-between gap-2.5">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-bold">${it.id} · ${it.edition_badge}</span>
+                ${statusHtml}
+              </div>
+              <div class="text-sm font-bold">${it.product_name} <span class="text-xs font-normal text-[var(--muted-foreground)]">(#${it.product_no})</span></div>
+              <p class="text-xs text-[var(--muted-foreground)] line-clamp-2">${it.spec}</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)] text-xs">
+              <span class="font-mono text-[var(--muted-foreground)]">${hasVideo ? it.video_path : '9:16 MP4 미생성'}</span>
+              ${it.youtube_id
+          ? `<a href="https://youtube.com/shorts/${it.youtube_id}" target="_blank" class="font-semibold text-[var(--primary)] hover:underline">YouTube Shorts 보기 ↗</a>`
+          : (hasVideo
+              ? `<div class="flex items-center gap-2"><a href="${previewHref}" target="_blank" class="underline">미리보기</a>${isLocalEnv ? `<button type="button" onclick="toggleApproveVideo('${it.id}', ${!it.video_approved})" class="px-2 py-1 rounded font-semibold bg-[var(--primary)] text-white">${it.video_approved ? '승인 취소' : '✓ 배포 승인'}</button>` : ''}</div>`
+              : (isLocalEnv
+                  ? `<button type="button" data-render="${it.id}" onclick="triggerRenderVideo('${it.id}')" class="px-2.5 py-1 rounded font-semibold border border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white">🎬 9:16 영상 생성</button>`
+                  : `<span class="font-mono text-[var(--muted-foreground)]">로컬 서버(8787)에서 생성</span>`))}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function triggerRenderVideo(lookId) {
+      const btn = document.querySelector(`[data-render="${lookId}"]`);
+      if (btn) { btn.disabled = true; btn.textContent = '렌더링 중 (~90초)...'; }
+      try {
+        const res = await fetch('/api/render-video', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ look_id: lookId })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          await syncLiveState();
+        } else {
+          alert('렌더링 실패: ' + (data.error || 'server.py 실행 상태를 확인하세요'));
+        }
+      } catch (e) {
+        alert('로컬 대시보드 서버(http://localhost:8787)에서 실행 시 원클릭 렌더링이 작동합니다.');
+      }
+    }
+
+    async function toggleApproveVideo(lookId, nextApproved) {
+      try {
+        const res = await fetch('/api/approve-video', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ look_id: lookId, approved: nextApproved })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          await syncLiveState();
+        }
+      } catch (e) {
+        alert('로컬 대시보드 서버(http://localhost:8787)에서 실행 시 승인 상태가 looks.json에 즉시 저장됩니다.');
+      }
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderChannelBars();
+      renderMatrix();
+      renderBalanceTab();
+      updateSimulator();
+      renderPrescriptions();
+      renderStudio();
+    }
+
+    async function syncLiveState() {
+      const pill = document.getElementById('syncStatusPill');
+      pill.textContent = 'SYNCING...';
+      if (isLocalEnv && location.protocol !== 'file:') {
+        try {
+          const res = await fetch('/api/state', { cache: 'no-store' });
+          if (res.ok) {
+            state = await res.json();
+            pill.textContent = `LOCAL LIVE (${state.kpis.total_looks} PIECES · ${state.kpis.total_channel_publications} PUBS)`;
+            renderAll();
+            return;
+          }
+        } catch (_) {}
+      }
+      // Fetch live looks.json (same-origin relative ../data/looks.json on boscono-look.art/hq/, or absolute fallback)
+      const urls = location.hostname.includes('boscono-look.art')
+        ? ['../data/looks.json?t=' + Date.now(), 'https://www.boscono-look.art/data/looks.json?t=' + Date.now()]
+        : ['https://www.boscono-look.art/data/looks.json?t=' + Date.now()];
+      for (const u of urls) {
+        try {
+          const res = await fetch(u, { cache: 'no-store' });
+          if (res.ok) {
+            const raw = await res.json();
+            state = buildStateFromLooksPayload(raw, 'live_web');
+            pill.textContent = `LIVE WEB (${state.kpis.total_looks} PIECES · ${state.kpis.total_channel_publications} PUBS)`;
+            renderAll();
+            return;
+          }
+        } catch (_) {}
+      }
+      pill.textContent = `SNAPSHOT (${state.kpis.total_looks} PIECES)`;
+      renderAll();
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.tab;
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('tab-' + t).classList.remove('hidden');
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const on = b === btn;
+          b.className = on
+            ? 'tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-t border-b-2 border-[var(--primary)] text-[var(--foreground)] bg-[var(--card)]'
+            : 'tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-t border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
+        });
+      });
+    });
+
+    // Edition Filter
+    document.querySelectorAll('.ef-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeEditionFilter = btn.dataset.ef;
+        document.querySelectorAll('.ef-btn').forEach(b => {
+          b.className = b === btn
+            ? 'ef-btn px-2.5 py-1 text-xs font-semibold rounded bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'ef-btn px-2.5 py-1 text-xs rounded border border-[var(--card-border)] text-[var(--muted-foreground)]';
+        });
+        renderMatrix();
+      });
+    });
+
+    document.getElementById('searchBox').addEventListener('input', renderMatrix);
+    ['simDrops', 'simViews', 'simCtr', 'simCvr', 'simAov'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateSimulator);
+    });
+    document.getElementById('refreshLiveBtn').addEventListener('click', syncLiveState);
+
+    checkPasscodeGate();
+    renderAll();
+    syncLiveState();
+  </script>
+</body>
+</html>
