@@ -1783,7 +1783,7 @@
       "ai_generated": true,
       "edition_type": "FLAGSHIP_RECUT",
       "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석",
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "B-LABEL · YOHJI CROP RE-CUT",
       "status_badge": "FLAGSHIP RE-CUT",
       "issue": "ISSUE 01",
@@ -1828,6 +1828,58 @@
         "approved": true,
         "digest": "498c041f236e21b1efbbc7c0fed6824bee63b28273a3060febf1b6e3a35586c3",
         "approved_at": "2026-12-25T08:29:35.689895+00:00"
+      }
+    },
+    {
+      "id": "g02-7657-x",
+      "grammar_code": "G02",
+      "room_piece_no": 4,
+      "cut_no": "30",
+      "display_badge": "G02 · DELAY #04",
+      "is_flagship": false,
+      "is_reinterpretation": true,
+      "ai_generated": true,
+      "edition_type": "FLAGSHIP_RECUT",
+      "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석",
+      "is_latest_drop": true,
+      "label_line": "BOSCONO · YOHJI DELAY RE-CUT",
+      "status_badge": "FLAGSHIP RE-CUT",
+      "issue": "ISSUE 01",
+      "cut_label": "DELAY",
+      "ko_label": "지연",
+      "headline": "걸음이 멈춘 뒤에도,\n검은 꽃잎의 자락은 반 박자 늦게 도착한다.",
+      "avantgarde_thesis": "단추를 버린 앞섶이 칼날 같은 폭포로 접혀 내리고, 검은 천 위에 검은 부조로 돋아난 꽃들은 빛이 스칠 때만 윤곽을 드러낸다. 118cm의 비대칭 자락이 허공을 베며 한 박자 늦게 따라붙는 순간, 등 뒤에 남는 것은 옷이 아니라 시간차다.",
+      "note": "원작 메리언발롱자켓의 총장 118cm 노버튼 오픈 A라인 비례, 블랙 톤온톤 플로럴 입체 양각 자카드 원단, 워터폴 드레이프 라펠, 사각 패치 포켓, 사이드 슬릿과 다각 언발란스 밑단의 디자인 의도를 온전히 보존하면서, 요지 야마모토 Femme 스타일의 비대칭 오리가미 블레이드 라펠·샤크바이트 시간차 고데 플레어·건메탈 하이 퍼널넥 & 더블 레이어드 하카마 팬츠로 재해석했다. AI로 제작한 재해석 이미지이며 실제 판매 상품과 다릅니다.",
+      "product_no": 7657,
+      "product_name": "메리언발롱자켓",
+      "spec": "원작 기준 총장 118cm · 노버튼 오픈 워터폴 드레이프 숄 라펠 · 플로럴 입체 양각 자카드 · 양쪽 사각 패치 포켓 · 다각 언발란스 헴 & 사이드 슬릿 · FREE · 블랙/올리브카키",
+      "image": "assets/g02-7657x-yohji-delay-01.jpg",
+      "carousel_images": [
+        "assets/g02-7657x-yohji-delay-01.jpg",
+        "assets/g02-7657x-yohji-delay-02.jpg",
+        "assets/g02-7657x-yohji-delay-03.jpg",
+        "assets/g02-7657x-yohji-delay-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/%EB%A9%94%EB%A6%AC%EC%96%B8%EB%B0%9C%EB%A1%B1%EC%9E%90%EC%BC%93/7657/?utm_source=look&utm_medium=editorial&utm_campaign=yohji_delay_recut&utm_content=g02-delay-04-7657x",
+      "cta_word": "Yohji Delay Re-Cut",
+      "slash_accent": true,
+      "reverse_layout": false,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false
+      },
+      "publish_approval": {
+        "approved": true,
+        "digest": "da21a6300d26927d3a592a77c933d988b3670a55f22ba52dc593179aaf645f53",
+        "approved_at": "2026-12-25T15:21:30.856259+00:00"
       }
     }
   ]
