@@ -1609,7 +1609,7 @@
       "ai_generated": true,
       "edition_type": "ORIGINAL_ARCHIVE",
       "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣",
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "BOSCONO · CHECK CORDUROY",
       "status_badge": "NEW DROP",
       "issue": "ISSUE 01",
@@ -1667,7 +1667,7 @@
       "ai_generated": true,
       "edition_type": "ORIGINAL_ARCHIVE",
       "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣",
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "B-LABEL",
       "status_badge": "B-LABEL · NEW DROP",
       "issue": "ISSUE 01",
@@ -1725,7 +1725,7 @@
       "ai_generated": true,
       "edition_type": "FLAGSHIP_RECUT",
       "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석",
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "B-LABEL · SQUARE EAVES RE-CUT",
       "status_badge": "FLAGSHIP RE-CUT",
       "issue": "ISSUE 01",
@@ -1770,6 +1770,58 @@
         "approved": true,
         "digest": "bd6ad9757f581407474ab795af4e4161c1f5f7f817c9261cef909e1679dadc93",
         "approved_at": "2026-12-25T06:13:43.295692+00:00"
+      }
+    },
+    {
+      "id": "g05-7745-y",
+      "grammar_code": "G05",
+      "room_piece_no": 6,
+      "cut_no": "29",
+      "display_badge": "G05 · CROP #06",
+      "is_flagship": false,
+      "is_reinterpretation": true,
+      "ai_generated": true,
+      "edition_type": "FLAGSHIP_RECUT",
+      "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석",
+      "is_latest_drop": true,
+      "label_line": "B-LABEL · YOHJI CROP RE-CUT",
+      "status_badge": "FLAGSHIP RE-CUT",
+      "issue": "ISSUE 01",
+      "cut_label": "CROP",
+      "ko_label": "절단",
+      "headline": "52cm에서 끊은 선,\n가슴의 사각만 허공으로 솟는다.",
+      "avantgarde_thesis": "길이를 늘리지 않고도 옷은 건축이 된다. 허리 위 52cm에서 단호히 멈춘 절단선 위로 두 개의 사각 플랩이 처마처럼 돌출해 그림자를 베어내고, 어긋난 단차 밑단 아래로 검은 하카마의 여백이 쏟아진다.",
+      "note": "원작 [B라벨] 키치탑셔켓의 총장 52cm 크롭 A라인 비례, 카키브라운 잔무늬 원단, 가슴 2단 사각 절개 구조, 하이넥 전환 카라의 디자인 의도를 온전히 보존하면서, 요지 야마모토 Femme 스타일의 3D 캔틸레버 사각 윙 플랩·스텝 크롭 비대칭 단차 밑단·후면 오리가미 플리츠 거싯으로 재해석했다. AI로 제작한 재해석 이미지이며 실제 판매 상품과 다릅니다.",
+      "product_no": 7745,
+      "product_name": "[B라벨] 키치탑셔켓",
+      "spec": "원작 기준 B라벨 · 총장 52cm · 어깨 43cm · 가슴단면 62cm · 소매 55cm · FREE(55~77) · 그레이/브라운/카키브라운 · 폴리에스테르 78% 레이온 20% 폴리우레탄 2%",
+      "image": "assets/g05-7745y-yohji-crop-01.jpg",
+      "carousel_images": [
+        "assets/g05-7745y-yohji-crop-01.jpg",
+        "assets/g05-7745y-yohji-crop-02.jpg",
+        "assets/g05-7745y-yohji-crop-03.jpg",
+        "assets/g05-7745y-yohji-crop-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%ED%82%A4%EC%B9%98%ED%83%91%EC%85%94%EC%BC%93/7745/?utm_source=look&utm_medium=editorial&utm_campaign=yohji_crop_recut&utm_content=g05-crop-06-7745y",
+      "cta_word": "Yohji Crop Re-Cut",
+      "slash_accent": true,
+      "reverse_layout": true,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false
+      },
+      "publish_approval": {
+        "approved": true,
+        "digest": "498c041f236e21b1efbbc7c0fed6824bee63b28273a3060febf1b6e3a35586c3",
+        "approved_at": "2026-12-25T08:29:35.689895+00:00"
       }
     }
   ]
