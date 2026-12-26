@@ -1783,7 +1783,7 @@
       "ai_generated": true,
       "edition_type": "FLAGSHIP_RECUT",
       "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석",
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "B-LABEL · YOHJI CROP RE-CUT",
       "status_badge": "FLAGSHIP RE-CUT",
       "issue": "ISSUE 01",
@@ -1944,6 +1944,58 @@
         "approved": true,
         "digest": "83f3464591526e89a0c0fdaae87f73bfac3350ea081476c037d4a797eae114e5",
         "approved_at": "2026-12-26T04:00:05.057226+00:00"
+      }
+    },
+    {
+      "id": "g01-7707",
+      "grammar_code": "G01",
+      "room_piece_no": 5,
+      "cut_no": "32",
+      "display_badge": "G01 · COLUMN #05",
+      "is_flagship": false,
+      "is_reinterpretation": false,
+      "ai_generated": true,
+      "edition_type": "ORIGINAL_ARCHIVE",
+      "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣",
+      "is_latest_drop": true,
+      "label_line": "B-LABEL",
+      "status_badge": "B-LABEL · NEW DROP",
+      "issue": "ISSUE 01",
+      "cut_label": "COLUMN",
+      "ko_label": "기둥",
+      "headline": "부피 대신 밀도를 택한 검정,\n세로의 결이 기둥으로 선다.",
+      "avantgarde_thesis": "패딩이 몸을 부풀려야 한다는 통념을 지운다. 3온스 고밀도 압축 하스솜 위로 흐르는 은은한 세로 크링클 퀼팅과 D링에서 수직으로 떨어지는 한 줄의 블랙 스트랩이, 116cm의 흔들림 없는 기품을 완성한다.",
+      "note": "깊은 노카라 브이넥 랩 여밈, 은은한 광택의 세로 크링클 퀼팅과 소매 하단 무광 울 저지의 정교한 이종 소재 배색, 허리 절개선 위로 숨겨진 포켓. 보스코노 B라벨 하이엔드 원작을 바탕으로 AI 가상 모델이 착용한 아카이브 룩북입니다.",
+      "product_no": 7707,
+      "product_name": "[B라벨] 세인트롱패딩",
+      "spec": "B라벨 국내제작 · 총장 116cm · 어깨 42cm · 가슴단면 58cm(오픈형) · 소매 57cm · 암홀 28cm · FREE(55~77) · 3온스 고밀도 압축 하스솜 충전 (나일론·폴리에스테르 & 소매 배색) · 블랙/카키브라운",
+      "image": "assets/g01-7707-b-saint-long-padding-01.jpg",
+      "carousel_images": [
+        "assets/g01-7707-b-saint-long-padding-01.jpg",
+        "assets/g01-7707-b-saint-long-padding-02.jpg",
+        "assets/g01-7707-b-saint-long-padding-03.jpg",
+        "assets/g01-7707-b-saint-long-padding-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%EC%84%B8%EC%9D%B8%ED%8A%B8%EB%A1%B1%ED%8C%A8%EB%94%A9/7707/?utm_source=look&utm_medium=editorial&utm_campaign=b_label_saint_padding&utm_content=g01-column-05-7707",
+      "cta_word": "B-Label",
+      "slash_accent": false,
+      "reverse_layout": false,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false
+      },
+      "publish_approval": {
+        "approved": true,
+        "digest": "30b26d03803926beb16291c3e9ec94cab192f1166b62e6a59d5fc657b86d41f4",
+        "approved_at": "2026-12-26T10:18:40.455125+00:00"
       }
     }
   ]
