@@ -1841,7 +1841,7 @@
       "ai_generated": true,
       "edition_type": "FLAGSHIP_RECUT",
       "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석",
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "BOSCONO · YOHJI DELAY RE-CUT",
       "status_badge": "FLAGSHIP RE-CUT",
       "issue": "ISSUE 01",
@@ -2002,6 +2002,58 @@
         "approved": true,
         "digest": "30b26d03803926beb16291c3e9ec94cab192f1166b62e6a59d5fc657b86d41f4",
         "approved_at": "2026-12-26T10:18:40.455125+00:00"
+      }
+    },
+    {
+      "id": "g05-7737",
+      "grammar_code": "G05",
+      "room_piece_no": 7,
+      "cut_no": "33",
+      "display_badge": "G05 · CROP #07",
+      "is_flagship": false,
+      "is_reinterpretation": false,
+      "ai_generated": true,
+      "edition_type": "ORIGINAL_ARCHIVE",
+      "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣",
+      "is_latest_drop": true,
+      "label_line": "B-LABEL",
+      "status_badge": "B-LABEL · NEW DROP",
+      "issue": "ISSUE 01",
+      "cut_label": "CROP",
+      "ko_label": "절단",
+      "headline": "56cm의 짧은 절단 위로,\n비대칭 울의 볼륨과 세 개의 버튼이 선다.",
+      "avantgarde_thesis": "총장 56cm에서 끊어낸 간결한 크롭 기장 안에 가슴단면 63cm의 넉넉한 입체감을 담았다. 목 끝까지 세우면 단단한 하이넥이 되고 펼치면 비대칭 와이드 라펠로 열리는 두 가지 얼굴 위로, 깊이 있는 울 파일과 볼드한 버튼이 B라벨의 밀도를 증명한다.",
+      "note": "울 50% 도톰한 파일 텍스처와 따뜻한 헤링본 안감, 2버튼 하이넥과 와이드 노치 카라를 오가는 2-Way 전환 카라, 비대칭 오프센터 볼드 버튼 3개와 소매 커프스 스트랩 탭. 보스코노 B라벨 원작을 바탕으로 AI 가상 모델이 착용한 아카이브 룩북입니다.",
+      "product_no": 7737,
+      "product_name": "[B라벨] 미니볼디자켓",
+      "spec": "B라벨 국내제작 · 총장 56cm · 어깨 63cm · 가슴단면 63cm · 소매 44cm · 암홀 32cm · FREE(55~77) · 울 50% 폴리에스테르 50% (헤링본 안감) · 카키그레이/브라운",
+      "image": "assets/g05-7737-b-mini-boldy-01.jpg",
+      "carousel_images": [
+        "assets/g05-7737-b-mini-boldy-01.jpg",
+        "assets/g05-7737-b-mini-boldy-02.jpg",
+        "assets/g05-7737-b-mini-boldy-03.jpg",
+        "assets/g05-7737-b-mini-boldy-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%EB%AF%B8%EB%8B%88%EB%B3%BC%EB%94%94%EC%9E%90%EC%BC%93/7737/?utm_source=look&utm_medium=editorial&utm_campaign=b_label_mini_boldy&utm_content=g05-crop-07-7737",
+      "cta_word": "B-Label",
+      "slash_accent": false,
+      "reverse_layout": true,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false
+      },
+      "publish_approval": {
+        "approved": true,
+        "digest": "4d9192b687cdaa0e6f1cb50698107e5afdfc8afc10283be2a7dd5e93b34dbd2f",
+        "approved_at": "2026-12-26T14:20:16.052743+00:00"
       }
     }
   ]
