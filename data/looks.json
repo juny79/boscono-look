@@ -1609,7 +1609,7 @@
       "ai_generated": true,
       "edition_type": "ORIGINAL_ARCHIVE",
       "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣",
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "BOSCONO · CHECK CORDUROY",
       "status_badge": "NEW DROP",
       "issue": "ISSUE 01",
@@ -1886,6 +1886,58 @@
         "approved": true,
         "digest": "da21a6300d26927d3a592a77c933d988b3670a55f22ba52dc593179aaf645f53",
         "approved_at": "2026-12-25T15:21:30.856259+00:00"
+      }
+    },
+    {
+      "id": "g04-7739-x",
+      "grammar_code": "G04",
+      "room_piece_no": 4,
+      "cut_no": "31",
+      "display_badge": "G04 · AFTERIMAGE #04",
+      "is_flagship": false,
+      "is_reinterpretation": true,
+      "ai_generated": true,
+      "edition_type": "FLAGSHIP_RECUT",
+      "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석",
+      "is_latest_drop": true,
+      "label_line": "BOSCONO · YOHJI SPHERE RE-CUT",
+      "status_badge": "FLAGSHIP RE-CUT",
+      "issue": "ISSUE 01",
+      "cut_label": "AFTERIMAGE",
+      "ko_label": "잔향",
+      "headline": "스트링을 당기는 순간,\n58cm의 검은 공기가 구(球)로 굳는다.",
+      "avantgarde_thesis": "퀼팅선 하나 없는 매트한 검은 껍질 안으로 3온스의 온기와 공기를 함께 가둔다. 등판의 아치형 요크 아래에서 터져 나온 셔링이 밑단 코드락에서 급격히 조여질 때, 상체와 스커트는 두 개의 둥근 잔향이 되어 콘크리트 위를 유영한다.",
+      "note": "원작 카르덴후드집업의 총장 58cm 크롭 벌룬 비례, 나일론·코튼 매트 블랙 3온스 쉘, 중앙 노출 실버 지퍼, 사선 플랩 사각 빅포켓, 등판 아치형 스톰 요크 & 셔링, 밑단 스트링 스토퍼의 디자인 의도를 온전히 보존하면서, 요지 야마모토 Femme 스타일의 하이 퍼널 후드 아머·3D 캔틸레버 사선 플랩·등판 입체 요크 처마 & 아코디언 구체 에어 돔·다크 카키 패러슈트 벌룬 스커트 이중 구체 실루엣으로 재해석했다. AI로 제작한 재해석 이미지이며 실제 판매 상품과 다릅니다.",
+      "product_no": 7739,
+      "product_name": "카르덴후드집업",
+      "spec": "원작 기준 총장 58cm · 어깨 42cm · 가슴단면 56cm · 소매 59cm · 암홀 27cm · FREE(55~77) · 나일론 70% 코튼 30% (3온스 솜 & 기모 안감) · 블랙/브라운/진베이지",
+      "image": "assets/g04-7739x-yohji-sphere-01.jpg",
+      "carousel_images": [
+        "assets/g04-7739x-yohji-sphere-01.jpg",
+        "assets/g04-7739x-yohji-sphere-02.jpg",
+        "assets/g04-7739x-yohji-sphere-03.jpg",
+        "assets/g04-7739x-yohji-sphere-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/%EC%B9%B4%EB%A5%B4%EB%8D%B4%ED%9B%84%EB%93%9C%EC%A7%91%EC%97%85/7739/?utm_source=look&utm_medium=editorial&utm_campaign=yohji_sphere_recut&utm_content=g04-afterimage-04-7739x",
+      "cta_word": "Yohji Sphere Re-Cut",
+      "slash_accent": false,
+      "reverse_layout": true,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false
+      },
+      "publish_approval": {
+        "approved": true,
+        "digest": "83f3464591526e89a0c0fdaae87f73bfac3350ea081476c037d4a797eae114e5",
+        "approved_at": "2026-12-26T04:00:05.057226+00:00"
       }
     }
   ]
