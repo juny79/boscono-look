@@ -164,6 +164,8 @@
 
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
+    modal.scrollTop = 0;
+    document.body.classList.add('modal-open');
     cutFlash();
   }
 
@@ -171,8 +173,14 @@
     if (!modal) return;
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
   }
   if (modalClose) modalClose.addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+  }
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeModal();
   });
@@ -293,10 +301,10 @@
         )
       );
     });
-    });
     spotlightContainer.querySelectorAll('[data-room-jump]').forEach((el) => {
       el.addEventListener('click', () => selectGrammarRoom(el.dataset.roomJump, true));
     });
+    observeAnimations();
   }
 
   // [Layer 2] 8 Grammar Rooms 2x4 Matrix 렌더링

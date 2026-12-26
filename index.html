@@ -7,7 +7,7 @@
 <meta name="description" content="행거를 거절한다. 보스코노 쇼핑몰의 아방가르드 의류를 8대 조형 문법(G01 기둥 ~ G08 도면) 전시실로 해부하고 @boscono_look 과 동기화되는 디지털 편집실."/>
 <meta property="og:title" content="BOSCONO LOOK — 8대 조형 문법 아카이브"/>
 <meta property="og:description" content="무작위 진열을 거부한다. G01 기둥부터 G08 도면까지, 보스코노 아방가르드 패션의 8개 전시실."/>
-<meta property="og:image" content="https://juny79.github.io/boscono-look/assets/g08-7724-b-style-coat-01.jpg"/>
+<meta property="og:image" content="https://www.boscono-look.art/assets/g08-7724-b-style-coat-01.jpg"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet"/>
@@ -382,13 +382,23 @@ h2{font-size:clamp(28px,4.4vw,58px)}
 .defs dd{margin-top:8px;color:#c4b9aa;line-height:1.7;font-size:14px;font-weight:300}
 
 /* 도면 해부 라이트박스 모달 */
+body.modal-open{overflow:hidden}
 .modal{
-  position:fixed;inset:0;z-index:100;background:rgba(4,4,4,.95);backdrop-filter:blur(12px);
-  display:none;grid-template-columns:1.15fr .85fr;align-items:center;padding:5vh 5vw;gap:36px
+  position:fixed;inset:0;z-index:100;background:rgba(4,4,4,.96);backdrop-filter:blur(12px);
+  display:none;grid-template-columns:1.12fr .88fr;align-items:center;padding:5vh 5vw;gap:36px;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain
 }
 .modal.open{display:grid}
-.modal-img-wrap{height:86vh;position:relative;border:1px solid var(--rule);overflow:hidden;background:#000}
-.modal-close{position:absolute;top:22px;right:26px;font-family:"Archivo Narrow",sans-serif;letter-spacing:.24em;font-size:12px;padding:8px 14px;border:1px solid var(--paper)}
+.modal-img-wrap{height:84vh;position:relative;border:1px solid var(--rule);overflow:hidden;background:#000}
+.modal-img-wrap img{width:100%;height:100%;object-fit:contain;background:#050505}
+#modalBody{max-height:86vh;overflow-y:auto;padding-right:6px}
+.modal-close{
+  position:fixed;top:18px;right:20px;z-index:110;
+  background:rgba(5,5,5,.92);color:var(--paper);
+  font-family:"Archivo Narrow",sans-serif;letter-spacing:.22em;font-size:12px;
+  padding:8px 14px;border:1px solid var(--paper);box-shadow:0 4px 16px rgba(0,0,0,.7)
+}
+.modal-close:hover{background:var(--red);border-color:var(--red);color:#fff}
 
 footer{padding:54px 5vw 42px;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:24px;color:var(--mute);font-size:13px;line-height:1.85;font-weight:300}
 footer strong{display:block;font-family:"Archivo Narrow",sans-serif;color:var(--paper);letter-spacing:.26em;font-weight:700;margin-bottom:8px}
@@ -405,13 +415,40 @@ footer strong{display:block;font-family:"Archivo Narrow",sans-serif;color:var(--
 @media(max-width:760px){
   body{cursor:auto}
   .cur-core,.cur-blade,.grain,.progress{display:none}
+  .bar{
+    grid-template-columns:auto 1fr;gap:8px;padding:10px 14px;
+    background:rgba(5,5,5,.86);backdrop-filter:blur(10px);mix-blend-mode:normal;
+    border-bottom:1px solid var(--rule)
+  }
+  .brand{font-size:11px;letter-spacing:.24em;white-space:nowrap}
+  .brand small{display:none}
+  .clock-wrap{display:none}
+  .bar nav{gap:6px;flex-wrap:nowrap;overflow-x:auto}
   .bar nav a:not(.pill){display:none}
-  .cover,.chapter,.chapter.reverse,.modal,footer,.rooms-matrix,.wall-grid{grid-template-columns:1fr}
-  .cover-still,.chapter .still{min-height:58vh}
-  .cover-copy{padding:7vh 6vw}
-  .spotlight-info{padding:24px 20px}
+  .bar nav .pill{padding:6px 9px;font-size:9.5px;letter-spacing:.12em;white-space:nowrap}
+  .gallery-toolbar{top:47px;padding:10px 4vw}
+  .chip-bar{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .chip{white-space:nowrap;flex-shrink:0}
+  .cover,.chapter,.chapter.reverse,footer,.rooms-matrix,.wall-grid{grid-template-columns:1fr}
+  .cover{min-height:auto;padding-top:47px}
+  .cover-still,.chapter .still{min-height:56vh}
+  .cover-copy{padding:36px 6vw 40px}
+  .sheet{padding:52px 5vw}
+  .spotlight-frames .sp-img{min-height:0;height:auto;aspect-ratio:4/5}
+  .spotlight-info{padding:22px 18px}
+  .spotlight-info .note{-webkit-line-clamp:none;display:block}
   .defs{grid-template-columns:1fr}
-  .modal-img-wrap{height:46vh}
+  /* 모바일 상세 모달: 위에서 아래로 끝까지 자연스럽게 스크롤 */
+  .modal.open{
+    display:block;padding:58px 16px 48px;
+    overflow-y:auto;-webkit-overflow-scrolling:touch
+  }
+  .modal-close{top:12px;right:14px;padding:7px 12px;font-size:11px}
+  .modal-img-wrap{height:auto;aspect-ratio:4/5;max-height:66svh;margin-bottom:20px}
+  .modal-img-wrap img{width:100%;height:100%;object-fit:contain}
+  #modalBody{max-height:none;overflow:visible;padding-right:0;padding-bottom:28px}
+  #modalBody h2{font-size:clamp(24px,6.5vw,34px)}
+  #modalBody .thesis-quote,#modalBody .note,#modalBody .spec-box{max-width:100%}
 }
 </style>
 </head>
