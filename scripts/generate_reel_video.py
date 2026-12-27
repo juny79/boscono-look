@@ -280,19 +280,31 @@ def render_look_video(look_id: str, output_path: Path, channel: str = "default")
         f'boscono.co.kr 검색: "{search_keyword}"',
     ]
 
+    is_tiktok_clean = channel == "tiktok"
     overlays = []
     for idx in range(4):
-        ov_im = (Image.new("RGBA", (W, H), (0, 0, 0, 0)) if channel == "tiktok"
+        ov_im = (Image.new("RGBA", (W, H), (0, 0, 0, 0)) if is_tiktok_clean
                  else _make_scrim_and_overlay(badge, subtitles[idx], caption_lines[idx], frame_labels[idx]))
         ov_arr = np.asarray(ov_im, dtype=np.float32)
         overlays.append((ov_arr[:, :, :3], ov_arr[:, :, 3:4] / 255.0))
 
-    outro_rgb = _make_outro_frame(badge, product_name, search_keyword, is_recut=is_recut)
-
     scene_frames = int(SCENE_SEC * FPS)
     fade_frames = int(FADE_SEC * FPS)
-    outro_frames = int(OUTRO_SEC * FPS)
-    total_frames = 4 * scene_frames - 3 * fade_frames + outro_frames - fade_frames
+    if is_tiktok_clean:
+        # TikTok Clean Video Rule: 텍스트 엔드카드(Outro)도 완전 제거하여 처음부터 끝까지 100% 무자막 클린 영상 유지
+        outro_rgb = None
+        num_segments = 4
+        lengths = [scene_frames, scene_frames, scene_frames, scene_frames]
+    else:
+        outro_rgb = _make_outro_frame(badge, product_name, search_keyword, is_recut=is_recut)
+        outro_frames = int(OUTRO_SEC * FPS)
+        num_segments = 5
+        lengths = [scene_frames, scene_frames, scene_frames, scene_frames, outro_frames]
+
+    starts = [0]
+    for i in range(1, num_segments):
+        starts.append(starts[i - 1] + lengths[i - 1] - fade_frames)
+    total_frames = starts[-1] + lengths[-1]
     total_sec = total_frames / FPS
 
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
@@ -339,15 +351,10 @@ def render_look_video(look_id: str, output_path: Path, channel: str = "default")
             grain = np.repeat(np.repeat(grain, 2, axis=0), 2, axis=1)
             return np.clip(rgb + grain, 0.0, 255.0)
 
-        # Timeline segments: 4 scenes + 1 outro, overlapped by fade_frames
-        starts = [0]
-        lengths = [scene_frames, scene_frames, scene_frames, scene_frames, outro_frames]
-        for i in range(1, 5):
-            starts.append(starts[i - 1] + lengths[i - 1] - fade_frames)
-
+        # Timeline segments: 4 scenes (+ 1 outro on default channel), overlapped by fade_frames
         for f_idx in range(total_frames):
             active = []
-            for s_idx in range(5):
+            for s_idx in range(num_segments):
                 s_start = starts[s_idx]
                 s_end = s_start + lengths[s_idx]
                 if s_start <= f_idx < s_end:

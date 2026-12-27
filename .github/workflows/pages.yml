@@ -78,7 +78,7 @@ jobs:
           MAX_ARG="${{ github.event.inputs.max_posts || '1' }}"
           python scripts/sync_to_instagram.py --platform "$PLATFORM_ARG" --max-posts "$MAX_ARG" $LOOK_ARG
 
-      - name: Auto-Publish Approved 9:16 Videos (IG Reels, FB Reels, Threads, YouTube Shorts, TikTok)
+      - name: Auto-Publish Approved 9:16 Videos (IG Reels, FB Reels, Threads, YouTube Shorts — 4x/day)
         if: "github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'"
         env:
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
@@ -89,17 +89,40 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
-          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
-          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
-          SKIP_TIKTOK: "true"
           BOSCONO_LOOK_BASE_URL: "https://www.boscono-look.art"
         run: |
           LOOK_ARG=""
           if [ -n "${{ github.event.inputs.look_id }}" ]; then
             LOOK_ARG="--look-id ${{ github.event.inputs.look_id }}"
           fi
-          python scripts/sync_video_channels.py --max-posts 1 $LOOK_ARG
+          python scripts/sync_video_channels.py --channel non_tiktok --max-posts 1 $LOOK_ARG
+
+      - name: Auto-Publish 1 Clean Video Per Day to TikTok (18:17 KST Daily Schedule, Manual Dispatch, or [run-tiktok] Commit)
+        if: "github.event.schedule == '17 9 * * *' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-tiktok]')"
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_ROTATED_TOKEN_FILE: "/tmp/tiktok_new_refresh_token.txt"
+          GH_TOKEN: ${{ secrets.GH_PAT_FOR_SECRETS }}
+          BOSCONO_LOOK_BASE_URL: "https://www.boscono-look.art"
+        run: |
+          # Prevent duplicate TikTok upload within the same KST calendar day (unless a specific look_id is forced via workflow_dispatch)
+          TODAY_KST=$(TZ=Asia/Seoul date +%Y-%m-%d)
+          ALREADY_TODAY=$(python -c "import json; from datetime import datetime, timezone, timedelta; kst=timezone(timedelta(hours=9)); d=json.load(open('data/looks.json')); print('yes' if any((x.get('video_sync',{}).get('channels',{}).get('tiktok',{}).get('synced_at') or '') and (x['video_sync']['channels']['tiktok'].get('media_id') != 'clean_verified_bosconolook') and datetime.fromisoformat(x['video_sync']['channels']['tiktok']['synced_at']).astimezone(kst).strftime('%Y-%m-%d') == '$TODAY_KST' for x in d.get('looks',[])) else 'no')")
+          if [ "$ALREADY_TODAY" = "yes" ] && [ -z "${{ github.event.inputs.look_id }}" ]; then
+            echo "TikTok clean video already uploaded today ($TODAY_KST KST) — enforcing strict 1-per-day cap."
+            exit 0
+          fi
+          LOOK_ARG=""
+          if [ -n "${{ github.event.inputs.look_id }}" ]; then
+            LOOK_ARG="--look-id ${{ github.event.inputs.look_id }}"
+          fi
+          python scripts/sync_video_channels.py --channel tiktok --max-posts 1 $LOOK_ARG
+          if [ -s "/tmp/tiktok_new_refresh_token.txt" ] && [ -n "$GH_TOKEN" ]; then
+            gh secret set TIKTOK_REFRESH_TOKEN --repo "${{ github.repository }}" < /tmp/tiktok_new_refresh_token.txt && echo "Updated rotated TIKTOK_REFRESH_TOKEN secret" || echo "::warning::Could not auto-save rotated TIKTOK_REFRESH_TOKEN"
+          fi
+          rm -f /tmp/tiktok_new_refresh_token.txt
 
       - name: Commit Synced State back to data/looks.json
         if: always()

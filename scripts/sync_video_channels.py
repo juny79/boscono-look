@@ -282,6 +282,41 @@ def publish_youtube_shorts(
     }
 
 
+def build_tiktok_caption(item: dict) -> str:
+    """TikTok 전용 캡션 생성 (클린 영상에는 자막이 없으므로 훅·문법·상품명·AI 안내·해시태그를 캡션으로 전달)."""
+    is_recut = _is_reinterpretation_item(item)
+    ai_gen = bool(item.get("ai_generated") or is_recut)
+    product_name = item.get("product_name", "BOSCONO ARCHIVE")
+    search_kw = re.sub(r"^\s*\[[^\]]+\]\s*", "", product_name).strip() or product_name
+    headline = (item.get("headline") or "").replace("\n", " ").strip()
+    g_code = item.get("grammar_code", "G01")
+    ko_label = item.get("ko_label", "")
+    cut_label = item.get("cut_label", "")
+
+    edition_tag = (
+        "✦ [FLAGSHIP RE-CUT | 아방가르드 파격 재해석 · AI 생성]"
+        if is_recut
+        else ("▪ [ORIGINAL ARCHIVE | 공식몰 원작 실루엣 · AI 가상모델]" if ai_gen else "▪ [ORIGINAL ARCHIVE | 공식몰 원작 실루엣]")
+    )
+    ai_note = (
+        f"※ 보스코노 공식몰 원작({product_name})을 아방가르드 조형 정신으로 재해석한 AI 생성 비주얼입니다. 실제 판매 원작 디테일은 공식몰에서 확인하세요."
+        if is_recut
+        else (
+            f"※ 보스코노 공식몰 실제 판매 상품({product_name})을 바탕으로 제작한 AI 가상 모델 착용 영상입니다."
+            if ai_gen
+            else f"※ 보스코노 공식몰 실제 판매 상품({product_name}) 아카이브 영상입니다."
+        )
+    )
+    lines = [
+        headline,
+        edition_tag,
+        f'BOSCONO LOOK — {g_code} {ko_label} ({cut_label}) | 보스코노 몰(boscono.co.kr) 검색: "{search_kw}"',
+        ai_note,
+        "#bosconolook #보스코노룩 #보스코노 #아방가르드패션 #여성의류 #yohjiyamamoto #avantgardefashion",
+    ]
+    return "\n".join(x for x in lines if x)
+
+
 def publish_tiktok_inbox(
     item: dict,
     local_mp4: Path,
@@ -290,12 +325,13 @@ def publish_tiktok_inbox(
     refresh_token: str,
     dry_run: bool = False,
 ) -> dict:
+    caption = build_tiktok_caption(item)
     if not (client_key and client_secret and refresh_token):
-        return {"channel": "tiktok", "mode": "SKIPPED_NO_SECRET", "look_id": item["id"]}
+        return {"channel": "tiktok", "mode": "SKIPPED_NO_SECRET", "look_id": item["id"], "caption": caption}
     if dry_run:
-        return {"channel": "tiktok", "mode": "DRY_RUN", "look_id": item["id"], "file": str(local_mp4)}
+        return {"channel": "tiktok", "mode": "DRY_RUN", "look_id": item["id"], "file": str(local_mp4), "caption": caption}
 
-    # 1. Refresh TikTok Access Token
+    # 1. Refresh TikTok Access Token (and capture rotated refresh_token if issued!)
     tok_req = Request(
         "https://open.tiktokapis.com/v2/oauth/token/",
         data=urlencode(
@@ -309,7 +345,14 @@ def publish_tiktok_inbox(
         method="POST",
         headers={"Content-Type": "application/x-www-form-urlencoded"},
     )
-    access_token = _http_json(tok_req)["access_token"]
+    tok_resp = _http_json(tok_req)
+    if "access_token" not in tok_resp:
+        raise RuntimeError(f"TikTok 토큰 갱신 실패: {tok_resp}")
+    access_token = tok_resp["access_token"]
+    new_refresh_token = (tok_resp.get("refresh_token") or "").strip()
+    rotated_file = os.environ.get("TIKTOK_ROTATED_TOKEN_FILE", "").strip()
+    if new_refresh_token and new_refresh_token != refresh_token and rotated_file:
+        Path(rotated_file).write_text(new_refresh_token, encoding="utf-8")
 
     # 2. Init Inbox Draft Video Upload
     video_bytes = local_mp4.read_bytes()
@@ -355,11 +398,14 @@ def publish_tiktok_inbox(
         body = exc.read().decode("utf-8", "ignore")
         raise RuntimeError(f"TikTok upload PUT HTTP {exc.code}: {body}") from exc
 
+    print(f"\n[TIKTOK CAPTION FOR {item['id']} — 복사하여 TikTok 초안 게시 시 붙여넣고 AI 생성 표시를 켜세요]\n{caption}\n")
     return {
         "channel": "tiktok",
         "mode": "PUBLISHED_INBOX",
         "look_id": item["id"],
         "media_id": publish_id,
+        "caption": caption,
+        "token_rotated": bool(new_refresh_token and new_refresh_token != refresh_token),
     }
 
 
@@ -380,6 +426,7 @@ def tiktok_clean_video_path(item: dict) -> str | None:
 def main():
     parser = argparse.ArgumentParser(description="Approval-gated 5-channel video auto-publisher for boscono-look")
     parser.add_argument("--look-id", type=str, default="", help="특정 look id만 지정 발행")
+    parser.add_argument("--channel", type=str, default="all", choices=["all", "non_tiktok", "tiktok"], help="발행 대상 채널 필터")
     parser.add_argument("--max-posts", type=int, default=1, help="채널별 최대 발행 건수 (기본 1)")
     parser.add_argument("--dry-run", action="store_true", help="실제 API 호출 없이 검증 출력")
     args = parser.parse_args()
@@ -407,17 +454,19 @@ def main():
     approved_all = [
         it for it in looks
         if it.get("video_sync", {}).get("approved", False)
-        and it.get("video_sync", {}).get("video_path")
+        and (it.get("video_sync", {}).get("video_path") or tiktok_clean_video_path(it))
         and (not args.look_id or it.get("id") == args.look_id)
     ]
 
-    channel_specs = [
-        ("ig_reels", lambda it, vurl, lmp4: publish_ig_reels(it, vurl, ig_account_id, meta_token, args.dry_run)),
-        ("fb_reels", lambda it, vurl, lmp4: publish_fb_reels(it, vurl, fb_page_id, meta_token, args.dry_run)),
-        ("threads_video", lambda it, vurl, lmp4: publish_threads_video(it, vurl, threads_uid, threads_token, args.dry_run)),
-        ("youtube_shorts", lambda it, vurl, lmp4: publish_youtube_shorts(it, lmp4, yt_cid, yt_csec, yt_rtok, args.dry_run)),
-    ]
-    if not skip_tiktok:
+    channel_specs = []
+    if args.channel in ("all", "non_tiktok"):
+        channel_specs.extend([
+            ("ig_reels", lambda it, vurl, lmp4: publish_ig_reels(it, vurl, ig_account_id, meta_token, args.dry_run)),
+            ("fb_reels", lambda it, vurl, lmp4: publish_fb_reels(it, vurl, fb_page_id, meta_token, args.dry_run)),
+            ("threads_video", lambda it, vurl, lmp4: publish_threads_video(it, vurl, threads_uid, threads_token, args.dry_run)),
+            ("youtube_shorts", lambda it, vurl, lmp4: publish_youtube_shorts(it, lmp4, yt_cid, yt_csec, yt_rtok, args.dry_run)),
+        ])
+    if args.channel in ("all", "tiktok") and not skip_tiktok:
         channel_specs.append(
             ("tiktok", lambda it, vurl, lmp4: publish_tiktok_inbox(it, lmp4, tt_key, tt_sec, tt_rtok, args.dry_run))
         )
@@ -431,7 +480,7 @@ def main():
         ]
         batch = candidates if args.look_id else candidates[: args.max_posts]
         for item in batch:
-            rel_video = item["video_sync"]["video_path"].lstrip("/")
+            rel_video = (item["video_sync"].get("video_path") or "").lstrip("/")
             if ch_name == "tiktok":
                 clean_rel = tiktok_clean_video_path(item)
                 if not clean_rel:
@@ -439,6 +488,8 @@ def main():
                     print(f"::warning title=video-tiktok::{item['id']} -> TikTok 클린 영상이 없어 건너뜀 (텍스트 영상 대체 금지)")
                     continue
                 rel_video = clean_rel
+            elif not rel_video:
+                continue
             local_mp4 = REPO_ROOT / rel_video
             video_url = f"{PUBLIC_SITE_BASE}/{rel_video}"
             ch_state = item["video_sync"]["channels"][ch_name]
