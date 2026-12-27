@@ -363,6 +363,20 @@ def publish_tiktok_inbox(
     }
 
 
+
+def tiktok_clean_video_path(item: dict) -> str | None:
+    """TikTok 전용 클린 영상 경로. 없으면 일반 텍스트 영상으로 대체하지 않는다."""
+    video_sync = item.get("video_sync", {})
+    explicit = (video_sync.get("tiktok_video_path") or "").strip()
+    if explicit:
+        return explicit.lstrip("/")
+    look_id = item.get("id")
+    if look_id:
+        candidate = f"assets/videos/tiktok/{look_id}.mp4"
+        if (REPO_ROOT / candidate).exists():
+            return candidate
+    return None
+
 def main():
     parser = argparse.ArgumentParser(description="Approval-gated 5-channel video auto-publisher for boscono-look")
     parser.add_argument("--look-id", type=str, default="", help="특정 look id만 지정 발행")
@@ -418,6 +432,13 @@ def main():
         batch = candidates if args.look_id else candidates[: args.max_posts]
         for item in batch:
             rel_video = item["video_sync"]["video_path"].lstrip("/")
+            if ch_name == "tiktok":
+                clean_rel = tiktok_clean_video_path(item)
+                if not clean_rel:
+                    results.append({"channel": ch_name, "mode": "SKIPPED_NO_CLEAN_VIDEO", "look_id": item["id"]})
+                    print(f"::warning title=video-tiktok::{item['id']} -> TikTok 클린 영상이 없어 건너뜀 (텍스트 영상 대체 금지)")
+                    continue
+                rel_video = clean_rel
             local_mp4 = REPO_ROOT / rel_video
             video_url = f"{PUBLIC_SITE_BASE}/{rel_video}"
             ch_state = item["video_sync"]["channels"][ch_name]

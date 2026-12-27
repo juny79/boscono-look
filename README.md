@@ -34,3 +34,15 @@ GitHub 리포지토리(`juny79/boscono-look`)의 **Settings → Secrets and vari
 2. **GitHub 웹 또는 Git 직접 업로드:**
    - `assets/` 폴더에 새 이미지 업로드 → `data/looks.json`의 `"looks"` 배열 끝에 새 항목 추가(`"synced": false`) → `main` 브랜치 커밋/푸시.
    - `.github/workflows/pages.yml`이 자동으로 ① GitHub Pages 배포 → ② `scripts/sync_to_instagram.py` 실행하여 `@boscono_look` 피드 업로드 → ③ 중복 방지를 위해 `"synced": true` 자동 기록.
+
+
+---
+
+## TikTok 전용 클린 영상 규칙
+
+TikTok은 상단 검색창과 하단 계정명·캡션·AI 라벨, 우측 액션 버튼이 영상 위에 겹칩니다. 영상 안 텍스트를 다른 위치로 옮기면 상품을 가리므로, TikTok에는 **영상 내 텍스트가 없는 클린 버전**만 배포합니다.
+
+- 생성: `python scripts/generate_reel_video.py --look-id <look_id> --channel tiktok --output assets/videos/tiktok/<look_id>.mp4`
+- 클린 버전은 원본 이미지를 자르지 않고 전체 실루엣을 보여주며, 위아래는 흐린 배경으로 채워 TikTok UI가 상품이 아닌 배경 위에 겹치게 합니다.
+- 훅·상품명·해시태그는 영상 자막이 아니라 TikTok 캡션으로 전달하고, AI 생성 콘텐츠 표시를 켭니다.
+- `scripts/sync_video_channels.py`는 `video_sync.tiktok_video_path` 또는 `assets/videos/tiktok/<look_id>.mp4`가 있을 때만 TikTok으로 보내며, 없으면 일반 텍스트 영상으로 대체하지 않고 건너뜁니다.

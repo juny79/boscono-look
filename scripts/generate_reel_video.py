@@ -17,7 +17,7 @@ from pathlib import Path
 
 import imageio_ffmpeg
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 LOOKS_JSON_PATH = REPO_ROOT / "data" / "looks.json"
@@ -48,16 +48,29 @@ def _find_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
     return ImageFont.load_default()
 
 
-def _prep_image_cover(img_path: Path, scale: float = 1.16) -> Image.Image:
-    """이미지를 9:16 캔버스(1080x1920) * scale 크기로 빈틈없이 채워 리사이즈한다."""
+def _prep_image_cover(img_path: Path, scale: float = 1.16, channel: str = "default") -> Image.Image:
+    """채널별 9:16 캔버스 준비.
+
+    TikTok은 상단 검색창과 하단 계정명·캡션·AI 라벨, 우측 액션 버튼이
+    영상 위에 겹친다. 텍스트를 옮기면 상품을 가리므로 TikTok 전용 클린
+    버전은 원본 전체를 자르지 않고 보여주고 위아래를 흐린 배경으로 채운다.
+    """
     im = Image.open(img_path).convert("RGB")
     tw, th = int(W * scale), int(H * scale)
-    iw, ih = im.size
-    ratio = max(tw / iw, th / ih)
-    nw, nh = int(iw * ratio), int(ih * ratio)
+    if channel == "tiktok":
+        ratio = max(tw / im.width, th / im.height)
+        bg = im.resize((int(im.width * ratio), int(im.height * ratio)), Image.Resampling.LANCZOS)
+        left, top = (bg.width - tw) // 2, (bg.height - th) // 2
+        bg = bg.crop((left, top, left + tw, top + th)).filter(ImageFilter.GaussianBlur(45))
+        max_h = int(th * 0.72)
+        r = min(tw / im.width, max_h / im.height)
+        fg = im.resize((int(im.width * r), int(im.height * r)), Image.Resampling.LANCZOS)
+        bg.paste(fg, ((tw - fg.width) // 2, int(th * 0.13)))
+        return bg
+    ratio = max(tw / im.width, th / im.height)
+    nw, nh = int(im.width * ratio), int(im.height * ratio)
     im = im.resize((nw, nh), Image.Resampling.LANCZOS)
-    left = (nw - tw) // 2
-    top = (nh - th) // 2
+    left, top = (nw - tw) // 2, (nh - th) // 2
     return im.crop((left, top, left + tw, top + th))
 
 
@@ -222,7 +235,7 @@ def _generate_dark_ambient_wav(wav_path: Path, duration_sec: float, sr: int = 44
         wf.writeframes(pcm.tobytes())
 
 
-def render_look_video(look_id: str, output_path: Path) -> dict:
+def render_look_video(look_id: str, output_path: Path, channel: str = "default") -> dict:
     payload = json.loads(LOOKS_JSON_PATH.read_text(encoding="utf-8"))
     item = next((x for x in payload.get("looks", []) if x.get("id") == look_id), None)
     if not item:
@@ -251,7 +264,7 @@ def render_look_video(look_id: str, output_path: Path) -> dict:
     search_keyword = re.sub(r"^\s*\[[^\]]+\]\s*", "", product_name).strip() or product_name
     spec = item.get("spec", "").split("·")[0].strip()
 
-    prepared = [_prep_image_cover(p, scale=1.18) for p in img_paths]
+    prepared = [_prep_image_cover(p, scale=1.18, channel=channel) for p in img_paths]
     modes = ["zoom_in", "pan_right", "zoom_out", "macro_in"]
     frame_labels = ["CUT 01 / 04", "CUT 02 / 04", "CUT 03 / 04", "CUT 04 / 04"]
     subtitles = [
@@ -269,7 +282,8 @@ def render_look_video(look_id: str, output_path: Path) -> dict:
 
     overlays = []
     for idx in range(4):
-        ov_im = _make_scrim_and_overlay(badge, subtitles[idx], caption_lines[idx], frame_labels[idx])
+        ov_im = (Image.new("RGBA", (W, H), (0, 0, 0, 0)) if channel == "tiktok"
+                 else _make_scrim_and_overlay(badge, subtitles[idx], caption_lines[idx], frame_labels[idx]))
         ov_arr = np.asarray(ov_im, dtype=np.float32)
         overlays.append((ov_arr[:, :, :3], ov_arr[:, :, 3:4] / 255.0))
 
@@ -374,8 +388,10 @@ def main():
     parser = argparse.ArgumentParser(description="Generate 9:16 avant-garde lookbook MP4 from boscono-look 4-frame carousel")
     parser.add_argument("--look-id", required=True, help="대상 look id (예: g01-7378)")
     parser.add_argument("--output", required=True, help="출력 MP4 파일 경로")
+    parser.add_argument("--channel", choices=["default", "tiktok"], default="default",
+                        help="tiktok이면 영상 내 텍스트 없는 클린 버전으로 렌더링")
     args = parser.parse_args()
-    info = render_look_video(args.look_id, Path(args.output))
+    info = render_look_video(args.look_id, Path(args.output), channel=args.channel)
     print(json.dumps(info, ensure_ascii=False, indent=2))
 
 
