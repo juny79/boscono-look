@@ -2673,7 +2673,7 @@
       "ai_generated": true,
       "edition_type": "ORIGINAL_ARCHIVE",
       "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣",
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "BOSCONO SELECT",
       "status_badge": "BOSCONO · NEW DROP",
       "issue": "ISSUE 01",
@@ -2751,6 +2751,97 @@
         "approved": true,
         "digest": "be16f94866302bb5e6e52381a34ff673ca57ef609d348a8559cd5e86d2f9cdb9",
         "approved_at": "2026-12-27T23:58:52.699792+00:00"
+      }
+    },
+    {
+      "id": "g05-7720-k",
+      "grammar_code": "G05",
+      "room_piece_no": 8,
+      "cut_no": "36",
+      "display_badge": "G05 · CROP #08",
+      "is_flagship": false,
+      "is_reinterpretation": false,
+      "ai_generated": true,
+      "edition_type": "ORIGINAL_ARCHIVE",
+      "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣",
+      "is_latest_drop": true,
+      "label_line": "B-LABEL",
+      "status_badge": "B-LABEL · NEW DROP",
+      "issue": "ISSUE 01",
+      "cut_label": "CROP",
+      "ko_label": "절단",
+      "headline": "크링클의 은은한 광택을 61cm에서 조여,\n세련된 검은 볼륨을 세운다.",
+      "avantgarde_thesis": "은은한 광택이 감도는 내추럴 크링클 나일론 안에 2온스 충전재의 가벼운 온기를 가두었다. 잔셔링이 잡힌 하이넥을 끝까지 올리거나 와이드 카라로 열어젖히고, 양옆 스트링을 당겨 봉긋한 볼륨을 조형하는 순간 3:7의 절제된 도시적 비례가 완성된다.",
+      "note": "내추럴 크링클 텍스처 나일론 100% 겉감과 2온스 하스솜 충전재, 상단 셔링 하이넥 & 오픈 라펠 투웨이 칼라, 수직-사선 단차 웰트 포켓과 양옆 메탈 팁 밑단 스트링 조절 디테일. 보스코노 B라벨 원작을 바탕으로 한국 아이돌 비주얼 AI 가상 모델이 착용한 4컷 아카이브 룩북입니다.",
+      "product_no": 7720,
+      "product_name": "[B라벨] 솔로점퍼자켓",
+      "spec": "B라벨 국내제작 · 총장 61cm · 어깨 40cm · 가슴단면 56cm · 소매 57cm · 암홀 27cm · FREE(55~77) · 나일론 100% (2온스 하스솜 충전재) · 블랙/브라운",
+      "image": "assets/g05-7720k-b-solo-jumper-01.jpg",
+      "carousel_images": [
+        "assets/g05-7720k-b-solo-jumper-01.jpg",
+        "assets/g05-7720k-b-solo-jumper-02.jpg",
+        "assets/g05-7720k-b-solo-jumper-03.jpg",
+        "assets/g05-7720k-b-solo-jumper-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%EC%86%94%EB%A1%9C%EC%A0%90%ED%8D%BC%EC%9E%90%EC%BC%93/7720/?utm_source=look&utm_medium=editorial&utm_campaign=b_label_solo_jumper_idol&utm_content=g05-crop-08-7720k",
+      "cta_word": "B-Label",
+      "slash_accent": false,
+      "reverse_layout": false,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false,
+        "fb_post_id": null,
+        "synced_at": null
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
+      },
+      "video_sync": {
+        "approved": true,
+        "approved_at": "2026-12-28T05:00:30+00:00",
+        "video_path": "",
+        "tiktok_video_path": "assets/videos/tiktok/g05-7720-k.mp4",
+        "channels": {
+          "ig_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "fb_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "threads_video": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "youtube_shorts": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "tiktok": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          }
+        }
+      },
+      "publish_approval": {
+        "approved": true,
+        "digest": "37e5ffa0fb6b9ba7a83875ba341c9f7e4513f83ced71e7ee18c4b67943840e69",
+        "approved_at": "2026-12-28T05:01:27.014920+00:00"
       }
     }
   ]
