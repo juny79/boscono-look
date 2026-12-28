@@ -5,7 +5,12 @@ on:
     branches: [main]
   schedule:
     # 4시간 간격, 하루 4편 — 정각(:00) GitHub 부하 누락 방지를 위해 17분 오프피크 실행 (10:17 / 14:17 / 18:17 / 22:17 KST)
-    - cron: "17 1,5,9,13 * * *"
+    - cron: "17 1 * * *"
+    - cron: "0 3 * * *"    # 12:00 KST — TikTok 클린 영상 1/2
+    - cron: "17 5 * * *"
+    - cron: "17 9 * * *"
+    - cron: "0 11 * * *"   # 20:00 KST — TikTok 클린 영상 2/2
+    - cron: "17 13 * * *"
   workflow_dispatch:
     inputs:
       look_id:
@@ -62,6 +67,7 @@ jobs:
           python-version: "3.11"
 
       - name: Auto-Publish New Look Images to Instagram, Facebook Page & Threads
+        if: "github.event.schedule != '0 3 * * *' && github.event.schedule != '0 11 * * *'"
         env:
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
@@ -79,7 +85,7 @@ jobs:
           python scripts/sync_to_instagram.py --platform "$PLATFORM_ARG" --max-posts "$MAX_ARG" $LOOK_ARG
 
       - name: Auto-Publish Approved 9:16 Videos (IG Reels, FB Reels, Threads, YouTube Shorts — 4x/day)
-        if: "github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'"
+        if: "github.event.schedule == '17 1 * * *' || github.event.schedule == '17 5 * * *' || github.event.schedule == '17 9 * * *' || github.event.schedule == '17 13 * * *' || github.event_name == 'workflow_dispatch'"
         env:
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
@@ -97,8 +103,8 @@ jobs:
           fi
           python scripts/sync_video_channels.py --channel non_tiktok --max-posts 1 $LOOK_ARG
 
-      - name: Auto-Publish 1 Clean Video Per Day to TikTok (18:17 KST Daily Schedule, Manual Dispatch, or [run-tiktok] Commit)
-        if: "github.event.schedule == '17 9 * * *' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-tiktok]')"
+      - name: Auto-Publish Clean Videos to TikTok Twice Daily (12:00 & 20:00 KST, Manual Dispatch, or [run-tiktok] Commit)
+        if: "github.event.schedule == '0 3 * * *' || github.event.schedule == '0 11 * * *' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-tiktok]')"
         env:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
@@ -107,11 +113,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_PAT_FOR_SECRETS }}
           BOSCONO_LOOK_BASE_URL: "https://www.boscono-look.art"
         run: |
-          # Prevent duplicate TikTok upload within the same KST calendar day (unless a specific look_id is forced via workflow_dispatch)
+          # TikTok 하루 2개 상한 (12:00·20:00 KST). 특정 look_id 강제 실행 시 제외
           TODAY_KST=$(TZ=Asia/Seoul date +%Y-%m-%d)
-          ALREADY_TODAY=$(python -c "import json; from datetime import datetime, timezone, timedelta; kst=timezone(timedelta(hours=9)); d=json.load(open('data/looks.json')); print('yes' if any((x.get('video_sync',{}).get('channels',{}).get('tiktok',{}).get('synced_at') or '') and (x['video_sync']['channels']['tiktok'].get('media_id') != 'clean_verified_bosconolook') and datetime.fromisoformat(x['video_sync']['channels']['tiktok']['synced_at']).astimezone(kst).strftime('%Y-%m-%d') == '$TODAY_KST' for x in d.get('looks',[])) else 'no')")
-          if [ "$ALREADY_TODAY" = "yes" ] && [ -z "${{ github.event.inputs.look_id }}" ]; then
-            echo "TikTok clean video already uploaded today ($TODAY_KST KST) — enforcing strict 1-per-day cap."
+          COUNT_TODAY=$(python -c "import json; from datetime import datetime, timezone, timedelta; kst=timezone(timedelta(hours=9)); d=json.load(open('data/looks.json')); print(sum(1 for x in d.get('looks',[]) if (x.get('video_sync',{}).get('channels',{}).get('tiktok',{}).get('synced_at') or '') and (x['video_sync']['channels']['tiktok'].get('media_id') != 'clean_verified_bosconolook') and datetime.fromisoformat(x['video_sync']['channels']['tiktok']['synced_at']).astimezone(kst).strftime('%Y-%m-%d') == '$TODAY_KST'))")
+          if [ "$COUNT_TODAY" -ge 2 ] && [ -z "${{ github.event.inputs.look_id }}" ]; then
+            echo "TikTok clean videos already uploaded $COUNT_TODAY today ($TODAY_KST KST) — enforcing 2-per-day cap."
             exit 0
           fi
           LOOK_ARG=""
