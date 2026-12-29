@@ -2855,7 +2855,7 @@
       "ai_generated": true,
       "edition_type": "FLAGSHIP_RECUT",
       "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석",
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "BOSCONO · YOHJI WING RE-CUT",
       "status_badge": "FLAGSHIP RE-CUT",
       "issue": "ISSUE 01",
@@ -2933,6 +2933,97 @@
         "approved": true,
         "digest": "9be5c4e923415cd29f129b1037378d56d4d5d3e4fb3659e15417cdf81c65ee56",
         "approved_at": "2026-12-28T06:35:39.886287+00:00"
+      }
+    },
+    {
+      "id": "g06-7664-x",
+      "grammar_code": "G06",
+      "room_piece_no": 5,
+      "cut_no": "38",
+      "display_badge": "G06 · ALLEY #05",
+      "is_flagship": false,
+      "is_reinterpretation": true,
+      "ai_generated": true,
+      "edition_type": "FLAGSHIP_RECUT",
+      "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석",
+      "is_latest_drop": true,
+      "label_line": "BOSCONO · YOHJI SAIL RE-CUT",
+      "status_badge": "FLAGSHIP RE-CUT",
+      "issue": "ISSUE 01",
+      "cut_label": "ALLEY",
+      "ko_label": "골목",
+      "headline": "허리의 핀턱이 어둠을 조이고,\n40cm의 검은 돛이 골목의 바람을 펼친다.",
+      "avantgarde_thesis": "단추 하나 없이 열린 V넥 아래로 수직의 핀턱 능선들이 몸통을 단단히 집어 올리고, 그 바깥으로 풀려난 광활한 가오리 소매가 팔을 드는 순간 검은 돛처럼 공간을 점유한다. 조임과 팽창이 한 벌의 66cm 셔츠 안에서 충돌할 때 골목의 공기는 조형이 된다.",
+      "note": "원작 핀턱플리츠가오리셔츠(#7664)의 총장 66cm·암홀 40cm 오버핏 가오리 비례, 은은한 샤틴 광택의 제트블랙 원단, 노버튼 오픈 포인티드 V넥 칼라, 프론트 수직 핀턱 주름, 아치형 백 요크와 옆선 라운드 트임의 디자인 의도를 온전히 보존하면서, 요지 야마모토 Femme 스타일의 비대칭 배트윙 세일(Sail) 캐노피·3D 아코디언 오리가미 핀턱 능선·등판 캔틸레버 아치 스톰 요크 & 박스 플리츠·메탈릭 퓨터 벌룬 하카마 팬츠로 재해석했다. AI로 제작한 재해석 이미지이며 실제 판매 상품과 다릅니다.",
+      "product_no": 7664,
+      "product_name": "핀턱플리츠가오리셔츠",
+      "spec": "원작 기준 국내제작 · 총장 66cm · 가슴단면 68cm · 화장(가오리라인) 67cm · 암홀 40cm · FREE(55~77) · 폴리에스테르 100% (은은한 샤틴 광택) · 블랙",
+      "image": "assets/g06-7664x-yohji-pintuck-01.jpg",
+      "carousel_images": [
+        "assets/g06-7664x-yohji-pintuck-01.jpg",
+        "assets/g06-7664x-yohji-pintuck-02.jpg",
+        "assets/g06-7664x-yohji-pintuck-03.jpg",
+        "assets/g06-7664x-yohji-pintuck-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/%ED%95%80%ED%84%B1%ED%94%8C%EB%A6%AC%EC%B8%A0%EA%B0%80%EC%98%A4%EB%A6%AC%EC%85%94%EC%B8%A0/7664/?utm_source=look&utm_medium=editorial&utm_campaign=yohji_pintuck_sail_recut&utm_content=g06-alley-05-7664x",
+      "cta_word": "Yohji Sail Re-Cut",
+      "slash_accent": true,
+      "reverse_layout": false,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false,
+        "fb_post_id": null,
+        "synced_at": null
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
+      },
+      "video_sync": {
+        "approved": true,
+        "approved_at": "2026-12-29T03:59:30+00:00",
+        "video_path": "",
+        "tiktok_video_path": "assets/videos/tiktok/g06-7664-x.mp4",
+        "channels": {
+          "ig_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "fb_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "threads_video": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "youtube_shorts": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "tiktok": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          }
+        }
+      },
+      "publish_approval": {
+        "approved": true,
+        "digest": "236132adae2f192cf104daf98961b90e3b1e751df960af10d71eb17b4a964266",
+        "approved_at": "2026-12-29T04:00:55.804629+00:00"
       }
     }
   ]
