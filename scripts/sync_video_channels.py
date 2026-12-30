@@ -282,39 +282,82 @@ def publish_youtube_shorts(
     }
 
 
-def build_tiktok_caption(item: dict) -> str:
-    """TikTok 전용 캡션 생성 (클린 영상에는 자막이 없으므로 훅·문법·상품명·AI 안내·해시태그를 캡션으로 전달)."""
-    is_recut = _is_reinterpretation_item(item)
-    ai_gen = bool(item.get("ai_generated") or is_recut)
-    product_name = item.get("product_name", "BOSCONO ARCHIVE")
-    search_kw = re.sub(r"^\s*\[[^\]]+\]\s*", "", product_name).strip() or product_name
-    headline = (item.get("headline") or "").replace("\n", " ").strip()
-    g_code = item.get("grammar_code", "G01")
-    ko_label = item.get("ko_label", "")
-    cut_label = item.get("cut_label", "")
+_GRAMMAR_ORDINALS_KO = {
+    "G01": ("첫 번째", "COLUMN", "기둥"),
+    "G02": ("두 번째", "DELAY", "지연"),
+    "G03": ("세 번째", "DROP", "낙하"),
+    "G04": ("네 번째", "AFTERIMAGE", "잔향"),
+    "G05": ("다섯 번째", "CROP", "절단"),
+    "G06": ("여섯 번째", "ALLEY", "골목"),
+    "G07": ("일곱 번째", "NOIR", "종결"),
+    "G08": ("여덟 번째", "DRAWING", "도면"),
+}
 
-    edition_tag = (
-        "✦ [FLAGSHIP RE-CUT | 아방가르드 파격 재해석 · AI 생성]"
-        if is_recut
-        else ("▪ [ORIGINAL ARCHIVE | 공식몰 원작 실루엣 · AI 가상모델]" if ai_gen else "▪ [ORIGINAL ARCHIVE | 공식몰 원작 실루엣]")
-    )
-    ai_note = (
-        f"※ 보스코노 공식몰 원작({product_name})을 아방가르드 조형 정신으로 재해석한 AI 생성 비주얼입니다. 실제 판매 원작 디테일은 공식몰에서 확인하세요."
-        if is_recut
-        else (
-            f"※ 보스코노 공식몰 실제 판매 상품({product_name})을 바탕으로 제작한 AI 가상 모델 착용 영상입니다."
-            if ai_gen
-            else f"※ 보스코노 공식몰 실제 판매 상품({product_name}) 아카이브 영상입니다."
-        )
-    )
-    lines = [
+
+def _infer_tiktok_item_tags(product_name: str, is_recut: bool) -> list[str]:
+    clean = re.sub(r"^\s*\[[^\]]+\]\s*", "", product_name).strip()
+    if "패딩" in clean:
+        cat_tags = ["#롱패딩" if "롱" in clean else "#패딩자켓", "#겨울아우터"]
+    elif "코트" in clean:
+        cat_tags = ["#롱코트" if "롱" in clean else "#울코트", "#겨울코트"]
+    elif "점퍼" in clean:
+        cat_tags = ["#크롭자켓", "#패딩점퍼"]
+    elif "셔켓" in clean:
+        cat_tags = ["#크롭자켓", "#셔켓"]
+    elif "후드집업" in clean:
+        cat_tags = ["#후드집업", "#벌룬자켓"]
+    elif "자켓" in clean:
+        cat_tags = ["#롱자켓", "#아우터"] if "롱" in clean else ["#크롭자켓", "#울자켓"]
+    elif "원피스" in clean:
+        cat_tags = ["#롱원피스", "#블랙원피스"]
+    elif "스커트" in clean:
+        cat_tags = ["#롱스커트", "#스트링스커트"]
+    elif "팬츠" in clean or "배기" in clean:
+        cat_tags = ["#벌룬팬츠", "#와이드팬츠"]
+    elif "니트" in clean:
+        cat_tags = ["#터틀넥니트", "#겨울니트"]
+    elif "조끼" in clean:
+        cat_tags = ["#레이어드조끼", "#부클조끼"]
+    elif "셔츠" in clean or "티" in clean:
+        cat_tags = ["#가오리셔츠", "#플리츠셔츠"]
+    else:
+        cat_tags = ["#여성의류", "#디자이너브랜드"]
+    tail = "#해체주의패션" if is_recut else cat_tags[1]
+    return ["#보스코노룩", "#아방가르드패션", cat_tags[0], tail, "#다크미니멀"]
+
+
+def build_tiktok_caption(item: dict, next_item: dict | None = None) -> str:
+    """@bosconolook 기존 게시물(뮤즈 포맷)과 100% 일관된 간결한 5줄 TikTok 전용 캡션 생성."""
+    is_recut = _is_reinterpretation_item(item)
+    product_name = (item.get("product_name") or "BOSCONO ARCHIVE").strip()
+    headline = re.sub(r"\s+", " ", (item.get("headline") or "").strip())
+    if headline and headline[-1] not in ".!?":
+        headline += "."
+
+    g_code = (item.get("grammar_code") or "G01").upper()
+    ord_ko, def_en, def_ko = _GRAMMAR_ORDINALS_KO.get(g_code, ("첫 번째", "COLUMN", "기둥"))
+    cut_label = (item.get("cut_label") or def_en).upper()
+    ko_label = item.get("ko_label") or def_ko
+
+    piece_label = f"{product_name} (파격 재해석)" if is_recut else product_name
+    if next_item:
+        ng = (next_item.get("grammar_code") or "G01").upper()
+        _, _, n_ko_def = _GRAMMAR_ORDINALS_KO.get(ng, ("첫 번째", "COLUMN", "기둥"))
+        n_ko = next_item.get("ko_label") or n_ko_def
+        line3 = f"{piece_label} · 다음 문법은 {ng} {n_ko}입니다."
+    else:
+        line3 = f"{piece_label} · 보스코노 공식몰 아카이브."
+
+    ai_line = "AI로 재해석한 룩 영상입니다." if is_recut else "AI로 제작한 룩 영상입니다."
+    hashtags = " ".join(_infer_tiktok_item_tags(product_name, is_recut))
+
+    return "\n".join(x for x in [
         headline,
-        edition_tag,
-        f'BOSCONO LOOK — {g_code} {ko_label} ({cut_label}) | 보스코노 몰(boscono.co.kr) 검색: "{search_kw}"',
-        ai_note,
-        "#bosconolook #보스코노룩 #보스코노 #아방가르드패션 #여성의류 #yohjiyamamoto #avantgardefashion",
-    ]
-    return "\n".join(x for x in lines if x)
+        f"{g_code} {cut_label} · 보스코노 룩의 여덟 문법 중 {ord_ko}, {ko_label}.",
+        line3,
+        ai_line,
+        hashtags,
+    ] if x)
 
 
 def publish_tiktok_inbox(
@@ -324,8 +367,9 @@ def publish_tiktok_inbox(
     client_secret: str,
     refresh_token: str,
     dry_run: bool = False,
+    next_item: dict | None = None,
 ) -> dict:
-    caption = build_tiktok_caption(item)
+    caption = build_tiktok_caption(item, next_item=next_item)
     if not (client_key and client_secret and refresh_token):
         return {"channel": "tiktok", "mode": "SKIPPED_NO_SECRET", "look_id": item["id"], "caption": caption}
     if dry_run:
@@ -461,14 +505,14 @@ def main():
     channel_specs = []
     if args.channel in ("all", "non_tiktok"):
         channel_specs.extend([
-            ("ig_reels", lambda it, vurl, lmp4: publish_ig_reels(it, vurl, ig_account_id, meta_token, args.dry_run)),
-            ("fb_reels", lambda it, vurl, lmp4: publish_fb_reels(it, vurl, fb_page_id, meta_token, args.dry_run)),
-            ("threads_video", lambda it, vurl, lmp4: publish_threads_video(it, vurl, threads_uid, threads_token, args.dry_run)),
-            ("youtube_shorts", lambda it, vurl, lmp4: publish_youtube_shorts(it, lmp4, yt_cid, yt_csec, yt_rtok, args.dry_run)),
+            ("ig_reels", lambda it, vurl, lmp4, nxt=None: publish_ig_reels(it, vurl, ig_account_id, meta_token, args.dry_run)),
+            ("fb_reels", lambda it, vurl, lmp4, nxt=None: publish_fb_reels(it, vurl, fb_page_id, meta_token, args.dry_run)),
+            ("threads_video", lambda it, vurl, lmp4, nxt=None: publish_threads_video(it, vurl, threads_uid, threads_token, args.dry_run)),
+            ("youtube_shorts", lambda it, vurl, lmp4, nxt=None: publish_youtube_shorts(it, lmp4, yt_cid, yt_csec, yt_rtok, args.dry_run)),
         ])
     if args.channel in ("all", "tiktok") and not skip_tiktok:
         channel_specs.append(
-            ("tiktok", lambda it, vurl, lmp4: publish_tiktok_inbox(it, lmp4, tt_key, tt_sec, tt_rtok, args.dry_run))
+            ("tiktok", lambda it, vurl, lmp4, nxt=None: publish_tiktok_inbox(it, lmp4, tt_key, tt_sec, tt_rtok, args.dry_run, next_item=nxt))
         )
 
     for ch_name, fn in channel_specs:
@@ -479,7 +523,8 @@ def main():
             ).get("synced", False)
         ]
         batch = candidates if args.look_id else candidates[: args.max_posts]
-        for item in batch:
+        for idx, item in enumerate(batch):
+            nxt_item = candidates[idx + 1] if (idx + 1) < len(candidates) else None
             rel_video = (item["video_sync"].get("video_path") or "").lstrip("/")
             if ch_name == "tiktok":
                 clean_rel = tiktok_clean_video_path(item)
@@ -494,7 +539,7 @@ def main():
             video_url = f"{PUBLIC_SITE_BASE}/{rel_video}"
             ch_state = item["video_sync"]["channels"][ch_name]
             try:
-                res = fn(item, video_url, local_mp4)
+                res = fn(item, video_url, local_mp4, nxt_item)
                 results.append(res)
                 if res["mode"] in ("PUBLISHED", "PUBLISHED_INBOX"):
                     ch_state["synced"] = True
