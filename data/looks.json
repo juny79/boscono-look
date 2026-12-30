@@ -3062,21 +3062,21 @@
       "reverse_layout": true,
       "ig_sync": {
         "auto_post": true,
-        "synced": false,
-        "ig_media_id": null,
-        "synced_at": null
+        "synced": true,
+        "ig_media_id": "18037214633683151",
+        "synced_at": "2026-12-30T22:56:35.646235+00:00"
       },
       "fb_sync": {
         "auto_post": true,
-        "synced": false,
-        "fb_post_id": null,
-        "synced_at": null
+        "synced": true,
+        "fb_post_id": "1479344941931811_122115375087573874",
+        "synced_at": "2026-12-30T22:56:46.390455+00:00"
       },
       "threads_sync": {
         "auto_post": true,
-        "synced": false,
-        "threads_media_id": null,
-        "synced_at": null
+        "synced": true,
+        "threads_media_id": "18023099492743266",
+        "synced_at": "2026-12-30T22:57:17.112844+00:00"
       },
       "video_sync": {
         "approved": true,
