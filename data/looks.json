@@ -2946,7 +2946,7 @@
       "ai_generated": true,
       "edition_type": "FLAGSHIP_RECUT",
       "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석",
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "BOSCONO · YOHJI SAIL RE-CUT",
       "status_badge": "FLAGSHIP RE-CUT",
       "issue": "ISSUE 01",
@@ -3024,6 +3024,97 @@
         "approved": true,
         "digest": "236132adae2f192cf104daf98961b90e3b1e751df960af10d71eb17b4a964266",
         "approved_at": "2026-12-29T04:00:55.804629+00:00"
+      }
+    },
+    {
+      "id": "g07-7750-x",
+      "grammar_code": "G07",
+      "room_piece_no": 4,
+      "cut_no": "39",
+      "display_badge": "G07 · NOIR #04",
+      "is_flagship": false,
+      "is_reinterpretation": true,
+      "ai_generated": true,
+      "edition_type": "FLAGSHIP_RECUT",
+      "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석",
+      "is_latest_drop": true,
+      "label_line": "B-LABEL · YOHJI MONOLITH RE-CUT",
+      "status_badge": "FLAGSHIP RE-CUT",
+      "issue": "ISSUE 01",
+      "cut_label": "NOIR",
+      "ko_label": "종결",
+      "headline": "단추를 비운 먹빛 연기 위로,\n두 줄의 스톨이 어둠을 수직으로 닫는다.",
+      "avantgarde_thesis": "여밈 하나 없이 열려 있음에도 실루엣은 흔들리지 않는다. 거친 먹색 울 부클의 양감 한가운데를 매끈한 톤온톤 스톨 라펠이 바닥을 향해 수직으로 가르며 떨어지고, 걸음마다 흩날리는 검은 로브의 잔연(殘煙)이 모든 장식을 침묵시킨다.",
+      "note": "원작 [B라벨] 스모크로브코트(#7750 먹색)의 총장 110cm 노버튼 오픈 A라인 로브 비례, 울 50% 도톰한 파일 부클 텍스처, 매끈한 톤온톤 와이드 배색 숄카라, 하단이 입체 분리되는 대형 수직 웰트 포켓과 9부 소매의 디자인 의도를 온전히 보존하면서, 요지 야마모토 Femme 스타일의 아티장 핸드 시침 모나스틱 스톨 라펠·3D 캔틸레버 포켓 처마·등판 인버티드 오리가미 박스 플리츠·트레일링 블랙 로브 타이 & 다층 울 하카마 스커트-팬츠로 재해석했다. AI로 제작한 재해석 이미지이며 실제 판매 상품과 다릅니다.",
+      "product_no": 7750,
+      "product_name": "[B라벨] 스모크로브코트",
+      "spec": "원작 기준 B라벨 국내제작 · 총장 110cm · 어깨 40cm · 가슴단면 62cm(오픈형) · 소매 54cm · 암홀 30cm · FREE(55~77) · 울 50% 폴리에스테르 50% (안감 있음) · 먹색/브라운",
+      "image": "assets/g07-7750x-yohji-smoke-01.jpg",
+      "carousel_images": [
+        "assets/g07-7750x-yohji-smoke-01.jpg",
+        "assets/g07-7750x-yohji-smoke-02.jpg",
+        "assets/g07-7750x-yohji-smoke-03.jpg",
+        "assets/g07-7750x-yohji-smoke-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%EC%8A%A4%EB%AA%A8%ED%81%AC%EB%A1%9C%EB%B8%8C%EC%BD%94%ED%8A%B8/7750/?utm_source=look&utm_medium=editorial&utm_campaign=yohji_smoke_robe_recut&utm_content=g07-noir-04-7750x",
+      "cta_word": "Yohji Noir Re-Cut",
+      "slash_accent": false,
+      "reverse_layout": true,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false,
+        "fb_post_id": null,
+        "synced_at": null
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
+      },
+      "video_sync": {
+        "approved": true,
+        "approved_at": "2026-12-30T22:50:30+00:00",
+        "video_path": "",
+        "tiktok_video_path": "assets/videos/tiktok/g07-7750-x.mp4",
+        "channels": {
+          "ig_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "fb_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "threads_video": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "youtube_shorts": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "tiktok": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          }
+        }
+      },
+      "publish_approval": {
+        "approved": true,
+        "digest": "6b64812d7082d334f56297ab0b7fde3ca34035171624150e3087c401335c1560",
+        "approved_at": "2026-12-30T22:52:09.902181+00:00"
       }
     }
   ]
