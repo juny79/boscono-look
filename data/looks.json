@@ -499,9 +499,9 @@
             "synced_at": "2026-12-19T16:47:25.476031+00:00"
           },
           "tiktok": {
-            "synced": true,
-            "media_id": "v_inbox_file~v2.7724324978124064789",
-            "synced_at": "2026-12-28T12:07:01.713297+00:00"
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
           }
         },
         "approved_at": "2026-12-27T08:39:00+00:00",
