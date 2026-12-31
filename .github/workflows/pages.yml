@@ -18,7 +18,7 @@ on:
         required: false
         default: ""
       platform:
-        description: "발행 채널 (all / instagram / facebook / threads / both)"
+        description: "발행 채널 (all / instagram / facebook / threads / both / tiktok_only)"
         required: false
         default: "all"
       max_posts:
@@ -67,7 +67,7 @@ jobs:
           python-version: "3.11"
 
       - name: Auto-Publish New Look Images to Instagram, Facebook Page & Threads
-        if: "github.event.schedule != '0 3 * * *' && github.event.schedule != '0 11 * * *'"
+        if: "github.event.schedule != '0 3 * * *' && github.event.schedule != '0 11 * * *' && github.event.inputs.platform != 'tiktok_only'"
         env:
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
@@ -85,7 +85,7 @@ jobs:
           python scripts/sync_to_instagram.py --platform "$PLATFORM_ARG" --max-posts "$MAX_ARG" $LOOK_ARG
 
       - name: Auto-Publish Approved 9:16 Videos (IG Reels, FB Reels, Threads, YouTube Shorts — 4x/day)
-        if: "github.event.schedule == '17 1 * * *' || github.event.schedule == '17 5 * * *' || github.event.schedule == '17 9 * * *' || github.event.schedule == '17 13 * * *' || github.event_name == 'workflow_dispatch'"
+        if: "github.event.schedule == '17 1 * * *' || github.event.schedule == '17 5 * * *' || github.event.schedule == '17 9 * * *' || github.event.schedule == '17 13 * * *' || (github.event_name == 'workflow_dispatch' && github.event.inputs.platform != 'tiktok_only')"
         env:
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
