@@ -3153,21 +3153,21 @@
       "reverse_layout": false,
       "ig_sync": {
         "auto_post": true,
-        "synced": false,
-        "ig_media_id": null,
-        "synced_at": null
+        "synced": true,
+        "ig_media_id": "18198210844408462",
+        "synced_at": "2027-01-01T08:00:10.241534+00:00"
       },
       "fb_sync": {
         "auto_post": true,
-        "synced": false,
-        "fb_post_id": null,
-        "synced_at": null
+        "synced": true,
+        "fb_post_id": "1479344941931811_122115841389573874",
+        "synced_at": "2027-01-01T08:00:21.871338+00:00"
       },
       "threads_sync": {
         "auto_post": true,
-        "synced": false,
-        "threads_media_id": null,
-        "synced_at": null
+        "synced": true,
+        "threads_media_id": "17917966431600619",
+        "synced_at": "2027-01-01T08:00:50.197827+00:00"
       },
       "video_sync": {
         "approved": true,
@@ -3176,19 +3176,19 @@
         "tiktok_video_path": "assets/videos/tiktok/g08-7724-x.mp4",
         "channels": {
           "ig_reels": {
-            "synced": false,
-            "media_id": null,
-            "synced_at": null
+            "synced": true,
+            "media_id": "18000403085845407",
+            "synced_at": "2027-01-01T08:01:45.602220+00:00"
           },
           "fb_reels": {
-            "synced": false,
-            "media_id": null,
-            "synced_at": null
+            "synced": true,
+            "media_id": "122115842067573874",
+            "synced_at": "2027-01-01T08:01:59.717890+00:00"
           },
           "threads_video": {
-            "synced": false,
-            "media_id": null,
-            "synced_at": null
+            "synced": true,
+            "media_id": "18032538095704561",
+            "synced_at": "2027-01-01T08:02:33.361507+00:00"
           },
           "youtube_shorts": {
             "synced": false,
