@@ -18,7 +18,7 @@ on:
         required: false
         default: ""
       platform:
-        description: "발행 채널 (all / instagram / facebook / threads / both / tiktok_only)"
+        description: "발행 채널 (all / instagram / facebook / threads / both / tiktok_only / youtube_only)"
         required: false
         default: "all"
       max_posts:
@@ -67,7 +67,7 @@ jobs:
           python-version: "3.11"
 
       - name: Auto-Publish New Look Images to Instagram, Facebook Page & Threads
-        if: "github.event.schedule != '0 3 * * *' && github.event.schedule != '0 11 * * *' && github.event.inputs.platform != 'tiktok_only'"
+        if: "github.event.schedule != '0 3 * * *' && github.event.schedule != '0 11 * * *' && github.event.inputs.platform != 'tiktok_only' && github.event.inputs.platform != 'youtube_only'"
         env:
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
@@ -101,10 +101,11 @@ jobs:
           if [ -n "${{ github.event.inputs.look_id }}" ]; then
             LOOK_ARG="--look-id ${{ github.event.inputs.look_id }}"
           fi
-          python scripts/sync_video_channels.py --channel non_tiktok --max-posts 1 $LOOK_ARG
+          MAX_ARG="${{ github.event.inputs.max_posts || '1' }}"
+          python scripts/sync_video_channels.py --channel non_tiktok --max-posts "$MAX_ARG" $LOOK_ARG
 
       - name: Auto-Publish Clean Videos to TikTok Twice Daily (12:00 & 20:00 KST, Manual Dispatch, or [run-tiktok] Commit)
-        if: "github.event.schedule == '0 3 * * *' || github.event.schedule == '0 11 * * *' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-tiktok]')"
+        if: "github.event.schedule == '0 3 * * *' || github.event.schedule == '0 11 * * *' || (github.event_name == 'workflow_dispatch' && github.event.inputs.platform != 'youtube_only') || contains(github.event.head_commit.message, '[run-tiktok]')"
         env:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
