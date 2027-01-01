@@ -3037,7 +3037,7 @@
       "ai_generated": true,
       "edition_type": "FLAGSHIP_RECUT",
       "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석",
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "B-LABEL · YOHJI MONOLITH RE-CUT",
       "status_badge": "FLAGSHIP RE-CUT",
       "issue": "ISSUE 01",
@@ -3115,6 +3115,188 @@
         "approved": true,
         "digest": "6b64812d7082d334f56297ab0b7fde3ca34035171624150e3087c401335c1560",
         "approved_at": "2026-12-30T22:52:09.902181+00:00"
+      }
+    },
+    {
+      "id": "g08-7724-x",
+      "grammar_code": "G08",
+      "room_piece_no": 6,
+      "cut_no": "40",
+      "display_badge": "G08 · DRAWING #06",
+      "is_flagship": false,
+      "is_reinterpretation": true,
+      "ai_generated": true,
+      "edition_type": "FLAGSHIP_RECUT",
+      "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석",
+      "is_latest_drop": false,
+      "label_line": "B-LABEL · YOHJI DRAWING RE-CUT",
+      "status_badge": "FLAGSHIP RE-CUT",
+      "issue": "ISSUE 01",
+      "cut_label": "DRAWING",
+      "ko_label": "도면",
+      "headline": "비껴 그은 가죽의 사선 위로,\n세월을 입은 울의 도면이 고요히 솟아오른다.",
+      "avantgarde_thesis": "젊음이 장식을 더할 때 연륜은 선 하나만 남긴다. 짙은 초콜릿빛 가죽 파이핑과 수작업 가봉 시침선이 체스트넛 울 부클의 양감을 사선으로 가로지르고, 턱선까지 솟은 퍼널 칼라가 열리고 닫힐 때마다 옷은 코트에서 건축 도면으로 다시 태어난다.",
+      "note": "원작 [B라벨] 스타일코트(#7724 브라운)의 총장 109cm A라인 모직 코트 비례, 울 93% 체스트넛 브라운 컬리 부클 텍스처, 칼라·사선 앞여밈·바깥 소매선·커프스·밑단을 감싸는 톤온톤 다크 브라운 레더 파이핑, 2-Way 컨버터블 하이넥/라펠 칼라와 비대칭 빅 혼버튼 여밈의 디자인 의도를 온전히 보존하면서, 요지 야마모토 Femme 스타일의 오리가미 퍼널-실드 칼라·단차 사선 블레이드 헴·에크루 패턴메이커 가봉 스티치·등판 곡선 요크 인버티드 박스 플리츠 & 다층 블랙 울 하카마 스커트-팬츠로 재해석했다. AI로 제작한 재해석 이미지이며 실제 판매 상품과 다릅니다.",
+      "product_no": 7724,
+      "product_name": "[B라벨] 스타일코트 (브라운)",
+      "spec": "원작 기준 B라벨 국내제작 · 총장 109cm · 어깨 43cm · 가슴단면 61cm · 소매 57cm · 암홀 30cm · FREE(55~77) · 울 93% 나일론 3% 외 · 브라운/블랙",
+      "image": "assets/g08-7724x-yohji-style-01.jpg",
+      "carousel_images": [
+        "assets/g08-7724x-yohji-style-01.jpg",
+        "assets/g08-7724x-yohji-style-02.jpg",
+        "assets/g08-7724x-yohji-style-03.jpg",
+        "assets/g08-7724x-yohji-style-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%EC%8A%A4%ED%83%80%EC%9D%BC%EC%BD%94%ED%8A%B8/7724/?utm_source=look&utm_medium=editorial&utm_campaign=yohji_style_coat_brown_recut&utm_content=g08-drawing-06-7724x",
+      "cta_word": "Yohji Drawing Re-Cut",
+      "slash_accent": false,
+      "reverse_layout": false,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false,
+        "fb_post_id": null,
+        "synced_at": null
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
+      },
+      "video_sync": {
+        "approved": true,
+        "approved_at": "2027-01-01T07:35:39.689275+00:00",
+        "video_path": "assets/videos/g08-7724-x.mp4",
+        "tiktok_video_path": "assets/videos/tiktok/g08-7724-x.mp4",
+        "channels": {
+          "ig_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "fb_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "threads_video": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "youtube_shorts": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "tiktok": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          }
+        }
+      },
+      "publish_approval": {
+        "approved": true,
+        "digest": "4f19132dc01a3012e396e930fdaa12b0b1655a89291d4f07b54158911ce10563",
+        "approved_at": "2027-01-01T07:37:46.113461+00:00"
+      }
+    },
+    {
+      "id": "g05-7753",
+      "grammar_code": "G05",
+      "room_piece_no": 9,
+      "cut_no": "41",
+      "display_badge": "G05 · CROP #09",
+      "is_flagship": false,
+      "is_reinterpretation": false,
+      "ai_generated": true,
+      "edition_type": "ORIGINAL_ARCHIVE",
+      "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣",
+      "is_latest_drop": true,
+      "label_line": "STUDIO ARCHIVE",
+      "status_badge": "STUDIO REELS · NEW DROP",
+      "issue": "ISSUE 01",
+      "cut_label": "CROP",
+      "ko_label": "절단",
+      "headline": "조각을 이어 붙인 입체 누빔 위로,\n가볍게 부푸는 겨울의 실루엣.",
+      "avantgarde_thesis": "삼각과 다각형의 조각들을 기하학적으로 이어 붙인 매트 블랙 누빔이 빛의 각도마다 입체적인 음영을 만든다. 양옆 밑단 스트링을 살짝 조여 62cm의 경쾌한 볼륨 크롭 라인을 세우면, 편안한 여유 속에서도 또렷한 조형미가 살아난다.",
+      "note": "조각을 이어 붙인 듯한 3D 다각형 입체 누빔 패턴, 여유로운 루즈 퍼널 터틀넥, 드롭숄더 & 와이드 누빔 커프스, 전면 양쪽 V-플랩 패치 포켓과 투웨이 연출이 가능한 양옆 밑단 스트링 & 스토퍼 디테일. 보스코노 공식몰 원작(#7753 오버핏조각누빔티)을 바탕으로 심플한 스튜디오에서 한국 여성 아이돌 AI 가상 모델이 착용한 4컷 아카이브 룩북입니다.",
+      "product_no": 7753,
+      "product_name": "오버핏조각누빔티",
+      "spec": "국내제작 · 총장 62cm · 어깨 71cm · 가슴단면 71cm · 소매 45cm · 암홀 37cm · FREE(55~77) · 코튼 50% 레이온 47% 스판 3% · 블랙 단독",
+      "image": "assets/g05-7753-studio-idol-01.jpg",
+      "carousel_images": [
+        "assets/g05-7753-studio-idol-01.jpg",
+        "assets/g05-7753-studio-idol-02.jpg",
+        "assets/g05-7753-studio-idol-03.jpg",
+        "assets/g05-7753-studio-idol-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/%EC%98%A4%EB%B2%84%ED%95%8F%EC%A1%B0%EA%B0%81%EB%88%84%EB%B9%94%ED%8B%B0/7753/?utm_source=look&utm_medium=editorial&utm_campaign=overfit_patchwork_quilted_tee_studio&utm_content=g05-crop-09-7753",
+      "cta_word": "Studio Archive",
+      "slash_accent": false,
+      "reverse_layout": true,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false,
+        "fb_post_id": null,
+        "synced_at": null
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
+      },
+      "video_sync": {
+        "approved": true,
+        "approved_at": "2027-01-01T07:35:39.689275+00:00",
+        "video_path": "assets/videos/g05-7753.mp4",
+        "tiktok_video_path": "assets/videos/tiktok/g05-7753.mp4",
+        "channels": {
+          "ig_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "fb_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "threads_video": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "youtube_shorts": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "tiktok": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          }
+        }
+      },
+      "publish_approval": {
+        "approved": true,
+        "digest": "8412e9ccca34d911a5532f156c858992ad928efd0da4705277f5e8cf12175b88",
+        "approved_at": "2027-01-01T07:37:46.369989+00:00"
       }
     }
   ]

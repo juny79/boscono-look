@@ -521,6 +521,11 @@ def main():
             if not it["video_sync"].setdefault("channels", {}).setdefault(
                 ch_name, {"synced": False, "media_id": None, "synced_at": None}
             ).get("synced", False)
+            and (
+                bool(tiktok_clean_video_path(it))
+                if ch_name == "tiktok"
+                else bool((it["video_sync"].get("video_path") or "").strip())
+            )
         ]
         batch = candidates if args.look_id else candidates[: args.max_posts]
         for idx, item in enumerate(batch):
