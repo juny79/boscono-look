@@ -3191,9 +3191,9 @@
             "synced_at": "2027-01-01T08:02:33.361507+00:00"
           },
           "youtube_shorts": {
-            "synced": false,
-            "media_id": null,
-            "synced_at": null
+            "synced": true,
+            "media_id": "uJgL_9KkL8M",
+            "synced_at": "2027-01-01T19:56:38.807057+00:00"
           },
           "tiktok": {
             "synced": true,
@@ -3282,9 +3282,9 @@
             "synced_at": "2027-01-01T08:07:40.487141+00:00"
           },
           "youtube_shorts": {
-            "synced": false,
-            "media_id": null,
-            "synced_at": null
+            "synced": true,
+            "media_id": "8seRgXJgy38",
+            "synced_at": "2027-01-01T19:56:40.612811+00:00"
           },
           "tiktok": {
             "synced": true,
