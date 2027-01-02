@@ -3405,52 +3405,52 @@
       "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣",
       "is_latest_drop": true,
       "label_line": "AVANT-GARDE ARCHIVE",
-      "status_badge": "IDOL EDITORIAL · NEW DROP",
+      "status_badge": "AVANT-GARDE EDITION · NEW DROP",
       "issue": "ISSUE 01",
       "cut_label": "CROP",
       "ko_label": "절단",
-      "headline": "어깨 가까이 넓게 튼 입술의 깃 위로,\n작은 얼굴만 조형처럼 남는다.",
-      "avantgarde_thesis": "장식을 모두 덜어낸 검은 표면 위에 오직 넓은 목선과 밑단의 절단만 남겼다. 쇄골 너머까지 수평으로 트인 와이드 입술카라는 접으면 날렵한 양끝 날개를 펼치고, 세우면 넉넉한 보트형 여백을 세워 얼굴의 윤곽을 더욱 작고 선명하게 비춘다.",
-      "note": "프라다 스타일의 톡톡하고 매끄러운 나일론 78% · 폴리우레탄 22% 고밀도 스판 겉감과 포근한 블랙 기모 안감, 쇄골 바깥쪽까지 수평으로 넓게 열리며 세우거나 양옆 절개 라인을 따라 와이드하게 접어 연출하는 조형적 2-Way 입술카라, 옆트임 앞뒤 언밸런스 하이-로우 단차 밑단 디테일. 보스코노 공식몰 원작(#4623 입술카라 기모안감)을 바탕으로 한국 여성 아이돌 AI 가상 모델이 착용한 4컷 아카이브 룩북입니다.",
+      "headline": "풍성하게 세운 검은 입술의 깃 위로,\n사선의 볼륨이 고요히 선다.",
+      "avantgarde_thesis": "깃을 접는 대신 턱 밑까지 두툼하고 풍성한 원통형 벽으로 당당히 세워 올렸다. 그레이 이너가 세 겹의 여백으로 스며들고, 사선으로 깊게 감긴 비대칭 랩 벌룬 팬츠가 하체에 각진 조각을 드리우는 순간 티셔츠 한 장이 완벽한 아방가르드 건축이 된다.",
+      "note": "프라다 스타일의 톡톡하고 매끄러운 나일론 78% · 폴리우레탄 22% 고밀도 스판 겉감과 포근한 블랙 기모 안감, 턱 아래까지 두툼하고 풍성하게 세워 연출하는 입체 스탠드 입술카라, 옆트임 앞뒤 언밸런스 하이-로우 단차 밑단과 사선 랩 벌룬 배기 스타일링. 보스코노 공식몰 원작(#4623 입술카라 기모안감)을 바탕으로 AI 가상 모델이 착용한 4컷 아카이브 룩북입니다.",
       "product_no": 4623,
       "product_name": "입술카라(기모안감)",
       "spec": "국내제작 · 총장 60~63cm · 어깨 41~43cm · 가슴단면 54~57cm · 소매 61cm · FREE(55~66) / XL(66~77) · 나일론 78% 폴리우레탄 22% (기모 안감) · 블랙 단독",
-      "image": "assets/g05-4623-lip-collar-01.jpg",
+      "image": "assets/g05-4623-v3-01.jpg",
       "carousel_images": [
-        "assets/g05-4623-lip-collar-01.jpg",
-        "assets/g05-4623-lip-collar-02.jpg",
-        "assets/g05-4623-lip-collar-03.jpg",
-        "assets/g05-4623-lip-collar-04.jpg"
+        "assets/g05-4623-v3-01.jpg",
+        "assets/g05-4623-v3-02.jpg",
+        "assets/g05-4623-v3-03.jpg",
+        "assets/g05-4623-v3-04.jpg"
       ],
-      "mall_url": "https://boscono.co.kr/product/%EC%9E%85%EC%88%A0%EC%B9%B4%EB%9D%BC%EA%B8%B0%EB%AA%A8%EC%95%88%EA%B0%90/4623/?utm_source=look&utm_medium=editorial&utm_campaign=wide_lip_collar_fleece_idol&utm_content=g05-crop-10-4623",
-      "cta_word": "Wide Lip Collar",
+      "mall_url": "https://boscono.co.kr/product/%EC%9E%85%EC%88%A0%EC%B9%B4%EB%9D%BC%EA%B8%B0%EB%AA%A8%EC%95%88%EA%B0%90/4623/?utm_source=look&utm_medium=editorial&utm_campaign=voluminous_stand_lip_collar_avant&utm_content=g05-crop-10-4623v3",
+      "cta_word": "Avant Stand Collar",
       "slash_accent": false,
       "reverse_layout": true,
       "ig_sync": {
         "auto_post": true,
-        "synced": true,
-        "ig_media_id": "18137328580802733",
-        "synced_at": "2027-01-02T08:41:26.879457+00:00"
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
       },
       "fb_sync": {
         "auto_post": true,
-        "synced": true,
-        "fb_post_id": "1479344941931811_122116308237573874",
-        "synced_at": "2027-01-02T08:41:39.850963+00:00"
+        "synced": false,
+        "fb_post_id": null,
+        "synced_at": null
       },
       "threads_sync": {
         "auto_post": true,
-        "synced": true,
-        "threads_media_id": "18029287616714541",
-        "synced_at": "2027-01-02T08:42:01.037874+00:00"
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
       },
       "video_sync": {
         "approved": true,
-        "approved_at": "2027-01-02T08:36:05.694312+00:00",
+        "approved_at": "2027-01-02T10:27:20.689983+00:00",
         "cooldown_hours": 6,
-        "not_before": "2027-01-02T14:36:05.694312+00:00",
-        "video_path": "assets/videos/g05-4623.mp4",
-        "tiktok_video_path": "assets/videos/tiktok/g05-4623.mp4",
+        "not_before": "2027-01-02T16:27:20.689983+00:00",
+        "video_path": "assets/videos/g05-4623-v3.mp4",
+        "tiktok_video_path": "assets/videos/tiktok/g05-4623-v3.mp4",
         "channels": {
           "ig_reels": {
             "synced": false,
@@ -3481,8 +3481,8 @@
       },
       "publish_approval": {
         "approved": true,
-        "digest": "8a07cd2a6985f3397464de5227dea0f8b4dbf9f3fb6065d8b1df0b8b6166d6ac",
-        "approved_at": "2027-01-02T08:36:05.958143+00:00"
+        "digest": "d10867878ccc614cbb563f1547b2ee7963a9712fccebb09423b2654b8f621159",
+        "approved_at": "2027-01-02T10:27:21.018313+00:00"
       }
     }
   ]
