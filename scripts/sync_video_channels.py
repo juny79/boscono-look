@@ -298,6 +298,8 @@ def _infer_tiktok_item_tags(product_name: str, is_recut: bool) -> list[str]:
     clean = re.sub(r"^\s*\[[^\]]+\]\s*", "", product_name).strip()
     if "패딩" in clean:
         cat_tags = ["#롱패딩" if "롱" in clean else "#패딩자켓", "#겨울아우터"]
+    elif "누빔" in clean and "코트" in clean:
+        cat_tags = ["#누빔코트", "#겨울코트"]
     elif "코트" in clean:
         cat_tags = ["#롱코트" if "롱" in clean else "#울코트", "#겨울코트"]
     elif "점퍼" in clean:
@@ -467,11 +469,46 @@ def tiktok_clean_video_path(item: dict) -> str | None:
             return candidate
     return None
 
+def _is_past_video_cooldown(item: dict, ch_name: str, ignore_cooldown: bool = False) -> bool:
+    """이미지 발행 직후 동일 의상 영상이 연속 중복 노출되지 않도록 최소 시차(기본 6시간) 쿨다운을 적용한다."""
+    if ch_name == "tiktok" or ignore_cooldown:
+        return True
+    now_utc = datetime.now(timezone.utc)
+    vs = item.get("video_sync") or {}
+    not_before_raw = (vs.get("not_before") or "").strip()
+    if not_before_raw:
+        try:
+            nb_dt = datetime.fromisoformat(not_before_raw)
+            if nb_dt.tzinfo is None:
+                nb_dt = nb_dt.replace(tzinfo=timezone.utc)
+            if now_utc < nb_dt:
+                print(f"[COOLDOWN] {item.get('id')} ({ch_name}) -> 시차 예약 대기 중 (not_before={nb_dt.isoformat()})")
+                return False
+        except ValueError:
+            pass
+    cooldown_hours = float(vs.get("cooldown_hours", 6.0))
+    ig_synced_raw = ((item.get("ig_sync") or {}).get("synced_at") or "").strip()
+    if cooldown_hours > 0 and ig_synced_raw:
+        try:
+            from datetime import timedelta
+            ig_dt = datetime.fromisoformat(ig_synced_raw)
+            if ig_dt.tzinfo is None:
+                ig_dt = ig_dt.replace(tzinfo=timezone.utc)
+            unlock_dt = ig_dt + timedelta(hours=cooldown_hours)
+            if now_utc < unlock_dt:
+                print(f"[COOLDOWN] {item.get('id')} ({ch_name}) -> 이미지 발행 후 {cooldown_hours:g}시간 쿨다운 대기 중 (해제={unlock_dt.isoformat()})")
+                return False
+        except ValueError:
+            pass
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser(description="Approval-gated 5-channel video auto-publisher for boscono-look")
     parser.add_argument("--look-id", type=str, default="", help="특정 look id만 지정 발행")
     parser.add_argument("--channel", type=str, default="all", choices=["all", "non_tiktok", "tiktok"], help="발행 대상 채널 필터")
     parser.add_argument("--max-posts", type=int, default=1, help="채널별 최대 발행 건수 (기본 1)")
+    parser.add_argument("--ignore-cooldown", action="store_true", help="6시간 시차 쿨다운을 무시하고 즉시 발행")
     parser.add_argument("--dry-run", action="store_true", help="실제 API 호출 없이 검증 출력")
     args = parser.parse_args()
 
@@ -526,6 +563,7 @@ def main():
                 if ch_name == "tiktok"
                 else bool((it["video_sync"].get("video_path") or "").strip())
             )
+            and _is_past_video_cooldown(it, ch_name, ignore_cooldown=args.ignore_cooldown)
         ]
         batch = candidates if args.look_id else candidates[: args.max_posts]
         for idx, item in enumerate(batch):

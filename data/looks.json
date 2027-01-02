@@ -3219,7 +3219,7 @@
       "ai_generated": true,
       "edition_type": "ORIGINAL_ARCHIVE",
       "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣",
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "STUDIO ARCHIVE",
       "status_badge": "STUDIO REELS · NEW DROP",
       "issue": "ISSUE 01",
@@ -3297,6 +3297,99 @@
         "approved": true,
         "digest": "8412e9ccca34d911a5532f156c858992ad928efd0da4705277f5e8cf12175b88",
         "approved_at": "2027-01-01T07:37:46.369989+00:00"
+      }
+    },
+    {
+      "id": "g06-7722",
+      "grammar_code": "G06",
+      "room_piece_no": 6,
+      "cut_no": "42",
+      "display_badge": "G06 · ALLEY #06",
+      "is_flagship": false,
+      "is_reinterpretation": false,
+      "ai_generated": true,
+      "edition_type": "ORIGINAL_ARCHIVE",
+      "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣",
+      "is_latest_drop": true,
+      "label_line": "AVANT-GARDE ARCHIVE",
+      "status_badge": "IDOL EDITORIAL · NEW DROP",
+      "issue": "ISSUE 01",
+      "cut_label": "ALLEY",
+      "ko_label": "골목",
+      "headline": "가오리처럼 부푼 삼각 누빔 위로,\n둥글게 갈라지는 검은 꽃잎의 코쿤.",
+      "avantgarde_thesis": "어깨선을 지운 86cm의 가오리 아치가 공기를 품어 둥근 코쿤을 세우고, 다섯 개의 은빛 단추 아래로 갈라지는 튤립 라운드 밑단이 걸음마다 유려한 곡선을 그린다. 정교하게 쪼개진 삼각 격자 누빔의 음영이 한겨울의 볼륨을 무거움이 아닌 조형으로 바꾼다.",
+      "note": "정사각 격자를 대각선으로 나눈 입체 삼각 누빔 텍스처와 포근한 블랙 융기모 안감, 하이넥과 스프레드 카라를 오가는 2-Way 칼라, 5개 실버-그레이 마블 버튼과 유려한 튤립 라운드 앞밑단, 와이드 가오리 8~9부 커프스 및 곡선 웨이스트 포켓 디테일. 보스코노 공식몰 원작(#7722 아방누빔가오리코트)을 바탕으로 한국 여성 아이돌 AI 가상 모델이 착용한 4컷 아카이브 룩북입니다.",
+      "product_no": 7722,
+      "product_name": "아방누빔가오리코트",
+      "spec": "국내제작 · 총장 104cm · 가슴단면 86cm · 화장(가오리라인) 69cm · 암홀 37cm · FREE(55~77) · 폴리에스테르 65% 레이온 35% (융기모 안감) · 블랙 단독",
+      "image": "assets/g06-7722-idol-coat-01.jpg",
+      "carousel_images": [
+        "assets/g06-7722-idol-coat-01.jpg",
+        "assets/g06-7722-idol-coat-02.jpg",
+        "assets/g06-7722-idol-coat-03.jpg",
+        "assets/g06-7722-idol-coat-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/%EC%95%84%EB%B0%A9%EB%88%84%EB%B9%94%EA%B0%80%EC%98%A4%EB%A6%AC%EC%BD%94%ED%8A%B8/7722/?utm_source=look&utm_medium=editorial&utm_campaign=avant_quilted_dolman_coat_idol&utm_content=g06-alley-06-7722",
+      "cta_word": "Avant Cocoon",
+      "slash_accent": false,
+      "reverse_layout": false,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false,
+        "fb_post_id": null,
+        "synced_at": null
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
+      },
+      "video_sync": {
+        "approved": true,
+        "approved_at": "2027-01-02T04:08:05.720800+00:00",
+        "cooldown_hours": 6,
+        "not_before": "2027-01-02T10:08:05.720800+00:00",
+        "video_path": "assets/videos/g06-7722.mp4",
+        "tiktok_video_path": "assets/videos/tiktok/g06-7722.mp4",
+        "channels": {
+          "ig_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "fb_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "threads_video": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "youtube_shorts": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "tiktok": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          }
+        }
+      },
+      "publish_approval": {
+        "approved": true,
+        "digest": "92c4a884dc9a143f7c36aef458193522b3bd70f4c0c5c10955bf5822199667eb",
+        "approved_at": "2027-01-02T04:08:05.872939+00:00"
       }
     }
   ]
