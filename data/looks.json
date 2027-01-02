@@ -3453,24 +3453,24 @@
         "tiktok_video_path": "assets/videos/tiktok/g05-4623-v3.mp4",
         "channels": {
           "ig_reels": {
-            "synced": false,
-            "media_id": null,
-            "synced_at": null
+            "synced": true,
+            "media_id": "18134605906798418",
+            "synced_at": "2027-01-02T19:00:02.021596+00:00"
           },
           "fb_reels": {
-            "synced": false,
-            "media_id": null,
-            "synced_at": null
+            "synced": true,
+            "media_id": "122116504677573874",
+            "synced_at": "2027-01-02T19:00:14.657099+00:00"
           },
           "threads_video": {
-            "synced": false,
-            "media_id": null,
-            "synced_at": null
+            "synced": true,
+            "media_id": "18054403661821758",
+            "synced_at": "2027-01-02T19:00:51.966879+00:00"
           },
           "youtube_shorts": {
-            "synced": false,
-            "media_id": null,
-            "synced_at": null
+            "synced": true,
+            "media_id": "mjfB-wALr9Y",
+            "synced_at": "2027-01-02T19:00:55.839017+00:00"
           },
           "tiktok": {
             "synced": false,
