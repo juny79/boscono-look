@@ -1347,9 +1347,9 @@
             "synced_at": null
           },
           "tiktok": {
-            "synced": false,
-            "media_id": null,
-            "synced_at": null
+            "synced": true,
+            "media_id": "v_inbox_file~v2.7726260108397938696",
+            "synced_at": "2027-01-02T17:16:02.977671+00:00"
           }
         }
       }
