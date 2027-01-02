@@ -3360,24 +3360,24 @@
         "tiktok_video_path": "assets/videos/tiktok/g06-7722.mp4",
         "channels": {
           "ig_reels": {
-            "synced": false,
-            "media_id": null,
-            "synced_at": null
+            "synced": true,
+            "media_id": "18114855917575609",
+            "synced_at": "2027-01-02T10:24:37.986356+00:00"
           },
           "fb_reels": {
-            "synced": false,
-            "media_id": null,
-            "synced_at": null
+            "synced": true,
+            "media_id": "122116337079573874",
+            "synced_at": "2027-01-02T10:24:55.434019+00:00"
           },
           "threads_video": {
-            "synced": false,
-            "media_id": null,
-            "synced_at": null
+            "synced": true,
+            "media_id": "18133772176856965",
+            "synced_at": "2027-01-02T10:25:28.029159+00:00"
           },
           "youtube_shorts": {
-            "synced": false,
-            "media_id": null,
-            "synced_at": null
+            "synced": true,
+            "media_id": "8iX1FsM9nm8",
+            "synced_at": "2027-01-02T10:25:30.097491+00:00"
           },
           "tiktok": {
             "synced": false,
