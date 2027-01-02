@@ -3310,7 +3310,7 @@
       "ai_generated": true,
       "edition_type": "ORIGINAL_ARCHIVE",
       "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣",
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "AVANT-GARDE ARCHIVE",
       "status_badge": "IDOL EDITORIAL · NEW DROP",
       "issue": "ISSUE 01",
@@ -3390,6 +3390,99 @@
         "approved": true,
         "digest": "92c4a884dc9a143f7c36aef458193522b3bd70f4c0c5c10955bf5822199667eb",
         "approved_at": "2027-01-02T04:08:05.872939+00:00"
+      }
+    },
+    {
+      "id": "g05-4623",
+      "grammar_code": "G05",
+      "room_piece_no": 10,
+      "cut_no": "43",
+      "display_badge": "G05 · CROP #10",
+      "is_flagship": false,
+      "is_reinterpretation": false,
+      "ai_generated": true,
+      "edition_type": "ORIGINAL_ARCHIVE",
+      "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣",
+      "is_latest_drop": true,
+      "label_line": "AVANT-GARDE ARCHIVE",
+      "status_badge": "IDOL EDITORIAL · NEW DROP",
+      "issue": "ISSUE 01",
+      "cut_label": "CROP",
+      "ko_label": "절단",
+      "headline": "어깨 가까이 넓게 튼 입술의 깃 위로,\n작은 얼굴만 조형처럼 남는다.",
+      "avantgarde_thesis": "장식을 모두 덜어낸 검은 표면 위에 오직 넓은 목선과 밑단의 절단만 남겼다. 쇄골 너머까지 수평으로 트인 와이드 입술카라는 접으면 날렵한 양끝 날개를 펼치고, 세우면 넉넉한 보트형 여백을 세워 얼굴의 윤곽을 더욱 작고 선명하게 비춘다.",
+      "note": "프라다 스타일의 톡톡하고 매끄러운 나일론 78% · 폴리우레탄 22% 고밀도 스판 겉감과 포근한 블랙 기모 안감, 쇄골 바깥쪽까지 수평으로 넓게 열리며 세우거나 양옆 절개 라인을 따라 와이드하게 접어 연출하는 조형적 2-Way 입술카라, 옆트임 앞뒤 언밸런스 하이-로우 단차 밑단 디테일. 보스코노 공식몰 원작(#4623 입술카라 기모안감)을 바탕으로 한국 여성 아이돌 AI 가상 모델이 착용한 4컷 아카이브 룩북입니다.",
+      "product_no": 4623,
+      "product_name": "입술카라(기모안감)",
+      "spec": "국내제작 · 총장 60~63cm · 어깨 41~43cm · 가슴단면 54~57cm · 소매 61cm · FREE(55~66) / XL(66~77) · 나일론 78% 폴리우레탄 22% (기모 안감) · 블랙 단독",
+      "image": "assets/g05-4623-lip-collar-01.jpg",
+      "carousel_images": [
+        "assets/g05-4623-lip-collar-01.jpg",
+        "assets/g05-4623-lip-collar-02.jpg",
+        "assets/g05-4623-lip-collar-03.jpg",
+        "assets/g05-4623-lip-collar-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/%EC%9E%85%EC%88%A0%EC%B9%B4%EB%9D%BC%EA%B8%B0%EB%AA%A8%EC%95%88%EA%B0%90/4623/?utm_source=look&utm_medium=editorial&utm_campaign=wide_lip_collar_fleece_idol&utm_content=g05-crop-10-4623",
+      "cta_word": "Wide Lip Collar",
+      "slash_accent": false,
+      "reverse_layout": true,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false,
+        "fb_post_id": null,
+        "synced_at": null
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
+      },
+      "video_sync": {
+        "approved": true,
+        "approved_at": "2027-01-02T08:36:05.694312+00:00",
+        "cooldown_hours": 6,
+        "not_before": "2027-01-02T14:36:05.694312+00:00",
+        "video_path": "assets/videos/g05-4623.mp4",
+        "tiktok_video_path": "assets/videos/tiktok/g05-4623.mp4",
+        "channels": {
+          "ig_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "fb_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "threads_video": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "youtube_shorts": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "tiktok": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          }
+        }
+      },
+      "publish_approval": {
+        "approved": true,
+        "digest": "8a07cd2a6985f3397464de5227dea0f8b4dbf9f3fb6065d8b1df0b8b6166d6ac",
+        "approved_at": "2027-01-02T08:36:05.958143+00:00"
       }
     }
   ]
