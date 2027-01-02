@@ -3403,7 +3403,7 @@
       "ai_generated": true,
       "edition_type": "ORIGINAL_ARCHIVE",
       "reinterpretation_label": "ORIGINAL ARCHIVE · 공식몰 원작 실루엣",
-      "is_latest_drop": true,
+      "is_latest_drop": false,
       "label_line": "AVANT-GARDE ARCHIVE",
       "status_badge": "AVANT-GARDE EDITION · NEW DROP",
       "issue": "ISSUE 01",
@@ -3483,6 +3483,99 @@
         "approved": true,
         "digest": "d10867878ccc614cbb563f1547b2ee7963a9712fccebb09423b2654b8f621159",
         "approved_at": "2027-01-02T10:27:21.018313+00:00"
+      }
+    },
+    {
+      "id": "g05-7725-x",
+      "grammar_code": "G05",
+      "room_piece_no": 11,
+      "cut_no": "44",
+      "display_badge": "G05 · CROP #11",
+      "is_flagship": false,
+      "is_reinterpretation": true,
+      "ai_generated": true,
+      "edition_type": "FLAGSHIP_RECUT",
+      "reinterpretation_label": "FLAGSHIP RE-CUT · 아방가르드 파격 재해석",
+      "is_latest_drop": true,
+      "label_line": "B-LABEL · YOHJI GODET WING RE-CUT",
+      "status_badge": "FLAGSHIP RE-CUT",
+      "issue": "ISSUE 01",
+      "cut_label": "CROP",
+      "ko_label": "절단",
+      "headline": "55cm에서 끊은 먹빛 울의 앞자락,\n양옆으로 찢어진 두 개의 날개가 펼쳐진다.",
+      "avantgarde_thesis": "데일리의 온기를 품던 먹색 보일드 울의 곡선 절개를 허리 끝까지 과감히 찢어 올렸다. 수평으로 단절된 앞판 양옆에서 두 장의 고데 날개가 캔틸레버처럼 허공을 가르고, 비스듬히 기운 가슴 포켓의 리벳 한 점이 모든 불균형의 중심을 붙든다.",
+      "note": "원작 [B라벨] 코지탑(#7725 먹색)의 울 50% 보일드 펠트 텍스처, 라운드 크루넥, 겨드랑이에서 앞밑단 슬릿으로 휘어지는 아치형 절개와 앞뒤 하이-로우 단차, 기울어진 좌측 가슴 오각형 리벳 포켓과 뒷목 키홀 슬릿의 핵심 특성을 부각하여, 캔틸레버 사이드 윙 고데 핀·아키텍처럴 벨-고데 소매·애쉬 가봉 시침선·백 키홀 슬래시 & 오리가미 박스 플리츠로 극단 재해석했다. AI로 제작한 재해석 이미지이며 실제 판매 상품과 다릅니다.",
+      "product_no": 7725,
+      "product_name": "[B라벨] 코지탑",
+      "spec": "원작 기준 B라벨 국내제작 · 총장 55~63cm · 어깨 39cm · 가슴단면 56cm · 소매 54cm · 암홀 26cm · FREE(55~77) · 울 50% 레이온 30% 폴리에스테르 20% · 먹색/네이비블랙",
+      "image": "assets/g05-7725x-yohji-cozy-01.jpg",
+      "carousel_images": [
+        "assets/g05-7725x-yohji-cozy-01.jpg",
+        "assets/g05-7725x-yohji-cozy-02.jpg",
+        "assets/g05-7725x-yohji-cozy-03.jpg",
+        "assets/g05-7725x-yohji-cozy-04.jpg"
+      ],
+      "mall_url": "https://boscono.co.kr/product/b%EB%9D%BC%EB%B2%A8-%EC%BD%94%EC%A7%80%ED%83%91/7725/?utm_source=look&utm_medium=editorial&utm_campaign=yohji_cozy_top_godet_recut&utm_content=g05-crop-11-7725x",
+      "cta_word": "Yohji Godet Re-Cut",
+      "slash_accent": false,
+      "reverse_layout": false,
+      "ig_sync": {
+        "auto_post": true,
+        "synced": false,
+        "ig_media_id": null,
+        "synced_at": null
+      },
+      "fb_sync": {
+        "auto_post": true,
+        "synced": false,
+        "fb_post_id": null,
+        "synced_at": null
+      },
+      "threads_sync": {
+        "auto_post": true,
+        "synced": false,
+        "threads_media_id": null,
+        "synced_at": null
+      },
+      "video_sync": {
+        "approved": true,
+        "approved_at": "2027-01-02T14:08:23.762816+00:00",
+        "cooldown_hours": 6,
+        "not_before": "2027-01-02T20:08:23.762816+00:00",
+        "video_path": "assets/videos/g05-7725-x.mp4",
+        "tiktok_video_path": "assets/videos/tiktok/g05-7725-x.mp4",
+        "channels": {
+          "ig_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "fb_reels": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "threads_video": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "youtube_shorts": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          },
+          "tiktok": {
+            "synced": false,
+            "media_id": null,
+            "synced_at": null
+          }
+        }
+      },
+      "publish_approval": {
+        "approved": true,
+        "digest": "8b755df7f8b6a4847fdfe66c97e1d3035b17e4ba5807a24a306f2ebe40b486d2",
+        "approved_at": "2027-01-02T14:08:24.033746+00:00"
       }
     }
   ]
